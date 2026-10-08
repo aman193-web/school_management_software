@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/teacher", "destination": "/Teacher%20Portal%20v2.dc.html" },
     { "source": "/teacher-v1", "destination": "/Teacher%20Portal.dc.html" },
