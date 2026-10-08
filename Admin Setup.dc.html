@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Dasmesh · Admin setup</title>
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/colors.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/typography.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/effects.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/base.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/components/components.css">
+<link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{font-size:16px}body{margin:0;background:var(--background);color:var(--foreground);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+a{color:var(--foreground);text-underline-offset:3px}
+a:hover{color:#404040}
+button,input,select,textarea{font-family:inherit;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-offset:1px}
+[contenteditable][data-ph]:empty:before{content:attr(data-ph);color:var(--muted-foreground)}
+</style>
+<style>
+:root{--background:#F2F4F5;--foreground:#111827;--card:#FFFFFF;--card-foreground:#111827;--popover:#FFFFFF;--popover-foreground:#111827;--primary:#054431;--primary-foreground:#FFFFFF;--secondary:#F2F4F5;--secondary-foreground:#111827;--muted:#F4F5F7;--muted-foreground:#6B7280;--accent:#F2F4F5;--accent-foreground:#111827;--border:#E3E6EA;--input:#D5D9DF;--ring:#054431;--chart-1:#054431;--chart-2:#00B894;--chart-3:#3B82F6;--chart-4:#9CA3AF;--chart-5:#111827;--sidebar:#FFFFFF;--sidebar-foreground:#111827;--sidebar-primary:#054431;--sidebar-primary-foreground:#FFFFFF;--sidebar-accent:color-mix(in oklab,#054431 9%,#FFFFFF);--sidebar-accent-foreground:#054431;--sidebar-border:#E3E6EA;--sidebar-ring:#054431;--success:#00B894;--success-soft:color-mix(in oklab,#00B894 13%,#FFFFFF);--success-ink:color-mix(in oklab,#00B894 55%,#054431);--info:#3B82F6;--info-soft:color-mix(in oklab,#3B82F6 11%,#FFFFFF);--info-ink:color-mix(in oklab,#3B82F6 75%,#111827)}
+.ui-btn--outline,.ui-input-group,.ui-input,.ui-select-trigger,.ui-native-select,.ui-textarea{background:var(--card)}.ui-btn--outline:hover{background:var(--accent)}
+</style>
+<script src="interactions.js"></script>
+<script src="student-photos.js"></script>
+</helmet>
+<div style="display:grid;grid-template-columns:{{ shellCols }};min-height:100vh">
+  <sc-if value="{{ rNavShow }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rNavClose }}" style="position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.4)"></div></sc-if>
+  <aside style="background:var(--sidebar);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column;position:{{ asPos }};top:0;left:0;z-index:50;width:{{ asW }};transform:{{ asX }};transition:transform 200ms ease;height:100vh;box-shadow:{{ asSh }}">
+    <div style="display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-bottom:1px solid var(--border)"><div style="width:32px;height:32px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;font-weight:600;font-size:12px">DS</div><div style="display:flex;flex-direction:column"><div style="font-weight:600;line-height:18px">Dasmesh School</div><div style="font-size:12px;color:var(--muted-foreground);line-height:16px">Admin portal</div></div></div>
+      <button onClick="{{ openCmd }}" type="button" class="ui-btn ui-btn--outline ui-btn--sm" style="width:calc(100% - 16px);height:36px;margin:12px 8px 0;gap:8px;color:var(--muted-foreground);font-weight:400;justify-content:flex-start;padding:0 10px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="width:15px;height:15px;opacity:.55"><span style="flex:1;text-align:left">Search features</span><span class="ui-kbd-group"><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></span></button>
+    </div>
+    <nav style="flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{ nav }}" as="g" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:2px;padding:4px 0 8px">
+          <sc-if value="{{ g.label }}" hint-placeholder-val="{{ false }}"><button onClick="{{ g.toggle }}" aria-expanded="{{ g.exp }}" style="height:28px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;border:0;background:transparent;border-radius:8px;cursor:pointer;font-size:12px;color:var(--muted-foreground);font-weight:500" style-hover="background:var(--accent)"><span>{{ g.label }}</span><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-down.svg" alt="" style="width:14px;height:14px;opacity:.6;transform:{{ g.rot }};transition:transform 150ms ease"></button></sc-if>
+          <sc-if value="{{ g.show }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+            <button type="button" class="ui-sidebar-menu-button" data-active="{{ it.active }}" onClick="{{ it.go }}" style="height:36px"><img src="{{ it.icon }}" alt="" style="width:16px;height:16px;flex:none;opacity:.75"><span style="flex:1;text-align:left">{{ it.label }}</span><sc-if value="{{ it.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)">{{ it.badge }}</span></sc-if></button>
+          </sc-for>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="border-top:1px solid var(--border);padding:12px;font-size:12px;color:var(--muted-foreground)">Scope: Admin Module sheet rows 1–16. Other admin areas are out of scope for this phase.</div>
+  </aside>
+  <div style="display:flex;flex-direction:column;min-width:0">
+    <header style="position:sticky;top:0;z-index:30;height:56px;min-width:0;background:var(--card);backdrop-filter:saturate(1.2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 {{ hPad }}">
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Open navigation" onClick="{{ rNavOpen }}" style="width:44px;height:44px;flex:none"><img src="https://unpkg.com/lucide-static@0.460.0/icons/panel-left.svg" alt="" style="width:18px;height:18px;opacity:.85"></button></sc-if>
+      <div style="flex:1;display:flex;justify-content:flex-start;min-width:0">
+      <div style="position:relative;width:100%;max-width:440px">
+        <div class="ui-input-group" style="height:36px;background:var(--card);overflow:hidden"><span style="display:flex;padding-left:10px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="width:16px;height:16px;opacity:0.55"></span><input type="search" aria-label="Search" ref="{{ hqRef }}" value="{{ hq }}" onChange="{{ setHq }}" onFocus="{{ hqFocus }}" onKeyDown="{{ hqKey }}" placeholder="{{ hqPh }}" autocomplete="off" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 10px;font-size:14px;color:inherit"><button type="button" onClick="{{ hqReset }}" title="Clear search" aria-label="Clear search" style="width:32px;height:32px;flex:none;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/refresh-cw.svg" alt="" style="width:15px;height:15px;opacity:.6"></button><label style="flex:none;height:100%;display:flex;align-items:center;position:relative;border-left:1px solid var(--border);background:var(--muted);cursor:pointer"><select value="{{ hqScope }}" onChange="{{ setHqScope }}" aria-label="Search in" style="appearance:none;-webkit-appearance:none;height:100%;border:0;background:transparent;padding:0 30px 0 12px;font-size:13px;font-weight:500;cursor:pointer;outline:none;color:inherit"><option value="Students">Students</option><option value="Staff">Staff</option></select><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-down.svg" alt="" style="position:absolute;right:10px;width:14px;height:14px;opacity:.6;pointer-events:none"></label></div>
+
+        <sc-if value="{{ hqShow }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ hqClose }}" style="position:fixed;inset:0;z-index:20"></div>
+          <div style="position:absolute;top:40px;left:0;z-index:21;width:max(100%,420px);max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column">
+            <div style="font-size:11px;font-weight:600;color:var(--muted-foreground);padding:6px 10px 4px;display:flex;justify-content:space-between"><span>{{ hqScope }}</span><span style="font-weight:400">{{ hqCount }}</span></div>
+            <sc-for list="{{ hqRes }}" as="x" hint-placeholder-count="3"><button onClick="{{ x.open }}" onMouseEnter="{{ x.hover }}" style="display:flex;gap:10px;align-items:center;padding:8px 10px;border:0;border-radius:8px;cursor:pointer;text-align:left;font-size:13px;background:{{ x.bg }}"><img src="{{ x.ph }}" alt="" loading="lazy" style="width:32px;height:32px;flex:none;border-radius:999px;object-fit:cover;background:var(--muted);box-shadow:0 0 0 1px var(--border)"><span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-weight:500;color:var(--foreground)">{{ x.name }}</span><span style="font-size:12px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ x.sub }}</span></span><span style="flex:none;font-size:11px;padding:1px 7px;border-radius:999px;background:{{ x.tbg }};color:{{ x.tfg }};font-weight:500">{{ x.tag }}</span></button></sc-for>
+            <sc-if value="{{ hqEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:18px;text-align:center;color:var(--muted-foreground);font-size:13px">{{ hqEmptyT }}</div></sc-if>
+            <div style="border-top:1px solid var(--muted);margin-top:4px;padding:8px 10px 4px;font-size:11px;color:var(--muted-foreground);display:flex;gap:12px;flex-wrap:wrap"><span><span class="ui-kbd">↑</span> <span class="ui-kbd">↓</span> to move</span><span><span class="ui-kbd">↵</span> to open</span><span><span class="ui-kbd">Esc</span> to close</span></div>
+          </div>
+        </sc-if>
+        </div>
+      </div>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div title="Single-campus staff see their campus as a label; a switcher appears only for multi-campus staff" style="display:flex;flex:none;align-items:center;gap:8px;height:40px;padding:0 10px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/building.svg" alt="" style="width:16px;height:16px;opacity:0.8"><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:13px;font-weight:600;white-space:nowrap">Dasmesh School</span><span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">Main campus</span></span></div>
+      <label class="ui-btn ui-btn--outline ui-btn--sm" title="Session" style="height:36px;gap:6px;flex:none;position:relative;cursor:pointer;padding:0 10px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/calendar.svg" alt="" style="width:14px;height:14px;opacity:0.8"><select value="{{ ay }}" onChange="{{ setAy }}" aria-label="Session" style="appearance:none;-webkit-appearance:none;border:0;background:transparent;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;padding:0 18px 0 0;cursor:pointer;outline:none;color:inherit"><sc-for list="{{ ayOpts }}" as="y" hint-placeholder-count="3"><option value="{{ y }}">{{ y }}</option></sc-for></select><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-down.svg" alt="" style="position:absolute;right:10px;width:14px;height:14px;opacity:.6;pointer-events:none"></label></sc-if>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Notifications" title="Notifications" onClick="{{ goInbox }}" style="width:40px;height:40px;position:relative"><img src="https://unpkg.com/lucide-static@0.460.0/icons/bell.svg" alt="" style="width:18px;height:18px;opacity:0.85"><span style="position:absolute;top:2px;left:22px;min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:var(--destructive);color:#fff;font-size:10px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;border:2px solid var(--card);box-sizing:content-box">99+</span></button>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Messages" title="Messages" onClick="{{ goMsgs }}" style="width:40px;height:40px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/mail.svg" alt="" style="width:18px;height:18px;opacity:0.85"></button>
+      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Birthdays &amp; anniversaries" title="Birthdays &amp; anniversaries" onClick="{{ goBd }}" style="width:40px;height:40px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/gift.svg" alt="" style="width:18px;height:18px;opacity:0.85"></button>
+      <div style="position:relative">
+        <button type="button" class="ui-btn ui-btn--ghost" aria-label="Settings" title="Settings" onClick="{{ togSet }}" style="height:40px;padding:0 8px;gap:2px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/settings.svg" alt="" style="width:18px;height:18px;opacity:0.85"><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-down.svg" alt="" style="width:14px;height:14px;opacity:.6"></button>
+        <sc-if value="{{ setOpen }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ togSet }}" style="position:fixed;inset:0;z-index:20"></div>
+          <div style="position:absolute;top:calc(100% + 6px);right:0;z-index:21;width:220px;padding:4px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)">
+            <sc-for list="{{ setItems }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.go }}" style="width:100%;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border:0;background:transparent;border-radius:6px;font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--muted)"><img src="{{ m.icon }}" alt="" style="width:14px;height:14px;opacity:.7">{{ m.l }}</button></sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div style="position:relative">
+        <button onClick="{{ toggleProf }}" aria-label="Account menu" style="width:40px;height:40px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center"><img src="{{ meAv }}" alt="Rupinder Sidhu" style="width:32px;height:32px;border-radius:999px;object-fit:cover;background:var(--muted);box-shadow:0 0 0 1px var(--border)"></button>
+        <sc-if value="{{ profOpen }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ toggleProf }}" style="position:fixed;inset:0;z-index:20"></div>
+          <div style="position:absolute;top:calc(100% + 6px);right:0;z-index:21;width:240px;padding:4px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)">
+            <div style="padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Rupinder Sidhu</span><span style="font-size:12px;color:var(--muted-foreground)">EMP-1001 · p•••••••l@dasmesh.ca</span><span style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap"><span style="font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:var(--muted)">{{ roleView }}</span><span style="font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;border:1px solid var(--border)">Main campus</span></span></div>
+            <div style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <button onClick="{{ profGo }}" style="width:100%;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border:0;background:transparent;border-radius:6px;font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/circle-user.svg" alt="" style="width:14px;height:14px;opacity:.7">My profile</button>
+            <button onClick="{{ profSec }}" style="width:100%;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border:0;background:transparent;border-radius:6px;font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/shield.svg" alt="" style="width:14px;height:14px;opacity:.7">Password</button>
+            
+            <div style="height:1px;background:var(--border);margin:4px -4px"></div>
+            <button onClick="{{ logOut }}" style="width:100%;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;border:0;background:transparent;border-radius:6px;font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/log-out.svg" alt="" style="width:14px;height:14px;opacity:.7">Log out</button>
+          </div>
+        </sc-if>
+      </div>
+    </header>
+    <main style="padding:{{ mPad }};display:flex;flex-direction:column;gap:24px;max-width:100%;width:100%;min-width:0">
+<sc-if value="{{ crumbTitle }}" hint-placeholder-val="{{ true }}"><nav aria-label="Breadcrumb" style="margin-bottom:-16px"><ol style="display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li>{{ crumbGroup }}</li><li aria-hidden="true" style="opacity:.6">/</li><li aria-current="page" style="color:var(--foreground);font-weight:500">{{ crumbTitle }}</li></ol></nav></sc-if>
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+  <div style="display:grid;grid-template-columns:{{ hmCols }};gap:24px;align-items:start">
+    <div ref="{{ hmRootRef }}" style="display:flex;flex-direction:column;gap:40px;min-width:0">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:48px;height:48px;flex:none;border-radius:12px;background:var(--primary);display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/sliders-horizontal.svg" alt="" style="width:22px;height:22px;filter:invert(1)"></span><div><div style="color:var(--muted-foreground);font-size:13px">Tuesday, Sep 29, 2026</div><h1 style="margin:2px 0 0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">My Timeline</h1></div></div>
+      <sc-for list="{{ hmSecs }}" as="sec" hint-placeholder-count="3">
+        <section id="{{ sec.id }}" style="display:flex;flex-direction:column;gap:16px;scroll-margin-top:72px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0"><span style="width:40px;height:40px;flex:none;border-radius:10px;background:{{ sec.tbg }};display:grid;place-items:center"><img src="{{ sec.icon }}" alt="" style="width:20px;height:20px;opacity:.8"></span><div style="min-width:0"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.015em">{{ sec.title }}</h2><div style="font-size:13px;color:var(--muted-foreground)">{{ sec.sum }}</div></div></div>
+            <sc-if value="{{ sec.hasAct }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sec.act }}" style="flex:none;white-space:nowrap;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center" style-hover="background:var(--muted)">{{ sec.actL }}</button></sc-if>
+          </div>
+          <sc-if value="{{ sec.isCirc }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <div style="display:inline-flex;background:var(--muted);border-radius:10px;padding:3px;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none"><sc-for list="{{ hmStat }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;flex:none;white-space:nowrap;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center">{{ t.label }}<span style="font-size:11px;color:var(--muted-foreground)">{{ t.count }}</span></button></sc-for></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sec.empty }}" hint-placeholder-val="{{ false }}"><div style="border:1px dashed var(--input);border-radius:14px;background:var(--card);padding:32px 24px;text-align:center;color:var(--muted-foreground);font-size:14px">{{ sec.emptyT }}</div></sc-if>
+          <sc-for list="{{ sec.groups }}" as="g" hint-placeholder-count="2">
+            <div id="{{ g.gid }}" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:72px">
+              <div style="display:flex;align-items:center;gap:14px;padding-left:56px"><span style="flex:1;height:1px;background:var(--border)"></span><span style="font-size:15px;font-weight:600;color:#262626;white-space:nowrap">{{ g.label }}</span><span style="flex:1;height:1px;background:var(--border)"></span></div>
+              <sc-if value="{{ g.none }}" hint-placeholder-val="{{ false }}"><div style="padding:0 0 0 56px;font-size:13px;color:var(--muted-foreground);text-align:center">{{ g.noneT }}</div></sc-if>
+              <div style="position:relative;display:flex;flex-direction:column;gap:14px;padding-left:56px">
+                <div style="position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--border);border-radius:2px"></div>
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                  <div style="position:relative">
+                    <span style="position:absolute;left:-56px;top:20px;width:40px;height:40px;border-radius:999px;background:{{ it.tbg }};box-shadow:0 0 0 4px var(--background);display:grid;place-items:center"><img src="{{ it.icon }}" alt="" style="width:18px;height:18px;opacity:.8"></span>
+                    <div onClick="{{ it.open }}" role="button" tabindex="0" style="background:var(--card);border:1px solid {{ it.cbd }};border-radius:14px;box-shadow:{{ it.csh }};padding:18px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer" style-hover="border-color:var(--primary)">
+                      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                        <span style="height:22px;padding:0 9px;border-radius:999px;background:{{ it.tbg }};color:{{ it.tfg }};font-size:11px;font-weight:600;display:inline-flex;align-items:center">{{ it.typeL }}</span>
+                        <sc-if value="{{ it.isCirc }}" hint-placeholder-val="{{ true }}"><span style="height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--border);color:#404040;font-size:11px;font-weight:500;display:inline-flex;align-items:center">{{ it.cat }}</span><sc-if value="{{ it.imp }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:oklch(0.96 0.03 27);color:oklch(0.5 0.2 27);font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Important</span></sc-if><sc-if value="{{ it.needAck }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:oklch(0.96 0.05 85);color:oklch(0.45 0.1 60);font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Acknowledge</span></sc-if><sc-if value="{{ it.ackDone }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:var(--success-soft);color:var(--success-ink);font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Acknowledged</span></sc-if></sc-if>
+                        <sc-if value="{{ it.isPoll }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:{{ it.stBg }};color:{{ it.stFg }};font-size:11px;font-weight:600;display:inline-flex;align-items:center">{{ it.stL }}</span></sc-if>
+                        <sc-if value="{{ it.isForm }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:{{ it.stBg }};color:{{ it.stFg }};font-size:11px;font-weight:600;display:inline-flex;align-items:center">{{ it.status }}</span></sc-if>
+                        <span style="margin-left:auto;font-size:12px;color:var(--muted-foreground);white-space:nowrap">{{ it.d }}</span><sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span title="Unread" aria-label="Unread" style="width:10px;height:10px;flex:none;border-radius:999px;background:oklch(0.56 0.19 255);box-shadow:0 0 0 3px oklch(0.94 0.04 255)"></span></sc-if>
+                      </div>
+                      <sc-if value="{{ it.isBd }}" hint-placeholder-val="{{ false }}">
+                        <div style="display:flex;align-items:center;gap:14px"><img src="{{ it.ph }}" alt="" loading="lazy" style="width:48px;height:48px;flex:none;border-radius:999px;object-fit:cover;background:var(--muted);box-shadow:0 0 0 1px var(--border)"><div style="flex:1;min-width:0"><div style="font-size:17px;line-height:24px;font-weight:600">{{ it.n }}</div><div style="font-size:13px;color:var(--muted-foreground)">{{ it.r }} · {{ it.d }}</div></div><span style="flex:none;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border);font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/send.svg" alt="" style="width:14px;height:14px;opacity:.7">Send wishes</span></div>
+                      </sc-if>
+                      <sc-if value="{{ it.isCirc }}" hint-placeholder-val="{{ true }}">
+                        <div style="font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">{{ it.t }}</div>
+                        <div style="color:#525252;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ it.excerpt }}</div>
+                        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted-foreground)"><span>{{ it.from }} · To {{ it.aud }}</span><sc-if value="{{ it.hasAtt }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;gap:4px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/paperclip.svg" alt="" style="width:13px;height:13px;opacity:.6">{{ it.nAtt }}</span></sc-if></div>
+                      </sc-if>
+                      <sc-if value="{{ it.isPoll }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">{{ it.t }}</div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px">
+                          <sc-for list="{{ it.opts }}" as="o" hint-placeholder-count="3">
+                            <sc-if value="{{ o.canVote }}" hint-placeholder-val="{{ false }}"><button onClick="{{ o.vote }}" style="height:42px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;font-size:14px;font-weight:500" style-hover="border-color:var(--primary);background:var(--muted)"><span style="width:16px;height:16px;flex:none;border-radius:999px;border:1.5px solid var(--input)"></span>{{ o.l }}</button></sc-if>
+                            <sc-if value="{{ o.showRes }}" hint-placeholder-val="{{ true }}"><div style="position:relative;height:42px;border-radius:10px;border:1px solid {{ o.obd }};overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ o.w }};background:{{ o.barBg }}"></div><span style="position:relative;display:inline-flex;gap:6px;align-items:center;font-weight:{{ o.fw }};min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ o.l }}<sc-if value="{{ o.mine }}" hint-placeholder-val="{{ false }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/check.svg" alt="Your vote" style="width:14px;height:14px"></sc-if></span><span style="position:relative;font-variant-numeric:tabular-nums;font-weight:600">{{ o.pct }}%</span></div></sc-if>
+                          </sc-for>
+                        </div>
+                        <div style="font-size:13px;color:var(--muted-foreground)">{{ it.total }} votes · {{ it.closeL }} · {{ it.from }}</div>
+                      </sc-if>
+                      <sc-if value="{{ it.isGal }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em">{{ it.t }}</div>
+                        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><sc-for list="{{ it.thumbs }}" as="p" hint-placeholder-count="5"><div style="position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--muted)"><img src="{{ p.src }}" alt="" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"><sc-if value="{{ p.last }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:600">{{ p.more }}</span></sc-if></div></sc-for></div>
+                        <div style="font-size:13px;color:var(--muted-foreground)">{{ it.n }} photos · {{ it.from }}</div>
+                      </sc-if>
+                      <sc-if value="{{ it.isForm }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-wrap:pretty">{{ it.t }}</div>
+                        <div style="color:#525252;line-height:22px;text-wrap:pretty">{{ it.desc }}</div>
+                        <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted-foreground)"><span style="display:inline-flex;gap:12px;flex-wrap:wrap"><span>{{ it.from }}</span><sc-if value="{{ it.hasDue }}" hint-placeholder-val="{{ false }}"><span style="color:oklch(0.45 0.1 60);font-weight:500">Due {{ it.due }}</span></sc-if></span><span style="height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);color:#262626;font-weight:500;display:inline-flex;align-items:center">{{ it.act }}</span></div>
+                      </sc-if>
+                      <sc-if value="{{ it.isDoc }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em">{{ it.t }}</div>
+                        <div style="color:#525252;line-height:22px;text-wrap:pretty">{{ it.desc }}</div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ it.att }}" as="a" hint-placeholder-count="1"><span style="display:inline-flex;gap:8px;align-items:center;height:34px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-size:13px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/file-text.svg" alt="" style="width:14px;height:14px;opacity:.6">{{ a }}</span></sc-for></div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ sec.hasNew }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;padding-left:56px">
+              <div style="font-size:13px;font-weight:600;color:var(--muted-foreground)">Start a new form</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px"><sc-for list="{{ sec.newForms }}" as="nf" hint-placeholder-count="6"><button onClick="{{ nf.go }}" title="{{ nf.l }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);cursor:pointer;font-size:13px;font-weight:500;text-align:left;min-width:0" style-hover="border-color:var(--primary);background:var(--muted)"><img src="{{ nf.icon }}" alt="" style="width:16px;height:16px;flex:none;opacity:.7"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ nf.l }}</span><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:14px;height:14px;flex:none;opacity:.5"></button></sc-for></div>
+            </div>
+          </sc-if>
+        </section>
+      </sc-for>
+    </div>
+    <aside ref="{{ hmAsideRef }}" style="position:{{ hmPos }};top:{{ hmTop }};order:{{ hmOrder }};max-height:{{ hmMaxH }};overflow:{{ hmOv }};display:flex;flex-direction:column;gap:12px;min-width:0">
+      <button onClick="{{ goHmTasks }}" data-fx-no="1" style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:pointer;font-size:14px;font-weight:500;text-align:left" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/list-checks.svg" alt="" style="width:16px;height:16px;opacity:.7"><span style="flex:1">My Tasks</span><span style="font-variant-numeric:tabular-nums;color:oklch(0.45 0.12 250);font-weight:600">{{ hmTasks }}</span><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-right.svg" alt="" style="width:14px;height:14px;opacity:.5"></button>
+      <sc-for list="{{ hmPanel }}" as="g" hint-placeholder-count="3">
+        <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:8px;display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px 8px;margin-bottom:2px;border-bottom:1px solid var(--muted);font-size:13px;font-weight:600"><img src="{{ g.icon }}" alt="" style="width:15px;height:15px;opacity:.7">{{ g.label }}</div>
+          <div style="display:grid;grid-template-columns:{{ hmPCols }};gap:2px">
+            <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" title="{{ c.l }}" style="display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 10px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }};cursor:pointer;font-size:14px;text-align:left;min-width:0" style-hover="background:var(--muted)"><img src="{{ c.icon }}" alt="" style="width:16px;height:16px;flex:none;opacity:.7"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.l }}</span><span style="flex:none;font-variant-numeric:tabular-nums;font-weight:600;color:{{ c.nfg }}">{{ c.n }}</span></button></sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </aside>
+  </div>
+</sc-if>
+<sc-if value="{{ is.basic }}" hint-placeholder-val="{{ false }}">
+  <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Basic setup</h1><div style="color:var(--muted-foreground)">Staff, roles, classes, subjects and mapping.</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px">
+    <sc-for list="{{ basicItems }}" as="it" hint-placeholder-count="5">
+      <button type="button" onClick="{{ it.go }}" data-fx-card="1" style="display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04);text-align:left;cursor:pointer;color:var(--foreground);font:inherit">
+        <span style="flex:none;width:40px;height:40px;border-radius:10px;background:var(--muted);display:grid;place-items:center"><img src="{{ it.icon }}" alt="" style="width:20px;height:20px;opacity:.8"></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+          <span style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:600">{{ it.label }}</span><sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--muted);color:var(--foreground);font-size:11px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums">{{ it.badge }}</span></sc-if></span>
+          <span style="font-size:13px;line-height:18px;color:var(--muted-foreground);text-wrap:pretty">{{ it.desc }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+<sc-if value="{{ is.staff }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Staff</h1><div style="color:var(--muted-foreground)">Directory, logins and compliance</div></div>
+    <div style="display:flex;gap:8px"><button title="Order staff — drag rows to set display order" style="height:36px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:14px;cursor:pointer">Reorder</button><button onClick="{{ addStaff }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="" style="width:16px;height:16px;filter:invert(1)">Add staff</button></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <div style="flex:1;min-width:240px;position:relative"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:9px;width:16px;height:16px;opacity:.5"><input value="{{ q }}" onChange="{{ setQ }}" placeholder="Name, code, email, mobile" style="width:100%;height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px 0 34px;font-size:14px;background:var(--card)"></div>
+    <select value="{{ fRole }}" onChange="{{ setFRole }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:13px"><option>All roles</option><sc-for list="{{ roles }}" as="r" hint-placeholder-count="12"><option>{{ r }}</option></sc-for></select>
+    <select value="{{ fDept }}" onChange="{{ setFDept }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:13px"><option>All departments</option><sc-for list="{{ depts }}" as="r" hint-placeholder-count="5"><option>{{ r }}</option></sc-for></select>
+    <select value="{{ fTeach }}" onChange="{{ setFTeach }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:13px"><option>Any</option><option>Teaching</option><option>Non-teaching</option></select>
+    <select value="{{ fStatus }}" onChange="{{ setFStatus }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:13px"><option>Active</option><option>Inactive</option><option>All</option></select>
+    <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span title="Open point 1: exact filter fields for Manage Staff. Filters apply live — no Show List step." style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);color:oklch(0.47 0.11 60);font-size:11px;font-weight:500">Needs Product Confirmation</span></sc-if>
+  </div>
+  <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:auto">
+    <div style="min-width:900px">
+      <div style="display:grid;grid-template-columns:minmax(220px,1.3fr) 100px minmax(160px,1fr) 110px 140px 130px 70px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground);font-weight:500"><div>Employee</div><div>Code</div><div>Designation · role</div><div>Teaching</div><div>Mobile</div><div>Compliance</div><div></div></div>
+      <sc-for list="{{ staff }}" as="x" hint-placeholder-count="9">
+        <div style="display:grid;grid-template-columns:minmax(220px,1.3fr) 100px minmax(160px,1fr) 110px 140px 130px 70px;padding:0 16px;min-height:56px;align-items:center;border-bottom:1px solid var(--muted)">
+          <div style="display:flex;gap:10px;align-items:center;min-width:0"><span style="width:32px;height:32px;flex:none;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-size:11px;font-weight:600;color:#525252">{{ x.init }}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500">{{ x.name }}</span><span style="font-size:12px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis">{{ x.email }}</span></span></div>
+          <div style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.code }}</div>
+          <div style="display:flex;flex-direction:column"><span style="font-size:13px">{{ x.desig }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ x.role }}</span></div>
+          <div style="font-size:13px">{{ x.teachLbl }}</div><div style="font-size:13px">{{ x.mobile }}</div>
+          <div><span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ x.cBg }};color:{{ x.cFg }}">{{ x.cLbl }}</span></div>
+          <div style="text-align:right"><button onClick="{{ x.edit }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer">Edit</button></div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ staffEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:var(--muted-foreground)">No staff match these filters.</div></sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ is.roles }}" hint-placeholder-val="{{ false }}">
+  <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Roles &amp; designations</h1><div style="color:var(--muted-foreground)">Role controls what someone can access. Designation is their job title. They’re chosen separately on each staff record.</div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden"><div style="padding:14px 18px;border-bottom:1px solid var(--muted);display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">Roles</div><div style="font-size:12px;color:var(--muted-foreground)">System access</div></div><button style="height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;cursor:pointer">Add role</button></div><sc-for list="{{ roles }}" as="r" hint-placeholder-count="12"><div style="display:flex;justify-content:space-between;padding:0 18px;height:40px;align-items:center;border-bottom:1px solid var(--muted);font-size:14px"><span>{{ r }}</span><span style="font-size:12px;color:var(--ring)">Permissions →</span></div></sc-for></section>
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden"><div style="padding:14px 18px;border-bottom:1px solid var(--muted);display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">Designations</div><div style="font-size:12px;color:var(--muted-foreground)">Job titles</div></div><button style="height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;cursor:pointer">Add designation</button></div><sc-for list="{{ desigs }}" as="r" hint-placeholder-count="15"><div style="padding:0 18px;height:40px;display:flex;align-items:center;border-bottom:1px solid var(--muted);font-size:14px">{{ r }}</div></sc-for></section>
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden"><div style="padding:14px 18px;border-bottom:1px solid var(--muted)"><div style="font-weight:600">Departments</div></div><sc-for list="{{ depts }}" as="r" hint-placeholder-count="5"><div style="padding:0 18px;height:40px;display:flex;align-items:center;border-bottom:1px solid var(--muted);font-size:14px">{{ r }}</div></sc-for></section>
+  </div>
+  <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 16px;border-radius:12px;border:1px dashed oklch(0.72 0.14 70);background:oklch(0.985 0.03 85);font-size:13px;color:oklch(0.4 0.1 60)"><b style="font-weight:600">Needs Product Confirmation:</b> per-role permissions (Open points 2 &amp; 5). Seven of eight teacher roles are “To be defined”; the permission matrix will be designed once confirmed. Note “Class Teacher (Coordinator Admin)” exists as both a designation and implies a role.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ is.classes }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Classes</h1><div style="color:var(--muted-foreground)">Sections, capacity and class teachers</div></div><button onClick="{{ newCls }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Add class</button></div>
+  <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:auto">
+    <div style="min-width:760px">
+    <div style="display:grid;grid-template-columns:minmax(160px,1fr) 80px 180px minmax(150px,1fr) minmax(140px,1fr) 70px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground);font-weight:500"><div>Class</div><div>Abbr</div><div>Enrolled / capacity</div><div>Class teacher</div><div>Co-class teacher</div><div></div></div>
+    <sc-for list="{{ classes }}" as="c" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(160px,1fr) 80px 180px minmax(150px,1fr) minmax(140px,1fr) 70px;padding:0 16px;min-height:52px;align-items:center;border-bottom:1px solid var(--muted)">
+      <b style="font-weight:500">{{ c.name }}</b><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ c.abbr }}</span>
+      <div style="display:flex;flex-direction:column;gap:4px;padding-right:20px"><span style="font-size:13px">{{ c.enrolled }} / {{ c.cap }}</span><span style="height:4px;border-radius:4px;background:var(--muted);overflow:hidden"><span style="display:block;height:100%;width:{{ c.w }};background:var(--primary)"></span></span></div>
+      <span style="font-size:13px;color:{{ c.ctFg }}">{{ c.ctLbl }}</span><span style="font-size:13px;color:var(--muted-foreground)">{{ c.cctLbl }}</span>
+      <div style="text-align:right"><button onClick="{{ c.edit }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer">Edit</button></div></div></sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ is.subjects }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Subjects</h1><div style="color:var(--muted-foreground)">Where each subject is taught and how it’s examined</div></div><button onClick="{{ newSub }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Add subject</button></div>
+  <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:auto">
+    <div style="min-width:760px">
+    <div style="display:grid;grid-template-columns:minmax(150px,1fr) 70px 90px minmax(200px,1.4fr) minmax(170px,1fr) 70px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground);font-weight:500"><div>Subject</div><div>Abbr</div><div>Code</div><div>Taught in</div><div>Exam &amp; report card</div><div></div></div>
+    <sc-for list="{{ subjects }}" as="x" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:minmax(150px,1fr) 70px 90px minmax(200px,1.4fr) minmax(170px,1fr) 70px;padding:0 16px;min-height:50px;align-items:center;border-bottom:1px solid var(--muted);font-size:13px"><b style="font-weight:500;font-size:14px">{{ x.name }}</b><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.abbr }}</span><span style="font-family:'Geist Mono',monospace;font-size:12px">{{ x.code }}</span><span>{{ x.clsLbl }}</span><span style="color:var(--muted-foreground)">{{ x.exam }}</span><div style="text-align:right"><button onClick="{{ x.edit }}" style="height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;cursor:pointer">Edit</button></div></div></sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<sc-if value="{{ is.mapping }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Teacher–subject mapping</h1><div style="color:var(--muted-foreground)">Pick a class, then assign a teacher to each subject. Feeds timetables and teachers’ My subjects.</div></div>
+    <div style="display:flex;gap:8px"><button onClick="{{ flash2 }}" style="height:36px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:14px;cursor:pointer">Print class</button><button onClick="{{ flash2 }}" style="height:36px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:14px;cursor:pointer">Export Excel</button></div></div>
+  <div style="display:grid;grid-template-columns:{{ md1 }};gap:16px;align-items:start">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px">
+      <sc-for list="{{ mapList }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;border:0;background:{{ c.bg }};cursor:pointer;font-size:14px;text-align:left;font-weight:{{ c.fw }}" style-hover="background:var(--muted)">{{ c.name }}<sc-if value="{{ c.miss }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;border-radius:999px;background:var(--destructive)"></span></sc-if></button></sc-for>
+    </section>
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-weight:600;flex:1">{{ mapCls }}</b><sc-if value="{{ mapHasMissing }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:oklch(0.96 0.03 25);color:oklch(0.5 0.18 25)">{{ mapMissing }} unassigned</span></sc-if></div>
+      <sc-for list="{{ mapRows }}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 240px;padding:0 16px;min-height:50px;align-items:center;border-bottom:1px solid var(--muted)"><b style="font-weight:500">{{ r.name }}</b><span style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted-foreground)">{{ r.code }}</span><select value="{{ r.t }}" onChange="{{ r.set }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:13px"><option value="">Select teacher…</option><sc-for list="{{ teachers }}" as="t" hint-placeholder-count="7"><option value="{{ t }}">{{ t }}</option></sc-for></select></div></sc-for>
+      <div style="padding:12px 16px;display:flex;justify-content:flex-end;gap:8px;align-items:center"><sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:oklch(0.47 0.11 60);flex:1">Open point 3 (click path) resolved by inline selects. Multiple teachers per subject? <b style="font-weight:600">Needs Product Confirmation</b></span></sc-if><button onClick="{{ saveMap }}" style="height:34px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Save mapping</button></div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{ is.timetable }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Timetable</h1><div style="color:var(--muted-foreground)">Class-wise · set periods first, then fill the grid</div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:relative">
+      <select value="{{ ttCls }}" onChange="{{ setTtCls }}" style="height:36px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 10px;font-size:14px"><sc-for list="{{ classNames }}" as="c" hint-placeholder-count="6"><option value="{{ c }}">{{ c }}</option></sc-for></select>
+      <button onClick="{{ flash2 }}" style="height:36px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:14px;cursor:pointer">Print / Excel</button>
+      <button onClick="{{ publishTT }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Publish</button>
+      <button onClick="{{ togMenu }}" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--card);cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/ellipsis.svg" alt="" style="width:16px;height:16px"></button>
+      <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:0;top:42px;z-index:10;width:200px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.1);padding:4px"><button onClick="{{ delTT }}" style="width:100%;text-align:left;padding:8px 10px;border:0;background:transparent;border-radius:6px;font-size:13px;color:var(--destructive);cursor:pointer" style-hover="background:#fef2f2">Delete this timetable…</button></div></sc-if>
+    </div>
+  </div>
+  <div style="display:inline-flex;align-self:flex-start;background:var(--muted);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap"><sc-for list="{{ tTT }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  <sc-if value="{{ tv.build }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ ttEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 16px;border-radius:12px;background:var(--muted);font-size:13px">No timetable yet for {{ ttCls }} — click any period to start. Subjects and teachers come from the mapping.</div></sc-if>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start">
+      <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:auto;padding:12px">
+        <div style="min-width:860px;display:grid;grid-template-columns:52px repeat(2,minmax(0,1fr)) 40px repeat(2,minmax(0,1fr)) 40px repeat(3,minmax(0,1fr));gap:6px">
+          <div></div><sc-for list="{{ ttHead }}" as="h" hint-placeholder-count="9"><div style="display:flex;flex-direction:column;padding:2px 4px;font-size:12px"><b style="font-weight:600">{{ h.n }}</b><span style="font-family:'Geist Mono',monospace;color:var(--muted-foreground);font-size:11px">{{ h.t }}</span></div></sc-for>
+          <sc-for list="{{ ttRows }}" as="d" hint-placeholder-count="5"><div style="display:flex;align-items:center;font-weight:600;font-size:13px">{{ d.day }}</div>
+            <sc-for list="{{ d.cells }}" as="c" hint-placeholder-count="9"><button onClick="{{ c.open }}" title="{{ c.clash }}" style="min-height:58px;border-radius:8px;border:1px solid {{ c.bd }};background:{{ c.bg }};padding:6px 8px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;cursor:pointer"><span style="font-weight:500;font-size:13px;line-height:16px">{{ c.subj }}</span><span style="font-size:11px;color:var(--muted-foreground);line-height:14px">{{ c.t }}</span><sc-if value="{{ c.warn }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:600;color:oklch(0.5 0.15 45)">Clash</span></sc-if></button></sc-for>
+          </sc-for>
+        </div>
+      </section>
+      <sc-if value="{{ hasCell }}" hint-placeholder-val="{{ false }}">
+        <aside style="width:280px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;position:sticky;top:76px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:600">{{ cellSel.label }}</b><button onClick="{{ closeCell }}" style="width:26px;height:26px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:15px;height:15px"></button></div>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:13px">Subject<select value="{{ cellSel.subj }}" onChange="{{ setCell }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px;font-size:14px"><option value="">Free period</option><sc-for list="{{ cellOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:13px"><span style="font-weight:500">Teacher</span><span style="color:#404040">{{ cellT }}</span><span style="font-size:12px;color:var(--muted-foreground)">From teacher–subject mapping</span></div>
+          <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> clash detection (warn vs. block) and substitute handling — Open point 4. Clashes are shown as warnings.</div></sc-if>
+        </aside>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ tv.periods }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;max-width:620px">
+      <sc-for list="{{ perRows }}" as="p" hint-placeholder-count="9"><div style="display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;gap:8px;padding:0 16px;height:50px;align-items:center;border-bottom:1px solid var(--muted)"><span style="font-weight:500">{{ p.n }}</span><input type="time" value="{{ p.s }}" onChange="{{ p.setS }}" style="height:32px;border-radius:8px;border:1px solid var(--border);padding:0 8px"><input type="time" value="{{ p.e }}" onChange="{{ p.setE }}" style="height:32px;border-radius:8px;border:1px solid var(--border);padding:0 8px"></div></sc-for>
+      <div style="padding:12px 16px;display:flex;justify-content:space-between"><button onClick="{{ addBreak }}" style="height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;cursor:pointer">Add break / assembly</button><button onClick="{{ savePer }}" style="height:34px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:13px;font-weight:500;cursor:pointer">Save periods</button></div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ tv.report }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:auto"><div style="min-width:640px"><div style="display:grid;grid-template-columns:180px minmax(0,1fr) 90px 160px;padding:0 16px;height:40px;align-items:center;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted-foreground);font-weight:500"><div>Teacher</div><div>Mapped subjects</div><div>Periods / wk</div><div>Load (of 30)</div></div><sc-for list="{{ tpa }}" as="t" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:180px minmax(0,1fr) 90px 160px;padding:0 16px;min-height:46px;align-items:center;border-bottom:1px solid var(--muted);font-size:13px"><b style="font-weight:500">{{ t.t }}</b><span style="color:#404040">{{ t.subjs }}</span><span style="font-variant-numeric:tabular-nums">{{ t.periods }}</span><span style="height:6px;border-radius:6px;background:var(--muted);overflow:hidden;margin-right:20px"><span style="display:block;height:100%;width:{{ t.load }};background:var(--primary)"></span></span></div></sc-for></div></section>
+  </sc-if>
+  <sc-if value="{{ tv.history }}" hint-placeholder-val="{{ false }}">
+    <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden"><sc-for list="{{ hist }}" as="h" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:120px 150px minmax(0,1fr);padding:0 16px;height:46px;align-items:center;border-bottom:1px solid var(--muted);font-size:13px"><span style="color:var(--muted-foreground)">{{ h.w }}</span><span>{{ h.who }}</span><span>{{ h.t }}</span></div></sc-for></section>
+  </sc-if>
+</sc-if>
+    </main>
+  </div>
+</div>
+<sc-if value="{{ hasDrawer }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDrawer }}" style="position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.25)"></div>
+  <aside style="position:fixed;top:0;right:0;bottom:0;z-index:41;width:640px;max-width:100vw;background:var(--card);border-left:1px solid var(--border);box-shadow:-10px 0 30px rgba(0,0,0,.08);display:flex;flex-direction:column">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--muted);display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:18px;font-weight:600"><sc-if value="{{ isNew }}" hint-placeholder-val="{{ true }}">Add staff</sc-if><sc-if value="{{ ed.name }}" hint-placeholder-val="{{ false }}">{{ ed.name }}</sc-if></div><div style="font-size:12px;color:var(--muted-foreground)">{{ ed.code }}</div></div><button onClick="{{ closeDrawer }}" style="width:30px;height:30px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:16px;height:16px"></button></div>
+    <div style="display:flex;gap:4px;padding:14px 22px;border-bottom:1px solid var(--muted)"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><button onClick="{{ s.go }}" style="flex:1;display:flex;gap:10px;align-items:center;border:0;background:transparent;cursor:pointer;text-align:left;padding:4px"><span style="width:24px;height:24px;flex:none;border-radius:999px;background:{{ s.bg }};color:{{ s.fg }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ s.n }}</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:{{ s.fw }}">{{ s.t }}</span><span style="font-size:11px;color:var(--muted-foreground)">{{ s.d }}</span></span></button></sc-for></div>
+    <div style="flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:18px">
+      <sc-if value="{{ st.one }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em">Login</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px"><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Username *<input value="{{ ed.email }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Temporary password *<input value="Auto-generated" readonly="" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px;background:var(--sidebar);color:var(--muted-foreground)"></label></div><span style="font-size:12px;color:var(--muted-foreground)">Staff must change it on first login.</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em">Job</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Full name *<input value="{{ ed.name }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Abbreviation<input value="{{ ed.init }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Employee code *<input value="{{ ed.code }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-family:'Geist Mono',monospace"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Department *<select value="{{ ed.dept }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><sc-for list="{{ depts }}" as="d" hint-placeholder-count="5"><option>{{ d }}</option></sc-for></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Designation * <span style="font-weight:400;font-size:11px;color:var(--muted-foreground)">job title</span><select value="{{ ed.desig }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><sc-for list="{{ desigs }}" as="d" hint-placeholder-count="15"><option>{{ d }}</option></sc-for></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Role * <span style="font-weight:400;font-size:11px;color:var(--muted-foreground)">controls access</span><select value="{{ ed.role }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><sc-for list="{{ roles }}" as="d" hint-placeholder-count="12"><option>{{ d }}</option></sc-for></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Date of birth *<input type="date" value="1988-06-14" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Date of joining *<input type="date" value="2019-08-21" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Shift<select style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><option>Day · 08:00–15:30</option><option>Child care · 07:00–18:00</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Location<input value="Brampton, Ontario, Canada" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+        </div></div>
+        <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em">Compliance</div>
+          <sc-for list="{{ certs }}" as="c" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:minmax(0,1fr) 140px 140px;gap:8px;align-items:center"><span style="font-size:13px;font-weight:500">{{ c.k }}<sc-if value="{{ c.warn }}" hint-placeholder-val="{{ false }}"><span style="margin-left:6px;font-size:11px;color:oklch(0.5 0.12 65)">expires soon</span></sc-if></span><input type="date" value="{{ c.a }}" title="Issued" style="height:32px;border-radius:8px;border:1px solid var(--border);padding:0 8px;font-size:13px"><input type="date" value="{{ c.b }}" title="Expires" style="height:32px;border-radius:8px;border:1px solid var(--border);padding:0 8px;font-size:13px"></div></sc-for>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;max-width:240px">Car plate number<input placeholder="e.g. CKLM 482" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+        </div>
+      </sc-if>
+      <sc-if value="{{ st.two }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500"><input type="checkbox" checked="{{ ed.teaching }}">Teaching employee</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500"><input type="checkbox">Can be a substitute teacher</label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Gender<select style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Qualification<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Father’s name<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Mother’s name<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Marital status<select style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><option>Single</option><option>Married</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Mobile<input value="{{ ed.mobile }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;grid-column:1/-1">Current address<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;grid-column:1/-1">Permanent address<input placeholder="Same as current" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Salary account no.<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-family:'Geist Mono',monospace"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">ESI number<input style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-family:'Geist Mono',monospace"></label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;grid-column:1/-1">Staff children at this school <span style="font-weight:400;font-size:11px;color:var(--muted-foreground)">admission numbers, up to 3</span><div style="display:flex;gap:8px"><input placeholder="Adm no" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"><input placeholder="Adm no" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"><input placeholder="Adm no" style="flex:1;height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></div></label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500"><input type="checkbox" checked="">Active</label>
+        </div>
+        <sc-if value="{{ flags }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:oklch(0.47 0.11 60)"><b style="font-weight:600">Needs Product Confirmation:</b> ESI is an Indian scheme — confirm it’s needed for Canadian campuses.</span></sc-if>
+      </sc-if>
+      <sc-if value="{{ st.three }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:18px;align-items:center"><div style="width:96px;height:96px;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-size:24px;font-weight:600;color:var(--muted-foreground)">{{ ed.init }}</div><div style="flex:1;height:120px;border:1px dashed var(--input);border-radius:12px;background:var(--sidebar);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px"><b style="font-weight:600">Drop photo or click to upload</b><span style="font-size:12px;color:var(--muted-foreground)">PNG, JPG or GIF · max 25 MB</span></div></div>
+      </sc-if>
+    </div>
+    <div style="padding:14px 22px;border-top:1px solid var(--muted);display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeDrawer }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ next }}" style="height:36px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">{{ nextLbl }}</button></div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ hasClsDlg }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeCls }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px"><div onClick="{{ stop }}" style="width:480px;max-width:100%;background:var(--card);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:22px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:18px;font-weight:600">Class</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;grid-column:1/-1">Class name *<input value="{{ clsE.name }}" placeholder="e.g. GRADE 5-A" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Section<input value="A" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Abbreviation<input value="{{ clsE.abbr }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Capacity *<input value="{{ clsE.cap }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label><div></div>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Class teacher<select value="{{ clsE.ct }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><option value="">Not assigned</option><sc-for list="{{ teachers }}" as="t" hint-placeholder-count="7"><option value="{{ t }}">{{ t }}</option></sc-for></select></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Co-class teacher<select value="{{ clsE.cct }}" style="height:34px;border-radius:8px;border:1px solid var(--border);background:var(--card);padding:0 8px"><option value="">None</option><sc-for list="{{ teachers }}" as="t" hint-placeholder-count="7"><option value="{{ t }}">{{ t }}</option></sc-for></select></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeCls }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ saveCls }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Save</button></div>
+  </div></div>
+</sc-if>
+
+<sc-if value="{{ hasSubDlg }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeSub }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px"><div onClick="{{ stop }}" style="width:520px;max-width:100%;background:var(--card);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:22px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:18px;font-weight:600">Subject</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Name *<input value="{{ subE.name }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Abbr<input value="{{ subE.abbr }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500">Code *<input value="{{ subE.code }}" style="height:34px;border-radius:8px;border:1px solid var(--border);padding:0 10px"></label>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:500">Taught in</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ allCls }}" as="c" hint-placeholder-count="6"><label style="display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:13px"><input type="checkbox" checked="{{ c.on }}">{{ c.name }}</label></sc-for></div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:var(--muted);font-size:13px"><b style="font-weight:600">Examination &amp; report card</b><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{ subE.excl }}">Exclude from examination</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{ subE.final }}">Consider for final grade</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{ subE.split }}">Split marks table in report card</label></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ closeSub }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer">Cancel</button><button onClick="{{ saveSub }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Save</button></div>
+  </div></div>
+</sc-if>
+
+<sc-if value="{{ hmSheet }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ hmClose }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35)"></div>
+  <aside id="hm-sheet" role="dialog" aria-label="{{ hmSh.title }}" style="position:fixed;top:0;right:0;bottom:0;z-index:61;width:{{ hmSW }};max-width:100vw;background:var(--card);border-left:1px solid var(--border);box-shadow:-16px 0 40px rgba(0,0,0,.12);display:flex;flex-direction:column">
+    <div style="padding:20px 24px 18px;border-bottom:1px solid var(--muted);display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:center;gap:8px"><span style="height:26px;padding:0 10px 0 6px;border-radius:999px;background:{{ hmSh.tbg }};color:{{ hmSh.tfg }};font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center"><img src="{{ hmSh.icon }}" alt="" style="width:14px;height:14px;opacity:.8">{{ hmSh.typeL }}</span>
+        <sc-if value="{{ hmSh.isCirc }}" hint-placeholder-val="{{ false }}"><span style="height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--border);font-size:12px;font-weight:500;display:inline-flex;align-items:center">{{ hmSh.cat }}</span><sc-if value="{{ hmSh.imp }}" hint-placeholder-val="{{ false }}"><span style="height:22px;padding:0 9px;border-radius:999px;background:oklch(0.96 0.03 27);color:oklch(0.5 0.2 27);font-size:11px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap">Important</span></sc-if></sc-if>
+        <sc-if value="{{ hmSh.isPoll }}" hint-placeholder-val="{{ false }}"><span style="height:26px;padding:0 10px;border-radius:999px;background:{{ hmSh.stBg }};color:{{ hmSh.stFg }};font-size:12px;font-weight:600;display:inline-flex;align-items:center">{{ hmSh.stL }}</span></sc-if>
+        <sc-if value="{{ hmSh.isForm }}" hint-placeholder-val="{{ false }}"><span style="height:26px;padding:0 10px;border-radius:999px;background:{{ hmSh.stBg }};color:{{ hmSh.stFg }};font-size:12px;font-weight:600;display:inline-flex;align-items:center">{{ hmSh.status }}</span></sc-if>
+        <span style="flex:1"></span>
+        <button onClick="{{ hmPrint }}" data-noprint="1" style="flex:none;white-space:nowrap;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/printer.svg" alt="" style="width:15px;height:15px;opacity:.75">Print</button>
+        <button onClick="{{ hmClose }}" data-noprint="1" aria-label="Close" style="width:36px;height:36px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:18px;height:18px"></button>
+      </div>
+      <h2 style="margin:0;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.015em;text-wrap:pretty">{{ hmSh.title }}</h2>
+      <div style="font-size:13px;color:var(--muted-foreground)">{{ hmSh.meta }}</div>
+    </div>
+    <div style="flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:24px;color:#262626">
+      <sc-if value="{{ hmSh.isCirc }}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{ hmSh.body }}" as="p" hint-placeholder-count="2"><p style="margin:0;max-width:640px;text-wrap:pretty">{{ p }}</p></sc-for>
+        <sc-if value="{{ hmSh.hasAtt }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;font-weight:600;color:var(--muted-foreground)">Attachments</div><sc-for list="{{ hmSh.att }}" as="a" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/file-text.svg" alt="" style="width:18px;height:18px;opacity:.6"><span style="flex:1;min-width:0">{{ a }}</span><img src="https://unpkg.com/lucide-static@0.460.0/icons/download.svg" alt="Download" style="width:16px;height:16px;opacity:.6"></div></sc-for></div></sc-if>
+      </sc-if>
+      <sc-if value="{{ hmSh.isPoll }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;max-width:640px;text-wrap:pretty">{{ hmSh.desc }}</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ hmSh.opts }}" as="o" hint-placeholder-count="3">
+            <sc-if value="{{ o.canVote }}" hint-placeholder-val="{{ false }}"><button onClick="{{ o.vote }}" style="height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;text-align:left;font-size:15px;font-weight:500" style-hover="border-color:var(--primary);background:var(--muted)"><span style="width:18px;height:18px;flex:none;border-radius:999px;border:1.5px solid var(--input)"></span>{{ o.l }}</button></sc-if>
+            <sc-if value="{{ o.showRes }}" hint-placeholder-val="{{ true }}"><div style="position:relative;height:52px;border-radius:12px;border:1px solid {{ o.obd }};overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ o.w }};background:{{ o.barBg }}"></div><span style="position:relative;display:inline-flex;gap:8px;align-items:center;font-weight:{{ o.fw }}">{{ o.l }}<sc-if value="{{ o.mine }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--primary);font-weight:600">· Your vote</span></sc-if></span><span style="position:relative;font-variant-numeric:tabular-nums;font-weight:600">{{ o.pct }}%</span></div></sc-if>
+          </sc-for>
+        </div>
+        <div style="font-size:13px;color:var(--muted-foreground)">{{ hmSh.total }} votes · {{ hmSh.closeL }} · {{ hmSh.vis }}</div>
+      </sc-if>
+      <sc-if value="{{ hmSh.isGal }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><sc-for list="{{ hmSh.photos }}" as="p" hint-placeholder-count="12"><img src="{{ p.src }}" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--muted)"></sc-for></div>
+        <div style="font-size:13px;color:var(--muted-foreground)">Showing 12 of {{ hmSh.n }} photos</div>
+      </sc-if>
+      <sc-if value="{{ hmSh.isDoc }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;max-width:640px;text-wrap:pretty">{{ hmSh.desc }}</p>
+        <sc-for list="{{ hmSh.att }}" as="a" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/file-text.svg" alt="" style="width:18px;height:18px;opacity:.6"><span style="flex:1;min-width:0">{{ a }}</span><img src="https://unpkg.com/lucide-static@0.460.0/icons/download.svg" alt="Download" style="width:16px;height:16px;opacity:.6"></div></sc-for>
+      </sc-if>
+      <sc-if value="{{ hmSh.isForm }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ hmSh.hasDesc }}" hint-placeholder-val="{{ false }}"><p style="margin:0;max-width:640px;text-wrap:pretty">{{ hmSh.desc }}</p></sc-if>
+        <sc-if value="{{ hmSh.hasDue }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 14px;border-radius:10px;background:oklch(0.97 0.04 85);color:oklch(0.42 0.1 60);font-size:13px;font-weight:500">Due {{ hmSh.due }}</div></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px">
+          <sc-for list="{{ hmSh.fields }}" as="x" hint-placeholder-count="4">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">{{ x.l }}
+              <sc-if value="{{ x.ed }}" hint-placeholder-val="{{ true }}"><input key="{{ x.key }}" defaultValue="{{ x.v }}" placeholder="{{ x.l }}" style="height:40px;border-radius:8px;border:1px solid var(--input);padding:0 12px;font-size:14px;font-weight:400;background:var(--card)"></sc-if>
+              <sc-if value="{{ x.ro }}" hint-placeholder-val="{{ false }}"><div style="min-height:40px;border-radius:8px;background:var(--muted);padding:9px 12px;font-size:14px;font-weight:400;line-height:22px">{{ x.v }}</div></sc-if>
+            </label>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hmSh.isBd }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:16px"><img src="{{ hmSh.ph }}" alt="" loading="lazy" style="width:64px;height:64px;flex:none;border-radius:999px;object-fit:cover;background:var(--muted);box-shadow:0 0 0 1px var(--border)"><div style="font-size:14px;color:var(--muted-foreground)">Send a short note. It appears in their inbox.</div></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Your message<textarea rows="5" value="{{ hmSh.wish }}" onChange="{{ hmSh.setWish }}" style="border-radius:8px;border:1px solid var(--input);padding:10px 12px;font-size:14px;font-weight:400;resize:vertical"></textarea></label>
+      </sc-if>
+    </div>
+    <div style="flex:none;padding:14px 24px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;background:var(--sidebar)">
+      <sc-if value="{{ hmSh.needAck }}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:200px;font-size:13px;color:#404040">The sender asked you to confirm you’ve read this.</span><button onClick="{{ hmSh.ack }}" style="height:40px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Acknowledge</button></sc-if>
+      <sc-if value="{{ hmSh.ackDone }}" hint-placeholder-val="{{ false }}"><span style="flex:1;font-size:13px;color:var(--success-ink)">✓ Acknowledged {{ hmSh.ackOn }}</span></sc-if>
+      <sc-if value="{{ hmSh.isGal }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hmSh.openGal }}" style="height:40px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Open full album</button></sc-if>
+      <sc-if value="{{ hmSh.canSubmit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hmSh.draft }}" style="height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500;cursor:pointer">Save draft</button><button onClick="{{ hmSh.submit }}" style="height:40px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Submit</button></sc-if>
+      <sc-if value="{{ hmSh.submitted }}" hint-placeholder-val="{{ false }}"><span style="flex:1;font-size:13px;color:var(--success-ink)">✓ Submitted · the office has your form</span></sc-if>
+      <sc-if value="{{ hmSh.isBd }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hmSh.send }}" style="height:40px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/send.svg" alt="" style="width:16px;height:16px;filter:invert(1)">Send wishes</button></sc-if>
+      <button onClick="{{ hmClose }}" style="height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500;cursor:pointer">Close</button>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ circDlg }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeCircDlg }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px">
+    <div onClick="{{ stop }}" style="width:640px;max-width:100%;max-height:90vh;overflow:auto;background:var(--card);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:22px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:8px"><div style="flex:1;font-size:18px;font-weight:600">New class circular</div><button onClick="{{ closeCircDlg }}" aria-label="Close" style="width:30px;height:30px;flex:none;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center;width:32px;height:32px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:16px;height:16px;opacity:.6"></button></div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Title *<input value="{{ ncTitle }}" onChange="{{ setNcTitle }}" placeholder="e.g. Library day moves to Thursday" style="height:36px;border-radius:8px;border:1px solid {{ ncBd }};padding:0 10px;font-size:14px;background:var(--card)"><sc-if value="{{ ncErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Enter a title.</span></sc-if></label>
+      <div style="display:flex;flex-direction:column;gap:6px;font-weight:500">Description *
+        <div style="border:1px solid {{ ncDBd }};border-radius:8px;overflow:hidden;font-weight:400">
+          <div style="display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:4px;border-bottom:1px solid var(--border);background:var(--muted)">
+            <sc-for list="{{ ncTools }}" as="t" hint-placeholder-count="10"><sc-if value="{{ t.sep }}" hint-placeholder-val="{{ false }}"><span style="width:1px;height:18px;background:var(--border);margin:0 4px"></span></sc-if><sc-if value="{{ t.btn }}" hint-placeholder-val="{{ true }}"><button type="button" onMouseDown="{{ t.run }}" title="{{ t.l }}" aria-label="{{ t.l }}" style="width:30px;height:30px;flex:none;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:var(--card)"><img src="{{ t.icon }}" alt="" style="width:15px;height:15px;opacity:.75"></button></sc-if></sc-for>
+          </div>
+          <div ref="{{ ncEdRef }}" contentEditable="true" onInput="{{ ncEdInput }}" data-ph="Write the circular…" style="min-height:140px;max-height:280px;overflow:auto;padding:10px 12px;font-size:14px;line-height:22px;outline:none"></div>
+        </div>
+        <sc-if value="{{ ncDErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Enter a description.</span></sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-weight:500"><span style="display:flex;justify-content:space-between;gap:8px">Attachments<span style="font-size:12px;font-weight:400;color:var(--muted-foreground)">Max. 25 MB per file</span></span>
+        <sc-for list="{{ ncFiles }}" as="f" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;border:1px solid var(--border);border-radius:8px;font-weight:400;font-size:13px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/paperclip.svg" alt="" style="width:14px;height:14px;opacity:.6"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.n }}</span><span style="color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ f.sz }}</span><button type="button" onClick="{{ f.rm }}" aria-label="Remove" style="width:30px;height:30px;flex:none;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:14px;height:14px;opacity:.6"></button></div></sc-for>
+        <label style="height:56px;border:1px dashed var(--input);border-radius:10px;background:var(--sidebar);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:400;color:var(--muted-foreground);cursor:pointer"><img src="https://unpkg.com/lucide-static@0.460.0/icons/upload.svg" alt="" style="width:15px;height:15px;opacity:.6">{{ ncFileL }}<input type="file" multiple="{{ true }}" onChange="{{ ncAddFiles }}" style="display:none"></label>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Department *<select value="{{ ncDept }}" onChange="{{ setNcDept }}" style="height:36px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-size:14px;background:var(--card);border-color:{{ ncDeBd }}"><option value="">Select</option><sc-for list="{{ depts }}" as="d" hint-placeholder-count="5"><option value="{{ d }}">{{ d }}</option></sc-for></select><sc-if value="{{ ncDeErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Choose a department.</span></sc-if></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Category<select value="{{ ncCat }}" onChange="{{ setNcCat }}" style="height:36px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-size:14px;background:var(--card)"><sc-for list="{{ hmCatOpts }}" as="c" hint-placeholder-count="6"><option value="{{ c }}">{{ c }}</option></sc-for></select></label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-weight:500">Link form<select value="{{ ncForm }}" onChange="{{ setNcForm }}" style="height:36px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-size:14px;background:var(--card)"><option value="">None</option><sc-for list="{{ ncFormOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select><span style="font-size:12px;color:var(--muted-foreground);font-weight:400">Recipients can open and submit the form from the circular.</span></label>
+      <div style="display:flex;flex-direction:column;gap:6px;font-weight:500">Send to *
+        <div style="display:inline-flex;background:var(--muted);border-radius:10px;padding:3px;gap:2px;align-self:flex-start"><sc-for list="{{ ncTypeTabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font-size:13px;font-weight:500;cursor:pointer">{{ t.label }}</button></sc-for></div>
+        <div style="border:1px solid {{ ncRBd }};border-radius:8px;font-weight:400">
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--muted);font-size:13px"><span style="flex:1;color:var(--muted-foreground)">{{ ncPickN }}</span><button type="button" onClick="{{ ncPickAll }}" style="border:0;background:transparent;padding:0;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Select all</button><button type="button" onClick="{{ ncPickNone }}" style="border:0;background:transparent;padding:0;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Select none</button></div>
+          <div style="max-height:168px;overflow:auto;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:2px">
+            <sc-for list="{{ ncPick }}" as="p" hint-placeholder-count="8"><label style="display:flex;gap:8px;align-items:center;min-height:32px;padding:0 8px;border-radius:6px;font-size:14px;cursor:pointer" style-hover="background:var(--muted)"><input type="checkbox" checked="{{ p.on }}" onChange="{{ p.tog }}" style="width:16px;height:16px;accent-color:var(--primary)">{{ p.l }}</label></sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ ncRErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Select at least one recipient group.</span></sc-if>
+        <sc-if value="{{ ncIsCls }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px;font-weight:500;margin-top:6px">Audience<select value="{{ ncAud }}" onChange="{{ setNcAud }}" style="height:36px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-size:14px;background:var(--card)"><option value="Parents">Parents</option><option value="Students">Students</option><option value="Parents &amp; students">Parents &amp; students</option></select></label></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px">
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" checked="{{ ncSms }}" onChange="{{ setNcSms }}" style="width:16px;height:16px;accent-color:var(--primary)">Notify by SMS</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" checked="{{ ncEmail }}" onChange="{{ setNcEmail }}" style="width:16px;height:16px;accent-color:var(--primary)">Notify by email</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" checked="{{ ncImp }}" onChange="{{ setNcImp }}" style="width:16px;height:16px;accent-color:var(--primary)">Mark as important</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" checked="{{ ncAck }}" onChange="{{ setNcAck }}" style="width:16px;height:16px;accent-color:var(--primary)">Ask recipients to acknowledge</label>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-weight:500">Send / schedule *
+        <div style="display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:10px;background:var(--muted);font-weight:400">
+          <div style="display:flex;gap:20px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer"><input type="radio" name="nc-when" checked="{{ ncNow }}" onChange="{{ setNcNow }}" style="width:16px;height:16px;accent-color:var(--primary)">Send now</label><label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer"><input type="radio" name="nc-when" checked="{{ ncLater }}" onChange="{{ setNcLater }}" style="width:16px;height:16px;accent-color:var(--primary)">Schedule for later</label></div>
+          <sc-if value="{{ ncLater }}" hint-placeholder-val="{{ false }}"><input type="datetime-local" value="{{ ncAt }}" onChange="{{ setNcAt }}" aria-label="Send at" style="height:36px;border-radius:8px;border:1px solid var(--border);padding:0 10px;font-size:14px;background:var(--card);max-width:260px"><span style="font-size:12px;color:var(--muted-foreground)">The circular is sent automatically to all selected recipients at this time.</span></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px"><button onClick="{{ closeCircDlg }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center">Cancel</button><button onClick="{{ sendCirc }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center">{{ ncSendL }}</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ stuOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ stuClose }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35)"></div>
+  <aside role="dialog" aria-label="{{ stu.name }}" style="position:fixed;top:0;right:0;bottom:0;z-index:61;width:{{ stuW }};background:var(--card);border-left:1px solid var(--border);box-shadow:0 10px 40px rgba(0,0,0,.18);display:flex;flex-direction:column">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--muted);display:flex;gap:14px;align-items:center"><img src="{{ stu.ph }}" alt="" style="width:56px;height:56px;flex:none;border-radius:999px;object-fit:cover;background:var(--muted);box-shadow:0 0 0 1px var(--border)"><div style="flex:1;min-width:0"><div style="font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.015em">{{ stu.name }}</div><div style="font-size:13px;color:var(--muted-foreground)">{{ stu.reg }} · {{ stu.cls }} · Main campus</div></div><button onClick="{{ stuClose }}" aria-label="Close" style="width:36px;height:36px;flex:none;border:0;border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:16px;height:16px;opacity:.6"></button></div>
+    <div style="flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ stu.rows }}" as="r" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--muted);font-size:14px"><span style="color:var(--muted-foreground)">{{ r.k }}</span><span style="font-weight:500">{{ r.v }}</span></div></sc-for>
+    </div>
+    <div style="padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px"><button onClick="{{ stuClose }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer">Close</button></div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;bottom:20px;right:20px;z-index:70;background:var(--primary);color:var(--sidebar);padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.2)">{{ toast }}</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Review&quot;}}">
+const I=n=>'https://unpkg.com/lucide-static@0.460.0/icons/'+n+'.svg';
+const RAW=[
+['Aarav Sandhu','M','12 Mar 2018','Gurpreet Sandhu','Simran Sandhu','(647) 555-0113','Ajit','Route 3 · Castlemore'],
+['Ava Thompson','F','02 Jan 2018','Mark Thompson','Laura Thompson','(647) 555-0172','Zorawar','—'],
+['Diljot Grewal','F','19 Jul 2018','Amandeep Grewal','Navneet Grewal','(416) 555-0148','Jujhar','Route 1 · Airport Rd'],
+['Ethan Wong','M','30 Nov 2017','Kevin Wong','Grace Wong','(905) 555-0190','Fateh','Route 3 · Castlemore'],
+['Harleen Gill','F','08 May 2018','Rajinder Gill','Kulwinder Gill','(905) 555-0127','Ajit','Route 2 · Bovaird'],
+['Isabella Rossi','F','14 Feb 2018','Marco Rossi','Elena Rossi','(647) 555-0164','Zorawar','—'],
+['Jasmeet Dhillon','M','23 Sep 2018','Harjit Dhillon','Manpreet Dhillon','(416) 555-0103','','Route 1 · Airport Rd'],
+['Liam O’Connor','M','11 Apr 2018','Sean O’Connor','Mary O’Connor','(905) 555-0156','Fateh','—'],
+['Mehar Bains','F','06 Aug 2018','Sukhdev Bains','Jaspreet Bains','(647) 555-0139','','Route 2 · Bovaird'],
+['Noah Patel','M','27 Jun 2018','Nikhil Patel','Priya Patel','(416) 555-0181','Jujhar','Route 3 · Castlemore'],
+['Olivia Chen','F','15 Oct 2017','David Chen','Mei Chen','(905) 555-0115','Ajit','—'],
+['Sahib Brar','M','03 Dec 2017','Balwinder Brar','Ravneet Brar','(647) 555-0198','','Route 1 · Airport Rd']];
+const KIDM=['1471286174890-9c112ffca5b4','1489710437720-ebb67ec84dd2','1596870230751-ebdfce98ec42','1602030028438-4cf153cbae9e','1524503033411-c9566986fc8f','1503919545889-aef636e10ad4'],KIDF=['1503454537195-1dcabb73ffb9','1516627145497-ae6968895b74','1555009393-f20bdb245c4d','1536640712-4d4c36ff0e4e','1631947430066-48c30d57b943','1621452773781-0f992fd1f5cb'];
+const ADM=['1545696968-1a5245650b36','1607990281513-2c110a25bd8c','1590086782957-93c06ef21604','1595152772835-219674b2a8a6'],ADF=['1611432579699-484f7990b127','1622495966027-e0173192c728','1503342217505-b0a15ec3261c','1588516903720-8ceb67f9ef84','1573497161161-c3e73707e25c','1544717305-2782549b5136','1517677129300-07b130802f46','1557053910-d9eadeed1c58'];
+const FEM=/\b(kaur|mrs|ms|miss|laura|grace|simran|navneet|kulwinder|elena|manpreet|jaspreet|priya|mei|ravneet|mary|carole|harpreet|sarah|emily|jessica|anita|sunita|neha|pooja|linda|susan|karen|lisa|nancy|maria|anna|julie|rachel|olivia|sophia|emma|amandeep k)\b/i,MAL=/\b(singh|mr|mark|kevin|marco|sean|nikhil|david|gurpreet|amandeep|rajinder|harjit|sukhdev|balwinder|rajdeep|john|james|michael|robert|daniel|paul|peter|tom|raj|vikram|arun|sanjay)\b/i;
+const hsh=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))>>>0;return x;};
+const KPH=id=>'https://images.unsplash.com/photo-'+id+'?w=128&h=128&fit=crop&crop=faces&auto=format&q=70';
+const kidPh=(()=>{let m=0,f=0;return RAW.map(r=>KPH(r[1]==='M'?KIDM[m++%6]:KIDF[f++%6]));})();
+const S=RAW.map((r,i)=>({photo:kidPh[i],id:i+1,roll:i+1,reg:'DS-19-'+String(41+i*7).padStart(3,'0'),name:r[0],gender:r[1],dob:r[2],father:r[3],mother:r[4],mobile:r[5],house:r[6],route:r[7],cls:'GRADE 3-A',init:r[0].split(' ').map(w=>w[0]).join(''),isNew:i===8}));
+const OTHER=[['Arjun Mann','GRADE 3-B'],['Chloe Martin','GRADE 3-B'],['Gurnoor Sidhu','GRADE 4-A'],['Mason Lee','GRADE 4-A'],['Tanveer Kaur','GRADE 4-A']].map((r,i)=>({id:100+i,roll:i+3,reg:'DS-20-'+(210+i*5),name:r[0],cls:r[1],gender:i%2?'F':'M',dob:'2017',father:'—',mother:'—',mobile:'—',house:'',route:'—',init:r[0].split(' ').map(w=>w[0]).join(''),isNew:false}));
+OTHER.forEach((o,i)=>o.photo=KPH(o.gender==='M'?KIDM[(i+2)%6]:KIDF[(i+3)%6]));
+const ALLS=[...S,...OTHER];
+const AV=n=>{const up=window.DSPhotos&&window.DSPhotos.get(n);if(up)return up;const st=ALLS.find(x=>x.name===n);if(st)return st.photo;const nm=String(n||'');const f=FEM.test(nm)?true:MAL.test(nm)?false:hsh(nm)%2===0;const pool=f?ADF:ADM;return KPH(pool[hsh(nm)%pool.length]);};
+const CIRCS0=[
+{id:1,cat:'Events',t:'Picture day moved to Thursday, Oct 1',from:'School office',aud:'All staff & families',d:'Sep 29, 2026',imp:true,ackReq:false,acked:false,read:false,att:['Picture-day-schedule.pdf'],body:['Because of the gym floor refinishing, picture day is now Thursday, October 1.','Grade 3 classes are scheduled from 9:15 to 10:00 AM. Please send students to the library in class order.']},
+{id:2,cat:'Health & Safety',t:'Updated allergy list — Grade 3',from:'Health office',aud:'Grade 3 staff',d:'Sep 28, 2026',imp:true,ackReq:true,acked:false,read:false,cls:true,att:['Grade-3-allergy-list.pdf'],body:['Two new nut allergies have been added for 3-A and 3-B. Review the list before snack time and check that EpiPens are in the red classroom bag.','Please acknowledge once you have read the updated list.']},
+{id:3,cat:'Sports',t:'Terry Fox Run supervision rota',from:'PE department',aud:'All staff',d:'Sep 21, 2026',imp:false,ackReq:false,acked:false,read:true,att:['Route-map.pdf','Supervision-rota.xlsx'],body:['Thank you for supervising the route. The rota and map are attached.']},
+{id:4,cat:'Health & Safety',t:'Fire drill procedure 2026–27',from:'Rupinder Sidhu · Principal',aud:'All staff',d:'Sep 8, 2026',imp:false,ackReq:true,acked:true,ackOn:'Sep 9, 2026',read:true,att:[],body:['The updated procedure changes the Grade 3 muster point to the north field.']},
+{id:5,cat:'Class',t:'Welcome back — GRADE 3-A families',from:'You',aud:'Parents · GRADE 3-A',d:'Sep 2, 2026',imp:false,ackReq:false,acked:false,read:true,cls:true,att:[],body:['Welcome to Grade 3! This letter covers our daily routine, library day and how to reach me.']},
+{id:6,cat:'Academic',t:'Term 1 progress report timeline',from:'Amrit Mann · Academic Coordinator',aud:'Grade 1–5 teachers',d:'Sep 25, 2026',imp:false,ackReq:true,acked:false,read:false,att:['Term-1-report-calendar.pdf'],body:['Progress report comments are due Friday, October 16. Coordinators review from October 19 and reports go home on October 28.','Use the comment bank in Marks for consistent wording. Reach out if a student needs an alternate report.']},
+{id:7,cat:'Administrative',t:'Staff meeting — Wednesday, Oct 7 agenda',from:'Rupinder Sidhu · Principal',aud:'All staff',d:'Sep 24, 2026',imp:false,ackReq:false,acked:false,read:true,att:['Staff-meeting-agenda.pdf'],body:['We meet in the library at 3:30 PM. Agenda: fall fair planning, new attendance policy and PD day sign-up.']},
+{id:8,cat:'Events',t:'Parent–teacher interviews — Friday, Oct 2',from:'School office',aud:'All staff & families',d:'Sep 22, 2026',imp:false,ackReq:false,acked:false,read:true,att:[],body:['Interviews run 3:30–7:00 PM in the gym. Families book 10-minute slots online; your schedule appears in Appointments.']}];
+const POLLS0=[{id:'p1',unread:true,t:'Which date works best for the Grade 3 Science Centre trip?',desc:'The centre has three open dates. Pick the one that suits your class schedule; the most popular date will be booked on Oct 2.',from:'Amrit Mann · Academic Coordinator',aud:'Grade 3 teachers',d:'Sep 28, 2026',closes:'Oct 2, 2026',vis:'Results visible to all voters',opts:[['Wed, Oct 21',6],['Thu, Oct 22',3],['Fri, Oct 23',2]],voted:null},
+{id:'p2',t:'Which PD day session would you like to attend?',desc:'Sessions run in parallel on Nov 13. Your choice helps us plan room sizes.',from:'Rupinder Sidhu · Principal',aud:'All staff',d:'Sep 24, 2026',closes:'Sep 30, 2026',vis:'Results visible to all voters',opts:[['Inclusive classrooms',14],['Assessment for learning',9],['Digital tools in the classroom',11],['Staff wellbeing',6]],voted:2},
+{id:'p3',unread:true,t:'Fall fair: which booth can you help with?',desc:'The fair is on Saturday, Oct 17. Each booth needs at least four volunteers.',from:'Parent Council',aud:'All staff',d:'Sep 22, 2026',closes:'Oct 5, 2026',vis:'Results visible to organisers',opts:[['Bake sale',5],['Face painting',8],['Book swap',4],['Games corner',3]],voted:null},
+{id:'p4',t:'Should Grade 3 library day move to Thursday?',desc:'Library staff proposed the change to balance the weekly schedule.',from:'School Library',aud:'Grade 3 teachers',d:'Sep 8, 2026',closes:'Sep 12, 2026',closed:true,vis:'Results visible to all voters',opts:[['Yes, move it',5],['No, keep Tuesday',1]],voted:0}];
+const FORMCATS=[['calendar','School Calendar 2026–27','calendar-days',null],['respect','Respect in School Certificate','badge-check',['Certificate number','Completion date','Certificate (PDF)']],['print','Printing Purchase Order','printer',['Class','Item to print','Copies','Needed by']],['transport','Transportation Request','bus',['Trip or event','Date','Pick-up time','Return time','Number of students']],['daycare','Before & After Day Care','sunrise',['Student','Program','Start date']],['fee','Fee Adjustment Form','receipt',['Student','Reason','Amount','Supporting document']],['sport','Respect in Sport Certificate','trophy',['Certificate number','Completion date','Certificate (PDF)']],['late','DSW Late Staff Sign-in','clock',['Date','Arrival time','Reason']],['incident','DSW Student Incident Report','triangle-alert',['Student','Date and time','Location','What happened','Action taken']],['misconduct','DSW Student Misconduct','shield-alert',['Student','Date','Description','Parent contacted']],['c2k','Commit to Kids Certificate','heart-handshake',['Certificate number','Completion date','Certificate (PDF)']],['address','Change of Address Request','map-pin',['Student','New address','Effective date','Proof of address']]];
+const FSUB0=[{id:'s1',k:'calendar',t:'School calendar 2026–27',d:'Sep 2, 2026',from:'School office',desc:'Key dates for the year: PD days, holidays, report card dates and parent–teacher interviews.',att:['School-calendar-2026-27.pdf'],status:'Published'},
+{id:'s2',unread:true,k:'respect',t:'Respect in School certificate — 2026–27',d:'Sep 21, 2026',from:'HR · Staff compliance',desc:'Upload your current certificate before the deadline. Certificates older than 3 years must be renewed.',status:'Pending',due:'Oct 15, 2026'},
+{id:'s3',k:'print',t:'Term 1 workbooks · GRADE 3-A',d:'Sep 25, 2026',from:'You',desc:'26 copies, double-sided, spiral bound.',status:'Submitted',vals:['GRADE 3-A','Term 1 English workbook','26','Oct 2, 2026']},
+{id:'s4',k:'transport',t:'Bus request — Science Centre trip',d:'Sep 29, 2026',from:'You',desc:'Grade 3 field trip on Wednesday, Oct 21.',status:'Draft',vals:['Science Centre · Grade 3','Oct 21, 2026','9:00 AM','2:30 PM','52']},
+{id:'s5',k:'incident',t:'Playground fall — Ethan Wong',d:'Sep 24, 2026',from:'You',desc:'Minor scrape at recess; first aid given and parent informed.',status:'Submitted',vals:['Ethan Wong · GRADE 3-A','Sep 24, 2026 · 10:05 AM','Junior playground','Slipped on the climbing frame and scraped his knee.','First aid applied; mother called at 10:20 AM.']},
+{id:'s6',unread:true,k:'c2k',t:'Commit to Kids certificate',d:'Sep 8, 2026',from:'HR · Staff compliance',desc:'Required for all staff working with students under 12.',status:'Pending',due:'Oct 30, 2026'}];
+const HBD={'bd-student':[],'bd-staff':[{n:'Mandeep Kaur',r:'Teacher Assistant',d:'Today'},{n:'Rajdeep Singh',r:'Teacher · Mathematics',d:'Thu, Oct 1'},{n:'Carole Bouchard',r:'Teacher · French',d:'Sat, Oct 3'}],'bd-teacher':[]};
+const CCATS=[['Academic','graduation-cap',250],['Events','calendar-days',195],['Health & Safety','heart-pulse',27],['Sports','trophy',150],['Administrative','briefcase',0],['Class','school',75]];
+const PH=id=>'https://images.unsplash.com/photo-'+id+'?w=480&h=480&fit=crop&auto=format&q=70';const PHPOOL=['1509062522246-3755977927d7','1588072432836-e10032774350','1577896851231-70ef18881754','1529390079861-591de354faf5','1560785496-3c9d27877182','1546410531-bb4caa6b424d','1503676260728-1c00da094a0b','1427504494785-3a9ca7044f45','1564981797816-1043664bf78d','1535982330050-f1c2fb79ff78','1497633762265-9d179a990aa6','1491841573634-28140fc7ced7'];
+const ALBUMS=[{id:1,pics:['1452626038306-9aae5e071dd3','1594608661623-aa0bd3a69d98','1606092195730-5d7b9af1efc5','1503454537195-1dcabb73ffb9'],t:'Terry Fox Run 2026',scope:'School',d:'Sep 25, 2026',ev:'Terry Fox Run',n:48},{id:2,pics:['1509062522246-3755977927d7','1588072432836-e10032774350','1577896851231-70ef18881754','1529390079861-591de354faf5'],t:'GRADE 3-A · First week',scope:'Class',d:'Sep 4, 2026',ev:'Back to school',n:22},{id:3,pics:['1555939594-58d7cb561ad1','1506354666786-959d6d497f1a','1516627145497-ae6968895b74','1596495578065-6e0763fa1178'],t:'Welcome-back BBQ',scope:'School',d:'Sep 11, 2026',ev:'Community event',n:36},{id:4,pics:['1506917728037-b6af01a7d403','1508995476428-43d70c3d0042','1477414348463-c0eb7f1359b6','1560785496-3c9d27877182'],t:'GRADE 3 · Pumpkin patch trip',scope:'Class',d:'Oct 14, 2025',ev:'Field trip',n:30}].map(a=>({...a,campus:'Main campus',tiles:a.pics.map(id=>({src:PH(id)}))}));
+const SCR=['home','basic','staff','roles','classes','subjects','mapping','timetable'];
+const TASKS0=['Approve Term 1 report card template','Review expiring police clearances','Publish GRADE 3-B timetable','Assign class teacher for GRADE10-A','Confirm PD day roster'].map((t,i)=>({id:i+1,t,state:'pending',to:'Me',group:i<2?'Today':'Upcoming'}));
+const STAFF0=[
+['Harpreet Kaur','EMP-1184','Class Teacher','Class Teacher','Academics',true,'(905) 555-0144','harpreet.kaur@dasmesh.ca','ok'],
+['Rajdeep Singh','EMP-1102','Teacher','Teacher','Academics',true,'(647) 555-0120','rajdeep.singh@dasmesh.ca','ok'],
+['Amrit Mann','EMP-1021','Class Teacher (Coordinator)','Coordinator Admin','Academics',true,'(416) 555-0133','amrit.mann@dasmesh.ca','exp'],
+['Mandeep Kaur','EMP-1240','Teacher Assistant','Teacher Assistant','Academics',true,'(905) 555-0171','mandeep.kaur@dasmesh.ca','ok'],
+['Simran Dhaliwal','EMP-1198','Dance Teacher','Teacher','Academics',true,'(647) 555-0188','simran.d@dasmesh.ca','missing'],
+['Anita Mehta','EMP-1077','ECE Teacher','Teacher','Weston Child Care Centre',true,'(416) 555-0102','anita.mehta@dasmesh.ca','ok'],
+['Rupinder Sidhu','EMP-1001','Principal','Administrator','General',false,'(905) 555-0100','principal@dasmesh.ca','ok'],
+['Paul Novak','EMP-1305','Driver','Driver','Transportation',false,'(647) 555-0151','paul.novak@dasmesh.ca','exp'],
+['Gurleen Sohi','EMP-1150','Teacher','Teacher','Academics',true,'(905) 555-0165','gurleen.sohi@dasmesh.ca','ok']].map((r,i)=>({id:i+1,name:r[0],code:r[1],desig:r[2],role:r[3],dept:r[4],teaching:r[5],mobile:r[6],email:r[7],comp:r[8],active:i!==7||true,init:r[0].split(' ').map(w=>w[0]).join('')}));
+const CLASSES0=[['GRADE 3-A','3-A',24,12,'Harpreet Kaur','Mandeep Kaur'],['GRADE 3-B','3-B',24,14,'Gurleen Sohi',''],['GRADE 4-A','4-A',26,19,'Rajdeep Singh',''],['Kindergarten-A','KG-A',18,16,'Anita Mehta','Mandeep Kaur'],['GRADE 9-A','9-A',30,22,'Amrit Mann',''],['GRADE10-A','10-A',30,27,'','']].map((r,i)=>({id:i+1,name:r[0],abbr:r[1],cap:r[2],enrolled:r[3],ct:r[4],cct:r[5]}));
+const SUBJ0=[['English','ENG','ENG-01',['GRADE 3-A','GRADE 3-B','GRADE 4-A'],false,true,false],['Mathematics','MAT','MAT-01',['GRADE 3-A','GRADE 3-B','GRADE 4-A'],false,true,true],['Social Studies','SST','SST-01',['GRADE 3-A','GRADE 3-B'],false,true,false],['Science','SCI','SCI-01',['GRADE 3-A','GRADE 4-A'],false,true,true],['Punjabi','PUN','PUN-01',['GRADE 3-A','GRADE 3-B','GRADE 4-A'],false,true,false],['Library','LIB','LIB-01',['GRADE 3-A'],true,false,false],['Dance','DAN','DAN-01',['GRADE 3-A','GRADE 3-B'],true,false,false]].map((r,i)=>({id:i+1,name:r[0],abbr:r[1],code:r[2],cls:r[3],excl:r[4],final:r[5],split:r[6]}));
+const MAP0={'GRADE 3-A':{English:'Harpreet Kaur',Mathematics:'Rajdeep Singh','Social Studies':'Harpreet Kaur',Science:'Anita Mehta',Punjabi:'Gurleen Sohi',Library:'Harpreet Kaur',Dance:'Simran Dhaliwal'},'GRADE 3-B':{English:'Harpreet Kaur',Mathematics:'Rajdeep Singh','Social Studies':'',Punjabi:'Gurleen Sohi',Dance:'Simran Dhaliwal'},'GRADE 4-A':{English:'Harpreet Kaur',Mathematics:'Rajdeep Singh',Science:'',Punjabi:'Gurleen Sohi'}};
+const PER0=[{n:'P1',s:'08:30',e:'09:15'},{n:'P2',s:'09:15',e:'10:00'},{n:'Recess',s:'10:00',e:'10:15',b:true},{n:'P3',s:'10:15',e:'11:00'},{n:'P4',s:'11:00',e:'11:45'},{n:'Lunch',s:'11:45',e:'12:30',b:true},{n:'P5',s:'12:30',e:'13:15'},{n:'P6',s:'13:15',e:'14:00'},{n:'P7',s:'14:00',e:'14:45'}];
+const DAYS=['Mon','Tue','Wed','Thu','Fri'];
+const TT0={Mon:['English','Mathematics','','Social Studies','Science','','Punjabi','Library',''],Tue:['English','Mathematics','','Dance','Social Studies','','Science','','Mathematics'],Wed:['English','Social Studies','','Mathematics','Punjabi','','','Science',''],Thu:['Mathematics','English','','Science','Dance','','Social Studies','Punjabi',''],Fri:['English','Mathematics','','','Science','','Social Studies','','']};
+const BUSY={'Harpreet Kaur|Tue|3':'ENG · GRADE 3-B','Rajdeep Singh|Wed|3':'MAT · GRADE 4-A'};
+const DESIGS=['Administrator','Teacher','Office Administrator','Teacher Assistant','Driver','Dance Teacher','Transportation','Class Teacher','Class Teacher (LTP)','Class Teacher (Coordinator)','Class Teacher (Coordinator Admin)','ECE Teacher','Child Care Assistant','Principal','General'];
+const ROLES=['Administrator','Teacher','Class Teacher','Accountant','Office Admin','Driver','Transport Manager','Coordinator Admin','Teacher Assistant','General/Casual/Substitute','Admission Coordinator','Transport Supervisor'];
+const DEPTS=['Casual/Substitute','Weston Child Care Centre','Transportation','Academics','General'];
+const HIST=[{w:'Today 09:12',who:'Office Admin',t:'GRADE 3-A · Tue P4: Music → Dance'},{w:'Mon 16:40',who:'Office Admin',t:'GRADE 4-A · period times updated'},{w:'22 Sep',who:'Rupinder Sidhu',t:'GRADE 3-B timetable created'}];
+class Component extends DCLogic {
+  state={screen:'home',dialog:null,ncCat:'Class',ncAud:'Parents',ncTitle:'',ncText:'',ncAck:false,ncImp:false,ncSms:false,ncEmail:false,ncDept:'',ncForm:'',ncFiles:[],ncType:'role',ncRoles:['Teacher','Class Teacher'],ncClsSel:['GRADE 3-A'],ncWhen:'now',ncAt:'2026-09-30T08:00',ncTried:false,circs:CIRCS0,polls:POLLS0,fsubs:FSUB0,tasks:TASKS0,hmCat:'circ',hmSel:null,hmWish:'',hmRead:{},cTabC:'all',hcCat:'all',ay:'2026–2027',profOpen:false,hqScope:'Students',hq:'',hqOn:false,hqI:0,stuSel:null,setOpen:false,staff:STAFF0,classes:CLASSES0,subjects:SUBJ0,map:MAP0,tt:TT0,per:PER0,
+    q:'',fRole:'All roles',fDept:'All departments',fStatus:'Active',fTeach:'Any',drawer:null,step:1,editStaff:null,
+    clsDlg:null,subDlg:null,mapCls:'GRADE 3-A',mapDirty:false,ttCls:'GRADE 3-A',ttView:'build',cell:null,menu:false,toast:''};
+  go=(sc,x)=>()=>{if(!SCR.includes(sc)){this.flash('Opens in the Teacher Portal');return;}this.setState({rNav:false,screen:sc,drawer:null,clsDlg:null,subDlg:null,cell:null,menu:false,...(x||{})});};
+  val=k=>e=>this.setState({[k]:e.target.type==='checkbox'?e.target.checked:e.target.value});
+  flash=t=>{this.setState({toast:t});clearTimeout(this._t);this._t=setTimeout(()=>this.setState({toast:''}),2600);};
+  tabs(key,items){return items.map(([id,label])=>{const on=this.state[key]===id;return{label,bg:on?'#fff':'transparent',fg:on?'#fff':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',go:()=>this.setState({[key]:id,cell:null})};});}
+  componentDidMount(){this._slash=e=>{const tg=(e.target.tagName||'').toLowerCase();if(e.key==='/'&&!['input','textarea','select'].includes(tg)&&!e.target.isContentEditable&&this._hqEl){e.preventDefault();this._hqEl.focus();}};window.addEventListener('keydown',this._slash);this._rs=()=>this.setState({vw:document.documentElement.clientWidth});this._rs();window.addEventListener('resize',this._rs);}
+  home(s,o){
+    const W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const pd=d=>new Date(d),dk=d=>{const x=pd(d);return isNaN(x)?0:x.getTime();};
+    const dl=d=>{const x=pd(d);if(isNaN(x))return d;const l=x.toLocaleDateString('en-US',{month:'short',day:'2-digit'})+', '+W[x.getDay()];return d==='Sep 29, 2026'?'Today · '+l:l;};
+    const tone=h=>({tbg:'oklch(0.95 0.04 '+h+')',tfg:'oklch(0.42 0.11 '+h+')'});
+    const TY={circ:['Circular','file-text',195],poll:['Poll','vote',250],gal:['Gallery','images',150],form:['Form','clipboard-list',70],doc:['Document','calendar-days',70],bd:['Birthday','cake',350]};
+    const FST={Pending:['oklch(0.96 0.05 85)','oklch(0.45 0.1 60)'],Draft:['var(--muted)','#404040'],Submitted:['var(--success-soft)','var(--success-ink)'],Published:['oklch(0.95 0.04 195)','oklch(0.42 0.11 195)']};
+    const stop=e=>{e&&e.stopPropagation&&e.stopPropagation();};
+    const sel=s.hmSel,cat=s.hmCat,wide=!o.phone;
+    const isSel=(t,id)=>!!sel&&sel.t===t&&sel.id===id;
+    const rd=(t,id,flag)=>!!flag&&!s.hmRead[t+'|'+id];
+    const base=(t,id,extra,un)=>({...tone(TY[t][2]),dot:!!un,typeL:TY[t][0],icon:I(TY[t][1]),isCirc:t==='circ',isPoll:t==='poll',isGal:t==='gal',isForm:t==='form',isDoc:t==='doc',isBd:t==='bd',cbd:isSel(t,id)?'var(--primary)':'var(--border)',csh:isSel(t,id)?'0 0 0 3px oklch(0.92 0.04 165)':'0 1px 2px rgba(0,0,0,.04)',open:()=>this.setState({hmSel:{t,id},hmWish:'',hmRead:{...s.hmRead,[t+'|'+id]:true},...(extra||{})})});
+    const pollV=p=>{const total=p.opts.reduce((a,b)=>a+b[1],0),res=p.voted!=null||!!p.closed;const st=p.closed?['Closed','var(--muted)','#525252']:p.voted!=null?['Voted','var(--success-soft)','var(--success-ink)']:['Awaiting your vote','oklch(0.96 0.05 85)','oklch(0.45 0.1 60)'];
+      return {total,stL:st[0],stBg:st[1],stFg:st[2],closeL:p.closed?'Closed '+p.closes:'Closes '+p.closes,opts:p.opts.map(([l,n],i)=>{const pct=total?Math.round(n*100/total):0,mine=p.voted===i;return {l,pct,w:pct+'%',mine,canVote:!res,showRes:res,fw:mine?600:500,barBg:mine?'oklch(0.92 0.05 165)':'var(--muted)',obd:mine?'var(--primary)':'var(--border)',
+        vote:e=>{stop(e);this.setState({polls:s.polls.map(q=>q.id===p.id?{...q,voted:i,opts:q.opts.map((x,j)=>j===i?[x[0],x[1]+1]:x)}:q)});this.flash('Vote recorded · '+l);}};})};};
+    const itemsFor=k=>{const FC=FORMCATS.find(x=>x[0]===k);
+      if(k==='circ')return s.circs.filter(x=>s.cTabC==='unread'?!x.read:s.cTabC==='read'?x.read:true).map(x=>({...x,...base('circ',x.id,{circs:s.circs.map(y=>y.id===x.id?{...y,read:true}:y)},!x.read),unread:!x.read,needAck:x.ackReq&&!x.acked,ackDone:x.ackReq&&x.acked,hasAtt:x.att.length>0,nAtt:x.att.length,excerpt:x.body.join(' ')}));
+      if(k==='poll')return s.polls.map(p=>({...p,...base('poll',p.id,null,rd('poll',p.id,p.unread)),...pollV(p)}));
+      if(k==='gal')return ALBUMS.map(a=>({id:a.id,t:a.t,d:a.d,from:a.scope+' album · '+a.ev,n:a.n,...base('gal',a.id,null,rd('gal',a.id,a.id===1)),thumbs:[...a.pics.slice(0,4),PHPOOL[0]].map((id,i)=>({src:PH(id),last:i===4,more:'+'+(a.n-5)}))}));
+      if(FC)return s.fsubs.filter(x=>x.k===k).map(x=>{const st=FST[x.status]||FST.Draft;return {...x,...base(FC[3]?'form':'doc',x.id,null,rd(FC[3]?'form':'doc',x.id,x.unread)),stBg:st[0],stFg:st[1],hasDue:!!x.due&&x.status!=='Submitted',act:x.status==='Submitted'?'View submission':x.status==='Draft'?'Continue draft':x.status==='Published'?'Open':'Fill form',hasAtt:!!(x.att&&x.att.length),att:x.att||[]};});
+      if(k.startsWith('bd-'))return (HBD[k]||[]).map((p,i)=>({...p,t:p.n,...base('bd',k+'|'+i),ph:AV(p.n),init:p.n.split(' ').map(w=>w[0]).join('').slice(0,2)}));
+      return [];};
+    const byDate=items=>{const g=[];[...items].sort((a,b)=>dk(b.d)-dk(a.d)).forEach(it=>{const L=dl(it.d);let x=g.find(y=>y.label===L);if(!x){x={label:L,gid:'',items:[],none:false,noneT:''};g.push(x);}x.items.push(it);});return g;};
+    const jump=k=>()=>{this.setState({hmCat:k,hmSel:null});if(typeof window!=='undefined'&&window.scrollY>0)window.scrollTo({top:0,behavior:'smooth'});};
+    const row=(k,l,ic,n)=>{const on=cat===k;return {k,l,icon:I(ic),n,bg:on?'oklch(0.95 0.03 165)':'transparent',fg:on?'var(--primary)':'#262626',fw:on?600:400,nfg:n?(on?'var(--primary)':'oklch(0.45 0.12 250)'):'var(--muted-foreground)',go:jump(k)};};
+    const panel=[{label:'Timeline',icon:I('history'),items:[row('circ','Circulars','file-text',s.circs.length),row('poll','Polls','vote',s.polls.length),row('gal','Galleries','images',ALBUMS.length)]},
+      {label:'Forms',icon:I('clipboard-list'),items:FORMCATS.map(x=>row(x[0],x[1],x[2],s.fsubs.filter(y=>y.k===x[0]).length))},
+      {label:'Birthday / Anniversary',icon:I('gift'),items:[row('bd-student','Student Birthdays','cake',HBD['bd-student'].length),row('bd-staff','Staff Birthdays','gift',HBD['bd-staff'].length),row('bd-teacher','Teacher Anniversaries','award',HBD['bd-teacher'].length)]}];
+    const cu=s.circs.filter(x=>!x.read).length,ca=s.circs.filter(x=>x.ackReq&&!x.acked).length;
+    const op=s.polls.filter(p=>!p.closed).length,nv=s.polls.filter(p=>!p.closed&&p.voted==null).length;
+    const fNeed=s.fsubs.filter(x=>x.status==='Pending'||x.status==='Draft').length;
+    const circItems=itemsFor('circ');
+    const formGroups=FORMCATS.map(fc=>({fc,items:itemsFor(fc[0])})).filter(x=>x.items.length).map(x=>({label:x.fc[1],gid:'hm-sec-'+x.fc[0],items:x.items,none:false,noneT:''}));
+    const newForms=FORMCATS.filter(x=>x[3]).map(x=>({l:x[1],icon:I(x[2]),go:()=>this.setState({hmSel:{t:'form',id:'new',k:x[0]}})}));
+    const bdGroups=[['bd-student','Student Birthdays'],['bd-staff','Staff Birthdays'],['bd-teacher','Teacher Anniversaries']].map(([k,l])=>{const it=itemsFor(k);return {label:l,gid:'hm-sec-'+k,items:it,none:!it.length,noneT:'None this week'};});
+    const secs=[
+      {k:'circ',title:'Circulars',icon:I('file-text'),...tone(195),sum:[cu+' unread',ca?ca+' to acknowledge':''].filter(Boolean).join(' · '),isCirc:true,groups:byDate(circItems),empty:!circItems.length,emptyT:'No circulars match these filters.',hasAct:o.can('circCreate'),actL:'New class circular',act:()=>this.setState({dialog:'circ'})},
+      {k:'poll',title:'Polls',icon:I('vote'),...tone(250),sum:op+' open'+(nv?' · '+nv+' awaiting your vote':''),groups:byDate(itemsFor('poll'))},
+      {k:'gal',title:'Galleries',icon:I('images'),...tone(150),sum:ALBUMS.length+' albums · '+ALBUMS.reduce((a,b)=>a+b.n,0)+' photos',groups:byDate(itemsFor('gal')),hasAct:true,actL:'Open Image Gallery',act:this.go('gallery')},
+      {k:'forms',title:'Forms',icon:I('clipboard-list'),...tone(70),sum:s.fsubs.length+' items'+(fNeed?' · '+fNeed+' need action':''),groups:formGroups,hasNew:true,newForms},
+      {k:'bd',title:'Birthday / Anniversary',icon:I('gift'),...tone(350),sum:'This week',groups:bdGroups}
+    ].map(x=>({isCirc:false,empty:false,emptyT:'',hasAct:false,actL:'',act:null,hasNew:false,newForms:[],...x,id:'hm-sec-'+x.k}));
+    this._hmSpyKeys=['circ','poll','gal',...formGroups.map(g=>g.gid.slice(7)),'bd-student','bd-staff','bd-teacher'];
+    const rootRef=()=>{if(this._hmSpy&&typeof window!=='undefined'){window.removeEventListener('scroll',this._hmSpy);this._hmSpy=null;}};
+    const fcCur=FORMCATS.find(x=>x[0]===cat);let view;
+    if(fcCur){const it=itemsFor(cat),fs=secs.find(x=>x.k==='forms');view=[{...fs,title:fcCur[1],icon:I(fcCur[2]),sum:it.length+(it.length===1?' item':' items'),groups:byDate(it),empty:!it.length,emptyT:fcCur[3]?'Nothing here yet — start a new one below.':'Nothing here yet.',hasNew:!!fcCur[3],newForms:fcCur[3]?[{l:'New '+fcCur[1],icon:I(fcCur[2]),go:()=>this.setState({hmSel:{t:'form',id:'new',k:cat}})}]:[]}];}
+    else if(String(cat).startsWith('bd-')){const bs=secs.find(x=>x.k==='bd'),g=bdGroups.find(x=>x.gid==='hm-sec-'+cat)||bdGroups[0];view=[{...bs,title:g.label,groups:[{...g,label:'This week'}]}];}
+    else view=secs.filter(x=>x.k===cat).length?secs.filter(x=>x.k===cat):secs.slice(0,1);
+    const tdk=d=>dk(d==='Today'?'Sep 29, 2026':d);
+    const sd=d=>{const x=pd(d);return isNaN(x)?d:d==='Sep 29, 2026'?'Today':x.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+    const toHome=(t,id,c,extra)=>this.go('home',{hmSel:{t,id},hmWish:'',hmRead:{...s.hmRead,[t+'|'+id]:true},hmCat:c,hcCat:'all',cTabC:'all',...(extra||{})});
+    const P=(l,bg,fg)=>({pl:l||'',pbg:bg,pfg:fg,hasPill:!!l});
+    const TI=(t,id,d,title,meta,un,c,pill,extra)=>({...tone(TY[t][2]),icon:I(TY[t][1]),typeL:TY[t][0],t:title,meta,when:sd(d),dk:tdk(d),dot:!!un,thumbs:[],hasThumbs:false,...P(),...(pill||{}),go:toHome(t,id,c,extra)});
+    const tPool={
+      circ:s.circs.map(x=>TI('circ',x.id,x.d,x.t,x.from,!x.read,'circ',x.ackReq&&!x.acked?P('Acknowledge','oklch(0.96 0.05 85)','oklch(0.45 0.1 60)'):x.imp?P('Important','oklch(0.96 0.03 27)','oklch(0.5 0.2 27)'):null,{circs:s.circs.map(y=>y.id===x.id?{...y,read:true}:y)})),
+      poll:s.polls.map(p=>{const v=pollV(p);return TI('poll',p.id,p.d,p.t,v.total+' votes · '+v.closeL,rd('poll',p.id,p.unread),'poll',P(v.stL,v.stBg,v.stFg));}),
+      gal:ALBUMS.map(a=>({...TI('gal',a.id,a.d,a.t,a.n+' photos · '+a.scope+' album',rd('gal',a.id,a.id===1),'gal'),thumbs:a.pics.slice(0,4).map(id=>({src:PH(id)})),hasThumbs:true})),
+      form:s.fsubs.map(x=>{const fc=FORMCATS.find(y=>y[0]===x.k)||[];const t=fc[3]?'form':'doc';const st=FST[x.status]||FST.Draft;return TI(t,x.id,x.d,x.t,x.from+(x.due&&x.status!=='Submitted'?' · Due '+x.due:''),rd(t,x.id,x.unread),x.k,P(x.status,st[0],st[1]));}),
+      bd:['bd-student','bd-staff','bd-teacher'].flatMap(k=>(HBD[k]||[]).map((p,i)=>({...TI('bd',k+'|'+i,p.d,p.n,p.r,false,k),when:p.d,typeL:k==='bd-teacher'?'Anniversary':'Birthday'})))};
+    const latest=a=>[...a].sort((x,y)=>y.dk-x.dk)[0];
+    const tAll=[latest(tPool.circ),latest(tPool.poll),latest(tPool.gal),latest(tPool.form),tPool.bd.find(b=>b.when==='Today')].filter(Boolean).sort((a,b)=>b.dk-a.dk);
+    const hmToday=(!tPool[s.tl]?tAll:s.tl==='bd'?tPool.bd:[...tPool[s.tl]].sort((a,b)=>b.dk-a.dk)).slice(0,5).map((x,i,a)=>({...x,notLast:i<a.length-1}));
+    let sh=null;
+    if(sel){
+      if(sel.t==='circ'){const x=s.circs.find(y=>y.id===sel.id);if(x)sh={...base('circ',x.id),title:x.t,meta:x.from+' · To '+x.aud+' · '+x.d,cat:x.cat,imp:x.imp,body:x.body,att:x.att,hasAtt:x.att.length>0,needAck:x.ackReq&&!x.acked,ackDone:x.ackReq&&x.acked,ackOn:x.ackOn,ack:()=>{this.setState({circs:s.circs.map(y=>y.id===x.id?{...y,acked:true,read:true,ackOn:'Sep 29, 2026'}:y)});this.flash('Acknowledged · the sender can see this');}};}
+      else if(sel.t==='poll'){const p=s.polls.find(y=>y.id===sel.id);if(p)sh={...base('poll',p.id),...pollV(p),title:p.t,meta:p.from+' · To '+p.aud+' · '+p.d,desc:p.desc,vis:p.vis};}
+      else if(sel.t==='gal'){const a=ALBUMS.find(y=>y.id===sel.id);if(a)sh={...base('gal',a.id),title:a.t,meta:a.scope+' album · '+a.ev+' · '+a.d,n:a.n,photos:[...new Set([...a.pics,...PHPOOL])].slice(0,12).map(id=>({src:PH(id)})),openGal:this.go('gallery',{gAlb:a.id,hmSel:null})};}
+      else if(sel.t==='form'||sel.t==='doc'){const x=sel.id==='new'?{id:'new',k:sel.k,t:'New submission',d:'Sep 29, 2026',from:'You',desc:'',status:'Draft',isNew:true}:s.fsubs.find(y=>y.id===sel.id);const fc=x&&FORMCATS.find(y=>y[0]===x.k);
+        if(x&&fc){const st=FST[x.status]||FST.Draft,done=x.status==='Submitted'||x.status==='Published';sh={...base(fc[3]?'form':'doc',x.id),typeL:fc[1],title:x.t,meta:x.from+' · '+x.d,desc:x.desc,hasDesc:!!x.desc,status:x.status,stBg:st[0],stFg:st[1],hasDue:!!x.due&&!done,due:x.due,att:x.att||[],hasAtt:!!(x.att&&x.att.length),fields:(fc[3]||[]).map((l,i)=>({l,v:(x.vals||[])[i]||'',ro:done,ed:!done,key:x.id+i})),hasFields:!!fc[3],canSubmit:!!fc[3]&&!done,submitted:!!fc[3]&&x.status==='Submitted',
+          submit:()=>{if(x.isNew){const nid='n'+Date.now();this.setState({fsubs:[{id:nid,k:x.k,t:fc[1]+' — new submission',d:'Sep 29, 2026',from:'You',desc:'Submitted from Home.',status:'Submitted'},...s.fsubs],hmSel:{t:'form',id:nid}});}else this.setState({fsubs:s.fsubs.map(y=>y.id===x.id?{...y,status:'Submitted'}:y)});this.flash('Submitted · '+fc[1]);},
+          draft:()=>{if(!x.isNew)this.setState({fsubs:s.fsubs.map(y=>y.id===x.id?{...y,status:'Draft'}:y)});this.flash('Draft saved');}};}}
+      else if(sel.t==='bd'){const [bk,bi]=String(sel.id).split('|');const p=(HBD[bk]||[])[+bi];if(p)sh={...base('bd',sel.id),typeL:bk==='bd-teacher'?'Anniversary':'Birthday',title:p.n,meta:p.r+' · '+p.d,ph:AV(p.n),init:p.n.split(' ').map(w=>w[0]).join('').slice(0,2),wish:s.hmWish||('Happy birthday, '+p.n.split(' ')[0]+'! Wishing you a wonderful year ahead.'),setWish:this.val('hmWish'),send:()=>{this.setState({hmSel:null});this.flash('Wishes sent to '+p.n);}};}
+    }
+    return {hmCols:wide?'minmax(0,72fr) minmax(220px,28fr)':'minmax(0,1fr)',hmPos:wide?'sticky':'static',hmOrder:wide?0:-1,hmMaxH:wide?'none':'240px',hmOv:wide?'visible':'auto',hmTop:wide?Math.min(80,(typeof window!=='undefined'?window.innerHeight:800)-(s.hmH||0)-16)+'px':'auto',hmAsideRef:el=>{if(el){const h=el.offsetHeight;if(Math.abs(h-(this.state.hmH||0))>2)this.setState({hmH:h});}},hmRootRef:rootRef,
+      hmToday,hmPanel:panel,hmTasks:s.tasks.filter(t=>t.state==='pending').length,goHmTasks:this.go('tasks'),hmSecs:view,
+      hmStat:[['all','All'],['unread','Unread'],['read','Read']].map(([k,l])=>{const on=(['unread','read'].includes(s.cTabC)?s.cTabC:'all')===k;const n=s.circs.filter(x=>k==='unread'?!x.read:k==='read'?x.read:true).length;return {label:l,count:n,bg:on?'var(--card)':'transparent',fg:on?'var(--foreground)':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.08)':'none',go:()=>this.setState({cTabC:k,hmSel:null})};}),
+      hmCatSel:s.hcCat,setHmCatSel:e=>this.setState({hcCat:e.target.value,hmSel:null}),hmCatOpts:CCATS.map(c=>c[0]),
+      hmSheet:!!sh,hmSh:sh||{fields:[],opts:[],photos:[],body:[],att:[]},hmClose:()=>this.setState({hmSel:null}),hmPrint:()=>{const src=document.getElementById('hm-sheet');if(!src)return;const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentDocument;const head=[...document.querySelectorAll('style,link[rel="stylesheet"]')].map(n=>n.outerHTML).join('');d.open();d.write('<!doctype html><html><head><meta charset="utf-8"><title>'+String((sh&&sh.title)||'Print').replace(/</g,'&lt;')+'</title>'+head+'<style>@page{margin:14mm}html,body{background:#fff!important;margin:0}#hm-sheet{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important;border:0!important;height:auto!important;display:block!important}#hm-sheet *{overflow:visible!important;max-height:none!important}[data-noprint]{display:none!important}textarea,input{border:1px solid #E3E6EA!important}</style></head><body>'+src.outerHTML+'</body></html>');d.close();const go=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){}setTimeout(()=>f.remove(),2000);};Promise.all([...d.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000);}))).then(()=>setTimeout(go,150));},hmSW:o.phone?'100vw':'min(760px,94vw)'};
+  }
+  ncReset(){if(this._ncEd)this._ncEd.innerHTML='';return {ncTitle:'',ncText:'',ncAck:false,ncImp:false,ncSms:false,ncEmail:false,ncDept:'',ncForm:'',ncFiles:[],ncType:'role',ncRoles:['Teacher','Class Teacher'],ncClsSel:['GRADE 3-A'],ncWhen:'now',ncTried:false};}
+  hqVals(s,phone){
+    const t=s.hq.trim().toLowerCase(),isS=s.hqScope==='Students';
+    const pool=isS?ALLS.map(x=>({id:x.id,name:x.name,sub:x.reg+' · '+x.cls+(x.father&&x.father!=='—'?' · '+x.father+', '+x.mother:''),hay:[x.name,x.reg,x.cls,x.father,x.mother,x.mobile].join(' '),tag:'Active',tbg:'var(--success-soft)',tfg:'var(--success-ink)',ph:x.photo||AV(x.name),open:()=>this.setState({hqOn:false,stuSel:x.id})}))
+      :s.staff.map(x=>({id:x.id,name:x.name,sub:x.code+' · '+x.desig+' · '+x.email,hay:[x.name,x.code,x.desig,x.role,x.dept,x.email,x.mobile].join(' '),tag:x.teaching?'Teaching':'Non-teaching',tbg:'var(--muted)',tfg:'#404040',ph:AV(x.name),open:()=>this.setState({hqOn:false,hq:'',rNav:false,screen:'staff',drawer:'staff',step:1,editStaff:x.id})}));
+    const words=t.split(/\s+/).filter(Boolean);
+    const all=pool.filter(x=>words.every(w=>x.hay.toLowerCase().includes(w)));
+    const res=all.slice(0,6),hi=Math.min(s.hqI,Math.max(0,res.length-1));
+    this._hqRes=res;
+    const st=s.stuSel!=null?ALLS.find(x=>x.id===s.stuSel):null;
+    return {hq:s.hq,hqScope:s.hqScope,hqRef:el=>{this._hqEl=el;},
+      setHq:e=>this.setState({hq:e.target.value,hqOn:true,hqI:0}),hqFocus:()=>this.setState({hqOn:true}),
+      hqKey:e=>{const n=this._hqRes.length;if(e.key==='Escape'){this.setState({hqOn:false});e.target.blur();}else if(e.key==='ArrowDown'&&n){e.preventDefault();this.setState({hqOn:true,hqI:(hi+1)%n});}else if(e.key==='ArrowUp'&&n){e.preventDefault();this.setState({hqI:(hi-1+n)%n});}else if(e.key==='Enter'&&n){e.preventDefault();this._hqRes[hi].open();}},
+      hqShow:s.hqOn&&!!t,hqClose:()=>this.setState({hqOn:false}),
+      hqRes:res.map((x,i)=>({...x,bg:i===hi?'var(--muted)':'transparent',hover:()=>{if(this.state.hqI!==i)this.setState({hqI:i});}})),
+      hqCount:all.length>res.length?'Showing '+res.length+' of '+all.length:all.length+(all.length===1?' match':' matches'),
+      hqEmpty:!all.length,hqEmptyT:isS?'No students match “'+s.hq.trim()+'”. Try a name, Student ID or parent name.':'No staff match “'+s.hq.trim()+'”. Try a name, code or email.',
+      setHqScope:e=>{this.setState({hqScope:e.target.value,hqI:0,hqOn:!!s.hq.trim()});if(this._hqEl)this._hqEl.focus();},
+      hqPh:isS?'Type here to search for student':'Type here to search for staff',
+      hqReset:()=>{this.setState({hq:'',hqI:0,hqOn:false});if(this._hqEl)this._hqEl.focus();},
+      stuOpen:!!st,stuClose:()=>this.setState({stuSel:null}),stuW:phone?'100vw':'min(480px,94vw)',
+      stu:st?{name:st.name,reg:st.reg,cls:st.cls,ph:st.photo||AV(st.name),rows:[['Student ID',st.reg],['Class',st.cls],['Roll no.',st.roll],['Gender',st.gender==='M'?'Male':'Female'],['Date of birth',st.dob],['Father',st.father],['Mother',st.mother],['Mobile',st.mobile],['House',st.house||'—'],['Transport',st.route||'—']].map(([k,v])=>({k,v:String(v??'—')}))}:{name:'',reg:'',cls:'',ph:'',rows:[]}};
+  }
+  renderVals(){
+    const s=this.state,vw=this.state.vw||1280,narrow=vw<1024,phone=vw<640,flags=this.props.showFlags??true;
+    const is={};SCR.forEach(k=>is[k]=s.screen===k);
+    const BASIC=[['staff','Staff','users',s.staff.length,'Directory, logins and compliance'],['roles','Roles & designations','shield-check',ROLES.length,'Access roles and job titles'],['classes','Classes','school',s.classes.length,'Sections, capacity and class teachers'],['subjects','Subjects','book-open',s.subjects.length,'Subject codes, classes and exam rules'],['mapping','Teacher–subject mapping','link','','Who teaches each subject, per class']];
+    const inBasic=BASIC.some(b=>b[0]===s.screen);
+    const basicItems=BASIC.map(([id,label,ic,n,desc])=>({label,desc,icon:I(ic),badge:n===''?'':String(n),hasBadge:n!=='',go:this.go(id)}));
+    const NAV=[['',[['home','Home','house',''],['basic','Basic setup','settings','']]],['Academics',[['timetable','Timetable','calendar-days','']]]];
+    let crumb='',crumbGroup='Home',crumbTitle='My Timeline';const navC=s.navClosed||{};const nav=NAV.map(([label,items])=>({label,exp:navC[label]?'false':'true',rot:navC[label]?'rotate(-90deg)':'none',show:!label||!navC[label],toggle:()=>this.setState(x=>({navClosed:{...(x.navClosed||{}),[label]:!(x.navClosed||{})[label]}})),items:items.map(([id,l,ic,n])=>{const on=s.screen===id;const act=on||(id==='basic'&&inBasic);if(on&&label){crumbGroup=label;crumbTitle=l;}if(on&&id==='basic'){crumbGroup='Home';crumbTitle='Basic setup';}return{label:l,icon:I(ic),badge:n===''?'':String(n),active:act?'true':'false',go:this.go(id)};})}));
+    const q=s.q.toLowerCase();
+    const COMP={ok:['Compliant','var(--success-soft)','var(--success-ink)'],exp:['Expiring soon','oklch(0.97 0.04 85)','oklch(0.48 0.12 65)'],missing:['Missing docs','oklch(0.96 0.03 25)','oklch(0.5 0.18 25)']};
+    const staff=s.staff.filter(x=>(!q||[x.name,x.code,x.email,x.mobile].join(' ').toLowerCase().includes(q))&&(s.fRole==='All roles'||x.role===s.fRole)&&(s.fDept==='All departments'||x.dept===s.fDept)&&(s.fTeach==='Any'||(s.fTeach==='Teaching')===x.teaching)).map(x=>({...x,teachLbl:x.teaching?'Teaching':'Non-teaching',cLbl:COMP[x.comp][0],cBg:COMP[x.comp][1],cFg:COMP[x.comp][2],edit:()=>this.setState({drawer:'staff',step:1,editStaff:x.id})}));
+    const ed=s.staff.find(x=>x.id===s.editStaff)||{name:'',code:'EMP-'+(1306+s.staff.length),desig:'Teacher',role:'Teacher',dept:'Academics',email:'',mobile:''};
+    const steps=[['Employee details','Login, job and compliance'],['Misc details','Teaching, personal, contact'],['Profile photo','PNG, JPG or GIF · max 25 MB']].map(([t,d],i)=>({n:i+1,t,d,bg:s.step===i+1?'var(--primary)':s.step>i+1?'var(--success)':'var(--border)',fg:s.step>=i+1?'#fff':'var(--muted-foreground)',fw:s.step===i+1?600:400,go:()=>this.setState({step:i+1})}));
+    const certs=[['Teacher licence (OCT)','2026-01-10','2031-01-10'],['Police clearance (VSC)','2025-08-01','2026-10-15'],['Child abuse clearance','2025-08-01','2027-08-01'],['First aid certificate','2024-11-20','2027-11-20']].map(([k,a,b])=>({k,a,b,warn:b<'2026-12-31'}));
+    const classes=s.classes.map(c=>({...c,pct:Math.round(c.enrolled/c.cap*100)+'%',w:Math.round(c.enrolled/c.cap*100)+'%',ctLbl:c.ct||'Not assigned',ctFg:c.ct?'var(--foreground)':'oklch(0.5 0.18 25)',cctLbl:c.cct||'—',edit:()=>this.setState({clsDlg:c.id})}));
+    const clsE=s.classes.find(c=>c.id===s.clsDlg)||{name:'',abbr:'',cap:24,ct:'',cct:''};
+    const teachers=s.staff.filter(x=>x.teaching).map(x=>x.name);
+    const subjects=s.subjects.map(x=>({...x,clsLbl:x.cls.join(', '),exam:x.excl?'Excluded from exams':(x.final?'Counts to final grade':'')+(x.split?' · split marks':''),edit:()=>this.setState({subDlg:x.id})}));
+    const subE=s.subjects.find(x=>x.id===s.subDlg)||{name:'',abbr:'',code:'',cls:[],excl:false,final:true,split:false};
+    const allCls=s.classes.map(c=>({name:c.name,on:subE.cls.includes(c.name)}));
+    const mp=s.map[s.mapCls]||{};
+    const mapRows=s.subjects.filter(x=>x.cls.includes(s.mapCls)).map(x=>({name:x.name,code:x.code,t:mp[x.name]||'',miss:!mp[x.name],set:e=>this.setState({mapDirty:true,map:{...s.map,[s.mapCls]:{...mp,[x.name]:e.target.value}}})}));
+    const mapList=s.classes.map(c=>{const m=s.map[c.name]||{};const subs=s.subjects.filter(x=>x.cls.includes(c.name));const on=c.name===s.mapCls;return{name:c.name,miss:subs.some(x=>!m[x.name]),bg:on?'var(--sidebar-accent)':'transparent',fg:'var(--foreground)',sh:'none',fw:on?500:400,go:()=>this.setState({mapCls:c.name})};});
+    const mapMissing=mapRows.filter(r=>r.miss).length;
+    // timetable
+    const tt=s.tt;const ttMap=s.map[s.ttCls]||{};
+    const ttRows=DAYS.map(d=>({day:d,cells:s.per.map((p,i)=>{if(p.b)return{brk:true,subj:'',t:'',bg:'var(--muted)',bd:'transparent',warn:false,open:()=>{}};const subj=(s.ttCls==='GRADE 3-A'?tt[d][i]:'')||'';const t=subj?(ttMap[subj]||'No teacher mapped'):'';const clash=t&&BUSY[t+'|'+d+'|'+i];const sel=s.cell&&s.cell.d===d&&s.cell.i===i;return{brk:false,subj,t,warn:!!clash,clash:clash||'',bg:sel?'var(--muted)':'#fff',bd:sel?'var(--primary)':clash?'oklch(0.7 0.16 45)':subj?'var(--border)':'var(--muted)',open:()=>this.setState({cell:{d,i}})};})}));
+    const cellSel=s.cell?{label:s.cell.d+' · '+s.per[s.cell.i].n+' · '+s.per[s.cell.i].s+'–'+s.per[s.cell.i].e,subj:(tt[s.cell.d]||[])[s.cell.i]||''}:null;
+    const cellOpts=s.subjects.filter(x=>x.cls.includes(s.ttCls)).map(x=>x.name);
+    const cellT=cellSel&&cellSel.subj?(ttMap[cellSel.subj]||'No teacher mapped'):'—';
+    const setCell=e=>{const v=e.target.value;const d=s.cell.d;const row=[...tt[d]];row[s.cell.i]=v;this.setState({tt:{...tt,[d]:row}});};
+    const ttCount=DAYS.reduce((a,d)=>a+tt[d].filter(Boolean).length,0);
+    const perRows=s.per.map((p,i)=>({...p,setS:e=>{const per=[...s.per];per[i]={...p,s:e.target.value};this.setState({per});},setE:e=>{const per=[...s.per];per[i]={...p,e:e.target.value};this.setState({per});}}));
+    const tpa=teachers.map(t=>{let subjs=[],periods=0;Object.keys(s.map).forEach(c=>Object.entries(s.map[c]).forEach(([sub,tt2])=>{if(tt2===t)subjs.push(sub.slice(0,3).toUpperCase()+' '+c.replace('GRADE ',''));}));if(t==='Harpreet Kaur')periods=24;else if(t==='Rajdeep Singh')periods=21;else periods=subjs.length*3;return{t,subjs:subjs.join(', ')||'—',periods,load:Math.min(100,Math.round(periods/30*100))+'%'};});
+    if(inBasic){crumbGroup='Basic setup';crumbTitle=(BASIC.find(b=>b[0]===s.screen)||[])[1];}
+    const ncCls=s.ncType==='class',ncSet=ncCls?s.ncClsSel:s.ncRoles,ncAll=ncCls?s.classes.map(c=>c.name):ROLES;
+    const ncAudL=ncCls?(s.ncAud+' · '+(ncSet.length>2?ncSet.length+' classes':ncSet.join(', '))):(ncSet.length>2?ncSet.length+' roles':ncSet.join(', '));
+    const tr=s.ncTried,eT=tr&&!s.ncTitle.trim(),eD=tr&&!s.ncText.trim(),eDe=tr&&!s.ncDept,eR=tr&&!ncSet.length;
+    const ex=(c,v)=>e=>{e.preventDefault();document.execCommand(c,false,v);};
+    const TOOLS=[['Bold','bold','bold'],['Italic','italic','italic'],['Underline','underline','underline'],0,['Bulleted list','list','insertUnorderedList'],['Numbered list','list-ordered','insertOrderedList'],0,['Align left','align-left','justifyLeft'],['Align center','align-center','justifyCenter'],['Align right','align-right','justifyRight'],0,['Insert link','link','link'],['Clear formatting','remove-formatting','removeFormat']];
+    const ncTools=TOOLS.map(t=>t?{sep:false,btn:true,l:t[0],icon:I(t[1]),run:t[2]==='link'?(e=>{e.preventDefault();const u=prompt('Link URL');if(u)document.execCommand('createLink',false,u);}):ex(t[2])}:{sep:true,btn:false,l:'',icon:'',run:null});
+    const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+    const sendCirc=()=>{if(!s.ncTitle.trim()||!s.ncText.trim()||!s.ncDept||!ncSet.length){this.setState({ncTried:true});return;}const id=Date.now();const later=s.ncWhen==='later';const body=s.ncText.split(/\n+/).map(x=>x.trim()).filter(Boolean);const ch=[s.ncSms&&'SMS',s.ncEmail&&'email'].filter(Boolean);
+      this.setState({...this.ncReset(),dialog:null,hmSel:later?null:{t:'circ',id},hmCat:'circ',hcCat:'all',cTabC:'all',circs:later?s.circs:[{id,cat:s.ncCat,t:s.ncTitle.trim(),from:'Rupinder Sidhu · '+s.ncDept,aud:ncAudL,d:'Sep 29, 2026',imp:s.ncImp,ackReq:s.ncAck,acked:false,read:true,cls:ncCls,att:s.ncFiles.map(f=>f.n),body},...s.circs]});
+      this.flash(later?'Circular scheduled for '+(s.ncAt||'later').replace('T',' ')+' · '+ncAudL:'Circular published to '+ncAudL+(ch.length?' · notified by '+ch.join(' and '):''));};
+    const tgl=(k,v)=>()=>this.setState(x=>({[k]:x[k].includes(v)?x[k].filter(y=>y!==v):[...x[k],v]}));
+    return {circDlg:s.dialog==='circ',closeCircDlg:()=>this.setState({dialog:null,...this.ncReset()}),sendCirc,ncTools,
+      ncEdRef:el=>{this._ncEd=el;},ncEdInput:e=>this.setState({ncText:e.currentTarget.innerText||''}),
+      ncTitle:s.ncTitle,setNcTitle:this.val('ncTitle'),ncAck:s.ncAck,setNcAck:this.val('ncAck'),ncImp:s.ncImp,setNcImp:this.val('ncImp'),ncSms:s.ncSms,setNcSms:this.val('ncSms'),ncEmail:s.ncEmail,setNcEmail:this.val('ncEmail'),
+      ncAud:s.ncAud,setNcAud:this.val('ncAud'),ncCat:s.ncCat,setNcCat:this.val('ncCat'),ncDept:s.ncDept,setNcDept:this.val('ncDept'),ncForm:s.ncForm,setNcForm:this.val('ncForm'),ncFormOpts:FORMCATS.map(f=>f[1]),
+      ncFiles:s.ncFiles.map((f,i)=>({...f,rm:()=>this.setState({ncFiles:s.ncFiles.filter((_,j)=>j!==i)})})),ncFileL:s.ncFiles.length?'Add more attachments':'Choose files or drag them here',
+      ncAddFiles:e=>{const fs=[...(e.target.files||[])];const ok=fs.filter(f=>f.size<=26214400),big=fs.length-ok.length;this.setState({ncFiles:[...s.ncFiles,...ok.map(f=>({n:f.name,sz:kb(f.size)}))]});if(big)this.flash(big+' file'+(big>1?'s':'')+' over 25 MB skipped');e.target.value='';},
+      ncTypeTabs:[['role','Role-wise'],['class','Class-wise']].map(([k,l])=>{const on=s.ncType===k;return{label:l,bg:on?'var(--card)':'transparent',fg:on?'var(--foreground)':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.08)':'none',go:()=>this.setState({ncType:k})};}),
+      ncIsCls:ncCls,ncPick:ncAll.map(v=>({l:v,on:ncSet.includes(v),tog:tgl(ncCls?'ncClsSel':'ncRoles',v)})),ncPickN:ncSet.length+' of '+ncAll.length+(ncCls?' classes':' roles')+' selected',
+      ncPickAll:()=>this.setState({[ncCls?'ncClsSel':'ncRoles']:[...ncAll]}),ncPickNone:()=>this.setState({[ncCls?'ncClsSel':'ncRoles']:[]}),
+      ncNow:s.ncWhen==='now',ncLater:s.ncWhen==='later',setNcNow:()=>this.setState({ncWhen:'now'}),setNcLater:()=>this.setState({ncWhen:'later'}),ncAt:s.ncAt,setNcAt:this.val('ncAt'),ncSendL:s.ncWhen==='later'?'Schedule':'Publish',
+      ncErr:eT,ncBd:eT?'var(--destructive)':'var(--border)',ncDErr:eD,ncDBd:eD?'var(--destructive)':'var(--border)',ncDeErr:eDe,ncDeBd:eDe?'var(--destructive)':'var(--border)',ncRErr:eR,ncRBd:eR?'var(--destructive)':'var(--border)',
+      depts:DEPTS,basicItems,...this.home(s,{vw,phone,narrow,can:()=>true}),wide:!narrow,crumbGroup,crumbTitle,roleView:'Administrator',meAv:AV('Rupinder Sidhu'),ay:s.ay,ayOpts:['2026–2027','2025–2026','2024–2025','2023–2024'],setAy:e=>{this.setState({ay:e.target.value});this.flash('Viewing '+e.target.value);},...this.hqVals(s,phone),goMsgs:()=>this.flash('Opening messages'),goBd:this.go('home',{hmCat:'bd-staff',hmSel:null}),setOpen:s.setOpen,togSet:()=>this.setState({setOpen:!s.setOpen}),setItems:[['Basic setup','settings','basic'],['Staff','users','staff'],['Roles & designations','shield-check','roles'],['Classes','school','classes'],['Timetable','calendar-days','timetable']].map(([l,ic,sc])=>({l,icon:I(ic),go:()=>{this.setState({setOpen:false});this.go(sc)();}})),openCmd:()=>this.flash('Feature search — ⌘K'),goInbox:()=>this.flash('No new notifications'),profOpen:s.profOpen,toggleProf:()=>this.setState({profOpen:!s.profOpen}),profGo:()=>{this.setState({profOpen:false});this.flash('Opening profile');},profSec:()=>{this.setState({profOpen:false});this.flash('Opening password settings');},logOut:()=>{this.setState({profOpen:false});this.flash('Signed out (prototype)');},goHome:this.go('home'),
+      narrow,shellCols:narrow?'minmax(0,1fr)':'256px minmax(0,1fr)',asPos:narrow?'fixed':'sticky',asW:narrow?'min(300px,86vw)':'auto',asX:narrow&&!s.rNav?'translateX(-105%)':'none',asSh:narrow&&s.rNav?'0 10px 40px rgba(0,0,0,.2)':'none',rNavShow:narrow&&!!s.rNav,rNavOpen:()=>this.setState({rNav:true}),rNavClose:()=>this.setState({rNav:false}),hPad:phone?'8px':narrow?'16px':'24px',mPad:phone?'16px 12px 64px':narrow?'20px 16px 48px':'24px 24px 48px',md1:narrow?'minmax(0,1fr)':'220px minmax(0,1fr)',flags,is,nav,crumb,toast:s.toast,hasToast:!!s.toast,stop:e=>e.stopPropagation(),
+      q:s.q,setQ:this.val('q'),fRole:s.fRole,setFRole:this.val('fRole'),fDept:s.fDept,setFDept:this.val('fDept'),fStatus:s.fStatus,setFStatus:this.val('fStatus'),fTeach:s.fTeach,setFTeach:this.val('fTeach'),
+      roles:ROLES,desigs:DESIGS,depts:DEPTS,staff,staffCount:staff.length,staffEmpty:!staff.length,
+      addStaff:()=>this.setState({drawer:'staff',step:1,editStaff:null}),hasDrawer:s.drawer==='staff',closeDrawer:()=>this.setState({drawer:null}),ed,isNew:!s.editStaff,steps,st:{one:s.step===1,two:s.step===2,three:s.step===3},certs,
+      next:()=>{if(s.step<3)this.setState({step:s.step+1});else{this.setState({drawer:null});this.flash(s.editStaff?'Staff record saved':'Staff created · login credentials ready to share');}},nextLbl:s.step<3?'Save and continue':'Save and close',
+      classes,clsE,hasClsDlg:s.clsDlg!==null,newCls:()=>this.setState({clsDlg:0}),closeCls:()=>this.setState({clsDlg:null}),saveCls:()=>{this.setState({clsDlg:null});this.flash('Class saved');},teachers,
+      subjects,subE,allCls,hasSubDlg:s.subDlg!==null,newSub:()=>this.setState({subDlg:0}),closeSub:()=>this.setState({subDlg:null}),saveSub:()=>{this.setState({subDlg:null});this.flash('Subject saved');},
+      classNames:s.classes.map(c=>c.name),mapList,mapCls:s.mapCls,setMapCls:this.val('mapCls'),mapRows,mapMissing,mapHasMissing:mapMissing>0,mapDirty:s.mapDirty,saveMap:()=>{this.setState({mapDirty:false});this.flash('Mapping saved · teachers see it in My subjects');},flash2:()=>this.flash('Preparing export…'),
+      tTT:this.tabs('ttView',[['build','Build'],['periods','Periods & breaks'],['report','Teacher load'],['history','Change history']]),tv:{build:s.ttView==='build',periods:s.ttView==='periods',report:s.ttView==='report',history:s.ttView==='history'},
+      ttCls:s.ttCls,setTtCls:this.val('ttCls'),ttHead:s.per.map(p=>({n:p.n,t:p.s})),ttRows,cellSel,hasCell:!!s.cell,cellOpts,cellT,setCell,closeCell:()=>this.setState({cell:null}),ttCount,ttEmpty:s.ttCls!=='GRADE 3-A',perRows,savePer:()=>this.flash('Period times saved'),tpa,hist:HIST,
+      addBreak:()=>this.setState({per:[...s.per,{n:'Assembly',s:'14:45',e:'15:00',b:true}]}),publishTT:()=>this.flash(s.ttCls+' timetable published'),
+      menu:s.menu,togMenu:()=>this.setState({menu:!s.menu}),delTT:()=>{this.setState({menu:false});this.flash('Delete requires confirmation — not performed in prototype');}};
+  }
+}
+</script>
+</body>
+</html>
