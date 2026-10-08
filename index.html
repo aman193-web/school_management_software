@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasmesh School · Portals</title>
+<link rel="icon" href="assets/dasmesh-crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme/dasmesh-theme.css">
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--background,#F2F4F5);
+    color:var(--foreground,#111827);
+    font-family:"Geist",ui-sans-serif,system-ui,sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:48px 24px 72px}
+  header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:44px}
+  header img{width:72px;height:auto}
+  h1{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:4px 0 0}
+  .sub{color:var(--muted-foreground,#6B7280);font-size:15px;margin:0;max-width:52ch}
+  h2{
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted-foreground,#6B7280);margin:0 0 14px;
+  }
+  section{margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+  a.card{
+    display:flex;flex-direction:column;gap:4px;
+    padding:18px 18px 16px;
+    background:var(--card,#fff);
+    border:1px solid var(--border,#E3E6EA);
+    border-radius:var(--radius,10px);
+    text-decoration:none;color:inherit;
+    transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+  }
+  a.card:hover{
+    border-color:color-mix(in oklab,var(--primary,#054431) 40%,var(--border,#E3E6EA));
+    box-shadow:0 6px 20px -12px rgba(17,24,39,.22);
+    transform:translateY(-1px);
+  }
+  a.card:focus-visible{outline:2px solid var(--ring,#054431);outline-offset:2px}
+  .name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+  .desc{color:var(--muted-foreground,#6B7280);font-size:13px}
+  .pill{
+    font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:2px 7px;border-radius:999px;
+    background:color-mix(in oklab,var(--primary,#054431) 10%,transparent);
+    color:var(--primary,#054431);
+  }
+  a.card.primary{
+    background:var(--primary,#054431);
+    border-color:var(--primary,#054431);
+    color:#fff;
+    grid-column:span 2;
+  }
+  a.card.primary .desc{color:rgba(255,255,255,.76)}
+  a.card.primary .pill{background:rgba(255,255,255,.17);color:#fff}
+  a.card.primary:hover{box-shadow:0 10px 30px -14px rgba(5,68,49,.6)}
+  footer{
+    margin-top:12px;padding-top:22px;
+    border-top:1px solid var(--border,#E3E6EA);
+    color:var(--muted-foreground,#6B7280);font-size:12.5px;text-align:center;
+  }
+  @media (max-width:560px){
+    .wrap{padding:32px 16px 56px}
+    h1{font-size:25px}
+    a.card.primary{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="assets/dasmesh-crest.png" alt="Dasmesh School crest">
+    <h1>Dasmesh School Portals</h1>
+    <p class="sub">School management system prototypes. Each screen is a self-contained page &mdash; pick one to open it.</p>
+  </header>
+
+  <section>
+    <h2>Portals</h2>
+    <div class="grid">
+      <a class="card primary" href="Teacher%20Portal%20v2.dc.html">
+        <span class="name">Teacher Portal <span class="pill">v2 · current</span></span>
+        <span class="desc">Dashboard, timeline, attendance, timetable, gradebook, image gallery and student records.</span>
+      </a>
+      <a class="card" href="Admin%20Portal.dc.html">
+        <span class="name">Admin Portal</span>
+        <span class="desc">Administrative console.</span>
+      </a>
+      <a class="card" href="Admin%20Setup.dc.html">
+        <span class="name">Admin Setup</span>
+        <span class="desc">Configuration and onboarding flows.</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Modules</h2>
+    <div class="grid">
+      <a class="card" href="Dashboard.dc.html"><span class="name">Dashboard</span></a>
+      <a class="card" href="Students.dc.html"><span class="name">Students</span></a>
+      <a class="card" href="Staff.dc.html"><span class="name">Staff</span></a>
+      <a class="card" href="Academics.dc.html"><span class="name">Academics</span></a>
+      <a class="card" href="Timetable.dc.html"><span class="name">Timetable</span></a>
+      <a class="card" href="Organization.dc.html"><span class="name">Organization</span></a>
+      <a class="card" href="Access.dc.html"><span class="name">Access</span></a>
+      <a class="card" href="Circulars.dc.html"><span class="name">Circulars</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Standalone builds &amp; earlier versions</h2>
+    <div class="grid">
+      <a class="card" href="Dasmesh%20Teacher%20Portal.html">
+        <span class="name">Dasmesh Teacher Portal</span>
+        <span class="desc">Single-file build.</span>
+      </a>
+      <a class="card" href="Dasmesh%20Admin%20Portal.html">
+        <span class="name">Dasmesh Admin Portal</span>
+        <span class="desc">Single-file build.</span>
+      </a>
+      <a class="card" href="Teacher%20Portal.dc.html">
+        <span class="name">Teacher Portal <span class="pill">v1</span></span>
+        <span class="desc">Previous iteration.</span>
+      </a>
+      <a class="card" href="Teacher%20Portal%20v2%20-export-.dc.html">
+        <span class="name">Teacher Portal v2 <span class="pill">export</span></span>
+        <span class="desc">Export variant.</span>
+      </a>
+      <a class="card" href="Admin%20Portal%20-export-.dc.html">
+        <span class="name">Admin Portal <span class="pill">export</span></span>
+        <span class="desc">Export variant.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Built on shadcn/ui (new-york-v4). Pages load React 18.3.1 and Babel from unpkg at runtime, so an internet connection is required.
+  </footer>
+
+</div>
+</body>
+</html>
