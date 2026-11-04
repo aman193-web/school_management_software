@@ -2729,7 +2729,8 @@ class Component extends DCLogic {
     const markRows=S.map(st=>{const v=s.marks[st.id];const bad=v!==undefined&&v!==''&&(isNaN(+v)||+v>test.max||+v<0);return{...st,v:v??'',bd:bad?'var(--destructive)':'var(--border)',bad,set:e=>this.setState({mSaved:false,marks:{...s.marks,[st.id]:e.target.value}})};});
     const mEntered=markRows.filter(r=>r.v!==''&&!r.bad).length,mBad=markRows.filter(r=>r.bad).length;
     const repRows=S.map((st,i)=>{const a=[22,19,24,17,21,23,18,20,15,24,22,19][i],b=[44,38,47,31,40,46,35,42,29,48,43,37][i];return{name:st.name,roll:st.roll,a,b,tot:a+b,pct:Math.round((a+b)/75*100)+'%'};});
-    const rcRows=S.map((st,i)=>({...st,ready:i!==8,on:!!s.rcSel[st.id],tog:()=>this.setState({rcSel:{...s.rcSel,[st.id]:!s.rcSel[st.id]}})}));
+    const rcCur=S.find(x=>s.rcSel[x.id])||S[0];
+    const rcRows=S.map((st,i)=>{const on=!!rcCur&&rcCur.id===st.id;return{...st,ready:i!==8,on,bg:on?'var(--muted)':'transparent',tog:()=>this.setState({rcSel:{[st.id]:true}})};});
     const rcCount=Object.values(s.rcSel).filter(Boolean).length;
     const credits=Object.keys(s.credits).map(k=>({k,v:s.credits[k],set:e=>this.setState({credits:{...s.credits,[k]:e.target.value}})}));
     // reports

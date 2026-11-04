@@ -6,6 +6,7 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/", "destination": "/Teacher%20Portal%20v2.dc.html" },
-    { "source": "/teacher", "destination": "/Teacher%20Portal%20v2.dc.html" }
+    { "source": "/teacher", "destination": "/Teacher%20Portal%20v2.dc.html" },
+    { "source": "/admin-setup", "destination": "/Admin%20Setup.dc.html" }
   ]
 }
