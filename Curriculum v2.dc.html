@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <title>Dasmesh · Curriculum</title>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#054431"/><text x="50" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#FFFFFF">CU</text></svg></template>
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/fonts.css">
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/colors.css">
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/typography.css">
@@ -576,7 +577,9 @@ input[type=range]{accent-color:var(--primary)}
             <span class="ui-badge" style="background:{{ c.bbg }};color:{{ c.bfg }}">{{ c.badge }}</span>
           </div>
           <sc-if value="{{ c.notEmpty }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500;font-variant-numeric:tabular-nums">{{ c.meta }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ c.edited }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:500;font-variant-numeric:tabular-nums">{{ c.meta }}</span>
+              <div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:6px;border-radius:99px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ c.pct }};background:{{ c.color }};border-radius:99px"></div></div><span style="font-size:12px;color:{{ c.doneFg }};white-space:nowrap;font-variant-numeric:tabular-nums">{{ c.doneL }}</span></div>
+              <span style="font-size:12px;color:var(--muted-foreground)">{{ c.edited }}</span></div>
           </sc-if>
           <sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;align-items:center;gap:8px;font-weight:500;color:var(--primary)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add curriculum</div>
@@ -591,7 +594,7 @@ input[type=range]{accent-color:var(--primary)}
   <div style="display:flex;flex-direction:column;gap:20px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
       <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px;text-decoration:underline;text-underline-offset:3px">Curriculum</button>›<button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px;text-decoration:underline;text-underline-offset:3px">{{ cbGradeLabel }}</button>›<span>{{ cbSp.name }}</span></span>
+        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">Curriculum</button>›<button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">{{ cbGradeLabel }}</button>›<span>{{ cbSp.name }}</span></span>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <span style="width:12px;height:12px;border-radius:4px;background:{{ cbSp.color }}"></span>
           <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">{{ cbSp.name }}</h1>
@@ -600,7 +603,6 @@ input[type=range]{accent-color:var(--primary)}
         <p style="margin:0;color:var(--muted-foreground)">{{ cbSp.summary }}</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <sc-if value="{{ cbSp.hasUnits }}" hint-placeholder-val="{{ true }}"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ cbOpenUnit }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add unit</button></sc-if>
         <sc-if value="{{ cbSp.showPublish }}" hint-placeholder-val="{{ true }}"><button type="button" class="ui-btn ui-btn--default" onClick="{{ cbTogglePublish }}" disabled="{{ cbSp.publishDisabled }}" style="height:40px;padding:0 16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="check" hint-size="16px,16px"></x-import>Publish</button></sc-if>
         <sc-if value="{{ cbSp.showUnpublish }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ cbTogglePublish }}" style="height:40px">Move to draft</button></sc-if>
       </div>
@@ -614,51 +616,98 @@ input[type=range]{accent-color:var(--primary)}
       </div>
     </sc-if>
 
-    <sc-for list="{{ cbTerms }}" as="tm" hint-placeholder-count="2">
-      <section style="display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;align-items:baseline;gap:10px"><h2 style="margin:0;font-size:16px;font-weight:600">{{ tm.label }}</h2><span style="font-size:13px;color:var(--muted-foreground)">{{ tm.meta }}</span></div>
-        <sc-for list="{{ tm.units }}" as="u" hint-placeholder-count="2">
-          <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 12px 14px 20px;border-bottom:1px solid var(--border)">
-              <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:500;color:var(--muted-foreground)">{{ u.num }}</span><span style="font-size:16px;font-weight:600">{{ u.title }}</span></div>
-              <span style="font-size:13px;color:var(--muted-foreground);white-space:nowrap">{{ u.meta }}</span>
-              <div style="display:flex;gap:2px">
-                <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Edit unit" title="Edit unit" onClick="{{ u.edit }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="16px,16px"></x-import></button>
-                <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Delete unit" title="Delete unit" onClick="{{ u.del }}" style="color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="trash" hint-size="16px,16px"></x-import></button>
+    <sc-if value="{{ cbSp.hasIssues }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:12px;background:var(--warn-bg);color:var(--warn-fg)">
+        <span style="display:inline-flex;flex:none"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="circle-alert" hint-size="16px,16px"></x-import></span>
+        <span style="flex:1 1 260px;text-wrap:pretty"><span style="font-weight:600">Not complete yet.</span> {{ cbSp.issues }}</span>
+        <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ cbSp.fixFirst }}" style="background:#fff;color:var(--foreground)">Show me</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ cbSp.hasUnits }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:{{ cbCols }};gap:20px;align-items:start">
+        <sc-if value="{{ cbWide }}" hint-placeholder-val="{{ true }}">
+          <nav aria-label="Units" role="tablist" aria-orientation="vertical" style="position:sticky;top:72px;display:flex;flex-direction:column;gap:14px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);max-height:calc(100vh - 96px);overflow-y:auto" class="cur-scroll">
+            <sc-for list="{{ cbTerms }}" as="tm" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 8px 4px"><span style="font-size:12px;font-weight:600">{{ tm.label }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ tm.meta }}</span></div>
+                <sc-for list="{{ tm.units }}" as="u" hint-placeholder-count="2">
+                  <button type="button" role="tab" aria-selected="{{ u.active }}" onClick="{{ u.pick }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid {{ u.tabBd }};border-radius:10px;background:{{ u.tabBg }};cursor:pointer;text-align:left;transition:background-color .15s ease" style-hover="background:{{ u.tabHover }}">
+                    <span style="flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ u.numBg }};color:{{ u.numFg }}">{{ u.n }}</span>
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:18px"><span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ u.tabFg }}">{{ u.title }}</span><span style="font-size:12px;color:var(--muted-foreground)">{{ u.short }}</span></span>
+                    <sc-if value="{{ u.warn }}" hint-placeholder-val="{{ false }}"><span title="{{ u.warnT }}" aria-label="{{ u.warnT }}" style="flex:none;width:8px;height:8px;border-radius:99px;background:#E0A526"></span></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
+            <button type="button" onClick="{{ cbOpenUnit }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border:1px dashed var(--input);border-radius:10px;background:transparent;color:var(--muted-foreground);font-weight:500;cursor:pointer" style-hover="color:var(--foreground);border-color:var(--primary)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add unit</button>
+          </nav>
+        </sc-if>
+        <sc-if value="{{ cbNarrow }}" hint-placeholder-val="{{ false }}">
+          <div role="tablist" aria-label="Units" style="display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;margin:0 -16px" class="cur-scroll">
+            <sc-for list="{{ cbUnitsFlat }}" as="u" hint-placeholder-count="4">
+              <button type="button" role="tab" aria-selected="{{ u.active }}" onClick="{{ u.pick }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:{{ u.pillBg }};color:{{ u.pillFg }};font-weight:500;white-space:nowrap;cursor:pointer">Unit {{ u.n }}<sc-if value="{{ u.warn }}" hint-placeholder-val="{{ false }}"><span style="width:7px;height:7px;border-radius:99px;background:#E0A526"></span></sc-if></button>
+            </sc-for>
+            <button type="button" onClick="{{ cbOpenUnit }}" aria-label="Add unit" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:1px dashed var(--input);border-radius:999px;background:transparent;color:var(--muted-foreground);font-weight:500;cursor:pointer"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Unit</button>
+          </div>
+        </sc-if>
+
+        <section role="tabpanel" aria-label="{{ cbU.title }}" style="min-width:0;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden">
+          <div style="display:flex;flex-direction:column;gap:14px;padding:20px 16px 18px 20px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px">
+              <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:12px;font-weight:500;color:var(--muted-foreground)">{{ cbU.num }} · {{ cbU.term }}</span>
+                <h2 style="margin:0;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-wrap:balance">{{ cbU.title }}</h2>
+                <span style="font-size:13px;color:var(--muted-foreground)">{{ cbU.meta }}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex:none">
+                <button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ cbU.edit }}" style="height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="14px,14px"></x-import>Edit unit</button>
+                <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Delete unit" title="Delete unit" onClick="{{ cbU.del }}" style="color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="trash" hint-size="16px,16px"></x-import></button>
               </div>
             </div>
-            <sc-for list="{{ u.topics }}" as="t" hint-placeholder-count="3">
+            <sc-if value="{{ cbU.hasCov }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:10px"><div style="flex:1;max-width:360px;height:6px;border-radius:99px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ cbU.covW }};background:var(--primary);border-radius:99px"></div></div><span style="font-size:12px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ cbU.covL }}</span></div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ cbU.noTopics }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;text-align:center;color:var(--muted-foreground)"><span style="font-weight:600;color:var(--foreground)">No topics in this unit yet</span><span>Type the first topic below and press Enter.</span></div>
+          </sc-if>
+          <sc-for list="{{ cbU.topics }}" as="t" hint-placeholder-count="3">
               <div style="display:flex;flex-direction:column">
-                <sc-if value="{{ t.chapHead }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 20px;font-size:12px;font-weight:600;color:var(--muted-foreground);background:color-mix(in oklab,var(--muted) 55%,var(--card));border-bottom:1px solid var(--muted)">{{ t.chap }}</div></sc-if>
-                <div class="cur-row" style="display:flex;align-items:flex-start;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--muted)">
-                  <span style="flex:none;width:36px;padding-top:8px;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ t.num }}</span>
-                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:6px">
-                    <span style="font-weight:500">{{ t.title }}</span>
-                    <sc-if value="{{ t.hasMeta }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline"><sc-if value="{{ t.hasCode }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono',monospace;font-size:12px;padding:0 6px;border-radius:4px;background:var(--muted)">{{ t.code }}</span></sc-if><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">{{ t.outcome }}</span></span></sc-if>
+                <sc-if value="{{ t.chapHead }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:10px 20px 8px;font-size:12px;font-weight:600;color:var(--muted-foreground);background:color-mix(in oklab,var(--muted) 55%,var(--card));border-bottom:1px solid var(--border)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="book-open" hint-size="13px,13px"></x-import>{{ t.chap }}</div></sc-if>
+                <div class="cur-row" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;padding:14px 12px 14px 20px;border-bottom:1px solid var(--muted)">
+                  <span style="flex:none;min-width:34px;height:24px;margin-top:1px;padding:0 6px;border-radius:6px;background:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--muted-foreground);font-variant-numeric:tabular-nums">{{ t.num }}</span>
+                  <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px;padding-top:2px">
+                    <span style="font-weight:500;line-height:20px">{{ t.title }}</span>
+                    <sc-if value="{{ t.hasMeta }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline"><sc-if value="{{ t.hasCode }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Geist Mono',monospace;font-size:12px;padding:0 6px;border-radius:4px;border:1px solid var(--border);background:var(--card)">{{ t.code }}</span></sc-if><span style="flex:1 1 220px;font-size:13px;line-height:19px;color:var(--muted-foreground);text-wrap:pretty">{{ t.outcome }}</span></span></sc-if>
+                    <sc-if value="{{ t.noMeta }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ t.edit }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px dashed oklch(0.75 0.1 75);border-radius:999px;background:var(--warn-bg);color:var(--warn-fg);font-size:12px;font-weight:500;cursor:pointer"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="12px,12px"></x-import>Add learning outcome</button></sc-if>
                     <sc-if value="{{ t.hasPlan }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ t.openPlan }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:0;border-radius:999px;background:{{ t.planBg }};color:{{ t.planFg }};font-size:12px;font-weight:500;cursor:pointer"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="file-text" hint-size="13px,13px"></x-import>{{ t.planL }}<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="13px,13px"></x-import></button></sc-if>
                   </div>
-                  <sc-if value="{{ cbShowWeeks }}" hint-placeholder-val="{{ true }}"><span class="ui-badge ui-badge--outline" style="margin-top:7px;font-variant-numeric:tabular-nums">{{ t.weeks }}</span></sc-if>
-                  <div style="display:flex;gap:2px;flex:none">
-                    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Edit topic" title="Edit topic" onClick="{{ t.edit }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="14px,14px"></x-import></button>
-                    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Delete topic" title="Delete topic" onClick="{{ t.del }}" style="color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="trash" hint-size="14px,14px"></x-import></button>
+                  <sc-if value="{{ cbShowWeeks }}" hint-placeholder-val="{{ true }}"><span style="flex:none;margin-top:2px;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted-foreground);white-space:nowrap;font-variant-numeric:tabular-nums"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="clock" hint-size="12px,12px"></x-import>{{ t.weeks }}</span></sc-if>
+                  <div style="display:flex;flex:none;margin-top:-4px;margin-left:auto">
+                    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Edit topic" title="Edit topic" onClick="{{ t.edit }}" style="color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="pencil" hint-size="14px,14px"></x-import></button>
+                    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon-sm" aria-label="Delete topic" title="Delete topic" onClick="{{ t.del }}" style="color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="trash" hint-size="14px,14px"></x-import></button>
                   </div>
                 </div>
               </div>
             </sc-for>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 12px 12px 20px;background:color-mix(in oklab,var(--muted) 50%,var(--card))">
-              <input class="ui-input" placeholder="Add a topic and press Enter" value="{{ u.addVal }}" onChange="{{ u.onAddChange }}" onKeyDown="{{ u.onAddKey }}" aria-label="New topic" style="flex:1 1 220px;height:40px">
-              <button type="button" class="ui-btn ui-btn--outline" onClick="{{ u.add }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add topic</button>
-            </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 14px 20px;background:color-mix(in oklab,var(--muted) 50%,var(--card))">
+            <input class="ui-input" placeholder="Add a topic and press Enter" value="{{ cbU.addVal }}" onChange="{{ cbU.onAddChange }}" onKeyDown="{{ cbU.onAddKey }}" aria-label="New topic" style="flex:1 1 220px;height:40px">
+            <button type="button" class="ui-btn ui-btn--default" onClick="{{ cbU.add }}" disabled="{{ cbU.addDisabled }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Add topic</button>
           </div>
-        </sc-for>
-      </section>
-    </sc-for>
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--border)">
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ cbU.goPrev }}" disabled="{{ cbU.noPrev }}" style="height:36px;max-width:48%;min-width:0"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-left" hint-size="16px,16px"></x-import><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ cbU.prevL }}</span></button>
+            <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" onClick="{{ cbU.goNext }}" disabled="{{ cbU.noNext }}" style="height:36px;max-width:48%;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ cbU.nextL }}</span><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-right" hint-size="16px,16px"></x-import></button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
   </div>
 </sc-if>
 
 <sc-if value="{{ cbIsPlan }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:16px">
-    <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px;text-decoration:underline;text-underline-offset:3px">Curriculum</button>›<button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px;text-decoration:underline;text-underline-offset:3px">Grade 5</button>›<button type="button" onClick="{{ cbBackSubj }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px;text-decoration:underline;text-underline-offset:3px">Mathematics</button>›<span>{{ selTitle }}</span></span>
+    <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">Curriculum</button>›<button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">Grade 5</button>›<button type="button" onClick="{{ cbBackSubj }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">Mathematics</button>›<span>{{ selTitle }}</span></span>
     <div><button type="button" class="ui-btn ui-btn--outline" onClick="{{ cbBackSubj }}" style="height:36px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="arrow-left" hint-size="16px,16px"></x-import>Back to Mathematics</button></div>
       <sc-if value="{{ isT2 }}" hint-placeholder-val="{{ false }}"><div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:22px;font-weight:600">{{ selTitle }}</h2><span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn-fg)">Pending approval</span></div><div style="color:var(--muted-foreground)">{{ planNote }}</div><sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--default" style="align-self:flex-start" onClick="{{ goApprove }}">Review in approvals</button></sc-if></div></sc-if>
 
@@ -963,7 +1012,7 @@ class Component extends DCLogic {
     pScope:'lesson', cov:'5-0', ctxOn:true, rvTab:'evidence', fuTab:'obs', obsSel:'o1',
     cuSel:'u3c2t1', cuOpen:{y:1,g5:1,g5s0:1,u3:1,u3c2:1}, cuTab:'plan',
     libQ:'', libTy:'All', aiK:'Lesson plan', aiOut:'', aiBusy:false, aiChecks:[false,false,false], aiOc:'5.N.7',
-    cbView:'list', cbGrade:'5', cbSubj:'Mathematics', cbDlg:null, cbAdds:{}, repSel:'daily', repFmt:'PDF', repBusy:false, setTab:'mastery', auQ:'', auTy:'All', sTab:'materials'
+    cbView:'list', cbGrade:'5', cbSubj:'Mathematics', cbDlg:null, cbAdds:{}, cbUnit:null, repSel:'daily', repFmt:'PDF', repBusy:false, setTab:'mastery', auQ:'', auTy:'All', sTab:'materials'
   };
   M = null; files = {};
   HOME = {principal:'curriculum',coordinator:'curriculum',teacher:'t-today'};
@@ -1383,16 +1432,37 @@ class Component extends DCLogic {
     const g = d.g, sj = d.sj;
     if (d.kind === 'unit' || d.kind === 'topic') {
       const title = (d.title || '').trim(); if (!title) { this.cbDset({err: true}); return; }
-      if (d.kind === 'unit') this.cbMut(g, sj, x => { if (d.id) { const u = x.units.find(z => z.id === d.id); u.title = title; u.term = d.term; } else x.units.push({id: this.kid(), title, term: d.term, topics: []}); }, d.id ? 'Unit updated' : 'Unit added', (d.id ? 'Edited unit “' : 'Added unit “') + title + '”.');
+      if (d.kind === 'unit') this.cbMut(g, sj, x => { if (d.id) { const u = x.units.find(z => z.id === d.id); u.title = title; u.term = d.term; } else x.units.push({id: this._nu = this.kid(), title, term: d.term, topics: []}); }, d.id ? 'Unit updated' : 'Unit added', (d.id ? 'Edited unit “' : 'Added unit “') + title + '”.');
       else this.cbMut(g, sj, x => { const u = x.units.find(z => z.id === d.uid), v = {title, chapter: (d.chapter || '').trim(), code: (d.code || '').trim(), outcome: (d.outcome || '').trim(), weeks: Math.max(0, parseInt(d.weeks, 10) || 0)}; if (d.id) Object.assign(u.topics.find(z => z.id === d.id), v); else u.topics.push(Object.assign({id: this.kid()}, v)); }, d.id ? 'Topic updated' : 'Topic added', (d.id ? 'Edited topic “' : 'Added topic “') + title + '”.');
     } else if (d.kind === 'del') {
       this.cbMut(g, sj, x => { if (d.what === 'unit') x.units = x.units.filter(z => z.id !== d.id); else { const u = x.units.find(z => z.id === d.uid); u.topics = u.topics.filter(z => z.id !== d.id); } }, d.what === 'unit' ? 'Unit deleted' : 'Topic deleted', 'Deleted ' + d.what + ' “' + d.label + '”.');
     }
-    this.setState({cbDlg: null});
+    this.setState({cbDlg: null, cbUnit: d.kind === 'unit' && !d.id ? this._nu : this.state.cbUnit});
+  }
+  OUT5 = {
+    u1c1t1: ['5.N.1', 'Read, write and represent whole numbers up to 1 000 000 in standard, expanded and written form.', 2],
+    u1c1t2: ['5.N.2', 'Round numbers and use estimation strategies to check whether answers are reasonable.', 1],
+    u2c1t1: ['5.N.5', 'Multiply 2-digit by 2-digit numbers using area models and partial products.', 2],
+    u2c1t2: ['5.N.5', 'Multiply using the standard algorithm and explain each step.', 1],
+    u2c2t1: ['5.N.6', 'Divide by sharing and grouping, and interpret remainders in context.', 1],
+    u2c2t2: ['5.N.6', 'Divide 3-digit by 1-digit numbers using long division.', 2],
+    u3c1t1: ['5.N.7', 'Name and represent fractions as parts of a whole and parts of a set.', 1],
+    u3c1t2: ['5.N.7', 'Place and compare fractions on a number line.', 1],
+    u3c2t3: ['5.N.8', 'Convert between mixed numbers and improper fractions using models.', 1],
+    u3c3t1: ['5.N.9', 'Describe and represent decimals to tenths and hundredths.', 1],
+    u3c3t2: ['5.N.10', 'Relate decimals to fractions and write each in the other form.', 1],
+    u4c1t1: ['5.PR.1', 'Describe, extend and write a rule for increasing patterns.', 2],
+    u5c1t1: ['5.SS.2', 'Find the perimeter and area of rectangles and explain the difference.', 2],
+    u6c1t1: ['5.SP.2', 'Construct and interpret double bar graphs to draw conclusions.', 2]
+  };
+  cbFill(M) {
+    const m = M.cb && M.cb['5|Mathematics']; if (!m) return;
+    m.units.forEach(u => u.topics.forEach(x => { const o = this.OUT5[x.id]; if (o && !x.outcome) { x.code = x.code || o[0]; x.outcome = o[1]; x.weeks = o[2]; } }));
   }
   vmCurriculum() {
     const s = this.state, M = this.M, D = window.CURDATA, K = window.CURCORE;
-    if (!M.cb) { M.cb = this.cbSeed(); this.persist(); }
+    if (!M.cb) { M.cb = this.cbSeed(); this.cbFill(M); M.cbFill = 1; this.persist(); }
+    else if (!M.cbFill) { this.cbFill(M); M.cbFill = 1; this.persist(); }
     const full = s.role !== 'teacher', showWeeks = this.props.showWeeks !== false, pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const grades = this.cbGrades(), grade = grades.includes(s.cbGrade) ? s.cbGrade : (grades.includes('5') ? '5' : grades[0]), subs = this.cbSubjects(grade);
     const SB = {empty: ['Not added', 'var(--muted)', 'var(--muted-foreground)'], draft: ['Draft', 'var(--warn-bg)', 'var(--warn-fg)'], published: ['Published', 'var(--success-soft)', 'var(--success-ink)']};
@@ -1400,7 +1470,8 @@ class Component extends DCLogic {
     const cnt = e => { let t = 0, w = 0; (e ? e.units : []).forEach(u => { t += u.topics.length; u.topics.forEach(x => { w += +x.weeks || 0; }); }); return {u: e ? e.units.length : 0, t, w}; };
     const edited = e => e && e.at ? 'Edited ' + this.fmtD(e.at) + ' by ' + e.by : '';
     const cards = subs.map(sj => { const e = ent(grade, sj), st = stOf(e), c = cnt(e), b = SB[st];
-      return {name: sj, color: this.SCOL[sj] || '#6B7280', initial: sj[0], badge: b[0], bbg: b[1], bfg: b[2], isEmpty: st === 'empty', notEmpty: st !== 'empty', meta: pl(c.u, 'unit') + ' · ' + pl(c.t, 'topic'), edited: edited(e), open: () => this.setState({cbView: 'subject', cbSubj: sj, cbGrade: grade})}; });
+      const allT = e ? [].concat(...e.units.map(u => u.topics)) : [], okT = allT.filter(x => x.code || x.outcome).length, pc = allT.length ? Math.round(okT / allT.length * 100) : 0;
+      return {pct: pc + '%', doneL: allT.length ? okT + '/' + allT.length + ' with outcomes' : 'No topics yet', doneFg: pc === 100 ? 'var(--success-ink)' : 'var(--muted-foreground)', name: sj, color: this.SCOL[sj] || '#6B7280', initial: sj[0], badge: b[0], bbg: b[1], bfg: b[2], isEmpty: st === 'empty', notEmpty: st !== 'empty', meta: pl(c.u, 'unit') + ' · ' + pl(c.t, 'topic'), edited: edited(e), open: () => this.setState({cbView: 'subject', cbSubj: sj, cbGrade: grade, cbUnit: null})}; });
     const k = st => subs.filter(sj => stOf(ent(grade, sj)) === st).length, parts = [pl(subs.length, 'subject')];
     if (k('published')) parts.push(k('published') + ' published'); if (k('draft')) parts.push(k('draft') + ' in draft'); if (k('empty')) parts.push(k('empty') + ' not added yet');
     const mine = this.TSUBJ[s.tid] || {};
@@ -1415,20 +1486,30 @@ class Component extends DCLogic {
         const topics = u.topics.map((x, i) => {
           const chapHead = !!x.chapter && x.chapter !== prev; prev = x.chapter;
           const plan = grade === '5' && sj === 'Mathematics' ? (x.id === 'u3c2t1' ? 'ok' : x.id === 'u3c2t2' ? 'pend' : '') : '';
-          return {num: un + '.' + (i + 1), title: x.title, chap: x.chapter, chapHead, code: x.code, hasCode: !!x.code, outcome: x.outcome, hasMeta: !!(x.code || x.outcome), weeks: pl(+x.weeks || 0, 'wk'),
+          return {num: un + '.' + (i + 1), title: x.title, chap: x.chapter, chapHead, code: x.code, hasCode: !!x.code, outcome: x.outcome, hasMeta: !!(x.code || x.outcome), noMeta: !(x.code || x.outcome), weeks: pl(+x.weeks || 0, 'wk'),
             hasPlan: !!plan, planL: plan === 'ok' ? 'Lesson plan · Approved ' + M.versions[0].v : 'Lesson plan · Pending approval', planBg: plan === 'ok' ? 'var(--success-soft)' : 'var(--warn-bg)', planFg: plan === 'ok' ? 'var(--success-ink)' : 'var(--warn-fg)',
             openPlan: () => this.setState({cbView: 'plan', cuSel: x.id, cuTab: 'plan'}),
             edit: () => this.setState({cbDlg: {kind: 'topic', g: grade, sj, uid: u.id, id: x.id, title: x.title, chapter: x.chapter || '', code: x.code || '', outcome: x.outcome || '', weeks: String(x.weeks)}}),
             del: () => this.setState({cbDlg: {kind: 'del', what: 'topic', g: grade, sj, uid: u.id, id: x.id, label: x.title, desc: 'This removes the topic from ' + this.gl(grade) + ' ' + sj + '.'}})};
         });
-        return {num: 'Unit ' + un, title: u.title, meta: pl(u.topics.length, 'topic') + (showWeeks ? ' · ' + pl(wk, 'week') : '') + (u.cov != null && st === 'published' ? ' · ' + u.cov + '% taught' : ''), topics,
+        const miss = u.topics.filter(x => !(x.code || x.outcome)).length, warn = miss > 0 || u.topics.length === 0;
+        return {id: u.id, n: un, term: 'Term ' + u.term, short: pl(u.topics.length, 'topic') + (showWeeks ? ' · ' + wk + ' wk' : ''), warn, warnT: u.topics.length === 0 ? 'No topics yet' : pl(miss, 'topic') + ' missing a learning outcome', miss, empty: u.topics.length === 0,
+          noTopics: u.topics.length === 0, hasCov: u.cov != null && st === 'published', covW: (u.cov || 0) + '%', covL: (u.cov || 0) + '% taught across sections', addDisabled: !(s.cbAdds[u.id] || '').trim(),
+          num: 'Unit ' + un, title: u.title, meta: pl(u.topics.length, 'topic') + (showWeeks ? ' · ' + pl(wk, 'week') : '') + '', topics,
           addVal: s.cbAdds[u.id] || '', onAddChange: ev => { const v = ev.target.value; this.setState(p => ({cbAdds: Object.assign({}, p.cbAdds, {[u.id]: v})})); },
           onAddKey: ev => { if (ev.key === 'Enter') { ev.preventDefault(); this.cbAddTopic(grade, sj, u.id); } }, add: () => this.cbAddTopic(grade, sj, u.id),
           edit: () => this.setState({cbDlg: {kind: 'unit', g: grade, sj, id: u.id, title: u.title, term: u.term}}),
           del: () => this.setState({cbDlg: {kind: 'del', what: 'unit', g: grade, sj, id: u.id, label: u.title, desc: u.topics.length ? 'Its ' + pl(u.topics.length, 'topic') + ' will be removed too.' : 'This unit has no topics.'}})};
       })};
     }).filter(x => x.units.length);
-    const sp = {name: sj, color: this.SCOL[sj] || '#6B7280', badge: b[0], bbg: b[1], bfg: b[2],
+    const flat = [].concat(...terms.map(x => x.units)), cur = flat.find(u => u.id === s.cbUnit) || flat[0], ci = flat.indexOf(cur);
+    flat.forEach(u => { const on = u === cur; Object.assign(u, {active: on ? 'true' : 'false', pick: () => this.setState({cbUnit: u.id}), tabBg: on ? 'var(--sidebar-accent)' : 'transparent', tabHover: on ? 'var(--sidebar-accent)' : 'var(--muted)', tabBd: on ? 'color-mix(in oklab,var(--primary) 25%,transparent)' : 'transparent', tabFg: on ? 'var(--primary)' : 'var(--foreground)', numBg: on ? 'var(--primary)' : 'var(--muted)', numFg: on ? '#fff' : 'var(--muted-foreground)', pillBg: on ? 'var(--primary)' : 'var(--card)', pillFg: on ? '#fff' : 'var(--foreground)'}); });
+    if (cur) Object.assign(cur, {noPrev: ci <= 0, noNext: ci >= flat.length - 1, prevL: ci > 0 ? 'Unit ' + flat[ci - 1].n + ' · ' + flat[ci - 1].title : 'First unit', nextL: ci < flat.length - 1 ? 'Unit ' + flat[ci + 1].n + ' · ' + flat[ci + 1].title : 'Last unit', goPrev: () => ci > 0 && this.setState({cbUnit: flat[ci - 1].id}), goNext: () => ci < flat.length - 1 && this.setState({cbUnit: flat[ci + 1].id})});
+    const missT = flat.reduce((q, u) => q + u.miss, 0), emptyU = flat.filter(u => u.empty), firstBad = flat.find(u => u.warn), iss = [];
+    if (missT) iss.push(pl(missT, 'topic') + (missT === 1 ? ' has' : ' have') + ' no learning outcome');
+    if (emptyU.length) iss.push(emptyU.map(u => 'Unit ' + u.n).join(', ') + (emptyU.length === 1 ? ' has' : ' have') + ' no topics');
+    const wide = s.vw >= 1180;
+    const sp = {name: sj, hasIssues: iss.length > 0, issues: iss.join(' · ') + '.', fixFirst: () => firstBad && this.setState({cbUnit: firstBad.id}), color: this.SCOL[sj] || '#6B7280', badge: b[0], bbg: b[1], bfg: b[2],
       summary: this.gl(grade) + ' · ' + pl(c.u, 'unit') + ' · ' + pl(c.t, 'topic') + (showWeeks ? ' · ' + pl(c.w, 'week') : '') + (e && e.at ? ' · ' + edited(e) : ''),
       hasUnits: c.u > 0, noUnits: c.u === 0, showPublish: st !== 'published' && c.u > 0, showUnpublish: st === 'published', publishDisabled: c.t === 0};
     const d = s.cbDlg || {}, kind = d.kind;
@@ -1437,7 +1518,7 @@ class Component extends DCLogic {
     const out = {
       cbIsList: view === 'list', cbIsSubj: view === 'subject', cbIsPlan: view === 'plan', cbGrade: grade, cbGradeLabel: this.gl(grade), cbShowWeeks: showWeeks,
       cbGradeOpts: grades.map(g => ({v: g, l: this.gl(g)})), cbSetGrade: ev => this.setState({cbGrade: ev.target.value, cbView: 'list'}),
-      cbSummary: this.gl(grade) + ' · ' + parts.join(' · '), cbScope: scope, cbCards: cards, cbTerms: terms, cbSp: sp,
+      cbSummary: this.gl(grade) + ' · ' + parts.join(' · '), cbScope: scope, cbCards: cards, cbTerms: terms, cbSp: sp, cbU: cur || {topics: []}, cbUnitsFlat: flat, cbWide: wide, cbNarrow: !wide, cbCols: wide ? 'minmax(220px,270px) minmax(0,1fr)' : 'minmax(0,1fr)',
       cbBackList: () => this.setState({cbView: 'list'}), cbBackSubj: () => this.setState({cbView: 'subject', cbGrade: '5', cbSubj: 'Mathematics'}),
       cbOpenAdd: () => { const fs = this.cbSubjects(grade).find(x => stOf(ent(grade, x)) === 'empty') || this.cbSubjects(grade)[0]; this.setState({cbDlg: {kind: 'add', grade, subj: fs}}); },
       cbOpenUnit: () => this.setState({cbDlg: {kind: 'unit', g: grade, sj, title: '', term: 1}}),
