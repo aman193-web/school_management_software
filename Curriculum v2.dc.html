@@ -523,8 +523,14 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.pCompare }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Compare sections</h1><p style="margin:0;color:var(--muted-foreground)">Grade 5 Mathematics · Equivalent Fractions · 5A to 5D, side by side.</p></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Compare sections</h1><p style="margin:0;color:var(--muted-foreground)">{{ cmpSub }}</p></div>
     <label style="display:flex;align-items:center;gap:10px;font-weight:500">Show context<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ ctxOn }}" on-checked-change="{{ togCtx }}" hint-size="32px,18px"></x-import></label></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted-foreground);flex:1 1 180px;max-width:280px">Class<div class="ui-native-select-wrap" style="width:100%"><select class="ui-select-trigger ui-native-select" value="{{ cmpG }}" onChange="{{ cmpSetG }}" style="width:100%;height:40px;color:var(--foreground);font-weight:400"><sc-for list="{{ cmpGOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></div></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted-foreground);flex:1 1 180px;max-width:280px">Subject<div class="ui-native-select-wrap" style="width:100%"><select class="ui-select-trigger ui-native-select" value="{{ cmpS }}" onChange="{{ cmpSetS }}" style="width:100%;height:40px;color:var(--foreground);font-weight:400"><sc-for list="{{ cmpSOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></div></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted-foreground);flex:1 1 180px;max-width:280px">Lesson<div class="ui-native-select-wrap" style="width:100%"><select class="ui-select-trigger ui-native-select" value="{{ cmpL }}" onChange="{{ cmpSetL }}" style="width:100%;height:40px;color:var(--foreground);font-weight:400"><sc-for list="{{ cmpLOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></div></label>
+    <sc-if value="{{ cmpDemo }}" hint-placeholder-val="{{ false }}"><span class="ui-badge ui-badge--outline" style="margin-bottom:10px">Sample data</span></sc-if>
+  </div>
   <sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 18px;border-radius:12px;background:var(--info-soft);color:var(--info-ink);display:flex;gap:12px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="18px,18px"></x-import><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">Read these results with context</span><sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><span style="text-wrap:pretty">{{ n }}</span></sc-for></div></div></sc-if>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start">
     <sc-for list="{{ cols }}" as="c" hint-placeholder-count="4"><div class="cur-card" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;animation:d2up .45s both">
@@ -539,11 +545,11 @@ input[type=range]{accent-color:var(--primary)}
       <sc-if value="{{ ctxOn }}" hint-placeholder-val="{{ true }}"><div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px;background:color-mix(in oklab,var(--muted) 55%,transparent)">
         <sc-for list="{{ c.ctx }}" as="x" hint-placeholder-count="4"><div style="display:flex;flex-direction:column"><span style="font-size:12px;color:var(--muted-foreground)">{{ x.k }}</span><span style="font-weight:500;text-wrap:pretty">{{ x.v }}</span></div></sc-for>
       </div></sc-if>
-      <div style="padding:12px 18px"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ c.open }}" style="width:100%">Open implementation</button></div>
+      <sc-if value="{{ c.canOpen }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px"><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ c.open }}" style="width:100%">Open implementation</button></div></sc-if>
     </div></sc-for>
   </div>
   <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600">Student mastery by unit</h2><span style="font-size:13px;color:var(--muted-foreground)">Share of assessed students at or above threshold. Unit 3 is partial.</span></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:600">Student mastery by unit</h2><span style="font-size:13px;color:var(--muted-foreground)">Share of assessed students at or above threshold. {{ cmpLatest }} is in progress.</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px">
       <sc-for list="{{ cols }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid var(--border);padding:0 6px"><sc-for list="{{ c.units }}" as="u" hint-placeholder-count="3"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)">{{ u.v }}</span><div style="width:100%;height:{{ u.ht }}px;background:{{ u.c }};border-radius:6px 6px 0 0;transform-origin:bottom;animation:d2col .8s ease both"></div></div></sc-for></div><div style="display:flex;gap:10px;padding:0 6px;font-size:11px;color:var(--muted-foreground)"><sc-for list="{{ c.units }}" as="u" hint-placeholder-count="3"><span style="flex:1;text-align:center">{{ u.l }}</span></sc-for></div><span style="text-align:center;font-weight:600">{{ c.sec }}</span></div></sc-for>
     </div>
@@ -1012,7 +1018,7 @@ class Component extends DCLogic {
     pScope:'lesson', cov:'5-0', ctxOn:true, rvTab:'evidence', fuTab:'obs', obsSel:'o1',
     cuSel:'u3c2t1', cuOpen:{y:1,g5:1,g5s0:1,u3:1,u3c2:1}, cuTab:'plan',
     libQ:'', libTy:'All', aiK:'Lesson plan', aiOut:'', aiBusy:false, aiChecks:[false,false,false], aiOc:'5.N.7',
-    cbView:'list', cbGrade:'5', cbSubj:'Mathematics', cbDlg:null, cbAdds:{}, cbUnit:null, repSel:'daily', repFmt:'PDF', repBusy:false, setTab:'mastery', auQ:'', auTy:'All', sTab:'materials'
+    cmpL:'live', cbView:'list', cbGrade:'5', cbSubj:'Mathematics', cbDlg:null, cbAdds:{}, cbUnit:null, repSel:'daily', repFmt:'PDF', repBusy:false, setTab:'mastery', auQ:'', auTy:'All', sTab:'materials'
   };
   M = null; files = {};
   HOME = {principal:'curriculum',coordinator:'curriculum',teacher:'t-today'};
@@ -1381,20 +1387,59 @@ class Component extends DCLogic {
     return {pScope: s.pScope, scopeTabs: [['lesson', 'Equivalent Fractions · Grade 5'], ['school', 'School-wide']].map(t => ({l: t[1], on: s.pScope === t[0], bg: s.pScope === t[0] ? 'var(--background)' : 'transparent', pick: () => this.setState({pScope: t[0]})})), meas, heat, subjHead: D.SUBJ_SHORT, covTitle: (cg === 0 ? 'Kindergarten' : 'Grade ' + D.GRADES[cg]) + ' · ' + D.SUBJECTS[cs], covPct: pct + '%', units: units.map(u => ({t: u.t, w: u.v, v: u.v + '%', c: u.v === 100 ? '#00B894' : '#054431'})), covLive: cg === 5 && cs === 0, dec, hasDec: dec.length > 0,
       rtN: rtAll.length, rtDone, gain: gains.length ? '+' + Math.round(gains.reduce((t, x) => t + x, 0) / gains.length) + ' pts' : '—', ovTitle: live ? 'Grade 5 Mathematics · Equivalent Fractions' : 'School-wide curriculum', ovSub: live ? 'Live from sections 5A–5D. Updates as teachers submit and coordinators verify.' : 'Year-to-date across Kindergarten to Grade 10. Sample figures.', openCmp: () => this.go('p-compare')};
   }
+  CMP = [
+    {id: 'live', g: '5', sj: 'Mathematics', l: 'Equivalent Fractions', units: ['Unit 1', 'Unit 2', 'Unit 3']},
+    {id: 'g5ela', g: '5', sj: 'English Language Arts', l: 'Making Inferences', units: ['Unit 1', 'Unit 2', 'Unit 3'], secs: [
+      ['5A', 'Emily Chen', 7, 6, 5, 71, 74, 77, 96, 2, 8, 79, 'Standard conditions · 40 min', 0], ['5B', 'Priya Sandhu', 5, 5, 3, null, 70, 72, 93, 3, 8, 74, 'Not yet assessed this unit', 1],
+      ['5C', 'Daniel Wiebe', 8, 7, 6, 82, 78, 80, 95, 1, 8, 83, 'Standard conditions · 40 min', 0], ['5D', 'Grace Klassen', 4, 3, 2, null, 66, 64, 90, 4, 8, 68, 'Not yet assessed this unit', 2]]},
+    {id: 'g5ela2', g: '5', sj: 'English Language Arts', l: 'Story Structure', units: ['Unit 1', 'Unit 2', 'Unit 3'], secs: [
+      ['5A', 'Emily Chen', 9, 9, 9, 84, 74, 77, 96, 2, 8, 79, 'Standard conditions · 30 min', 0], ['5B', 'Priya Sandhu', 9, 8, 7, 78, 70, 72, 93, 3, 8, 74, 'Standard conditions · 30 min', 0],
+      ['5C', 'Daniel Wiebe', 9, 9, 8, 86, 78, 80, 95, 1, 8, 83, 'Standard conditions · 30 min', 0], ['5D', 'Grace Klassen', 8, 7, 6, 69, 66, 64, 90, 4, 8, 68, 'Unit test shortened to 20 min (field trip)', 0]]},
+    {id: 'g6math', g: '6', sj: 'Mathematics', l: 'Understanding Ratios', units: ['Unit 1', 'Unit 2', 'Unit 3'], secs: [
+      ['6A', 'Harpreet Kaur', 6, 5, 4, 73, 77, 75, 95, 2, 9, 78, 'Standard conditions · 45 min', 0], ['6B', 'Mandeep Gill', 4, 4, 2, null, 72, 70, 92, 3, 9, 71, 'Not yet assessed this unit', 1],
+      ['6C', 'Olivia Martens', 7, 6, 6, 80, 79, 82, 97, 1, 9, 81, 'Standard conditions · 45 min', 0]]},
+    {id: 'g4sci', g: '4', sj: 'Science', l: 'Food Chains', units: ['Unit 1', 'Unit 2'], secs: [
+      ['4A', 'Aman Brar', 9, 8, 8, 81, 79, null, 94, 2, 9, 77, 'Standard conditions · 35 min', 0], ['4B', 'Laura Penner', 6, 5, 3, 67, 72, null, 91, 3, 9, 70, 'Quiz shortened to 20 min (assembly)', 1]]},
+    {id: 'g3math', g: '3', sj: 'Mathematics', l: 'Place Value to 1 000', units: ['Unit 1', 'Unit 2', 'Unit 3'], secs: [
+      ['3A', 'Ravi Dhaliwal', 5, 4, 4, null, 80, 78, 95, 1, 9, 82, 'Not yet assessed this unit', 0], ['3B', 'Kim Nguyen', 7, 7, 5, 76, 75, 79, 93, 2, 9, 76, 'Standard conditions · 30 min', 0],
+      ['3C', 'Tom Fehr', 3, 2, 1, null, 70, 68, 89, 4, 9, 69, 'Not yet assessed this unit', 2]]}
+  ];
   vmPCompare() {
     const s = this.state, M = this.M, D = window.CURDATA, K = window.CURCORE;
-    const tot = M.stu.reduce((t, x) => t + x.prior, 0) / M.stu.length;
-    const cols = K.SECS.map(sec => { const k = K.stats(M, sec), ss = K.stu(M, sec), T = this.secT(sec), cur = K.curIdx(M, sec), st = M.impl[sec][cur], h = D.HIST[sec];
-      const att = (ss.reduce((t, x) => t + x.att, 0) / ss.length).toFixed(1), needs = ss.filter(x => x.need).length, prior = Math.round(ss.reduce((t, x) => t + x.prior, 0) / ss.length);
-      const bar = (l, v, c) => ({l, v: v == null ? 'Not assessed yet' : v + '%', w: v == null ? 0 : v, c, has: v != null, no: v == null});
-      return {sec, teacher: T.name, photoBg: this.bgUrl(this.photo(T.name, T.id)), stage: 'Stage ' + (cur + 1) + ' · ' + D.STAGES[cur].name, chip: this.chipOf(st.s), dots: this.dots(sec), od: K.overdue(M, sec), hasOd: K.overdue(M, sec) > 0, odL: K.overdue(M, sec) + ' overdue stage' + (K.overdue(M, sec) > 1 ? 's' : ''), bars: [bar('Instruction', k.instr, '#054431'), bar('Evidence', k.evid, '#3B82F6'), bar('Verified', k.vrf, '#00B894'), bar('Mastery', k.mast, '#111827')], mastSub: k.mast == null ? '' : k.assessed + ' of ' + k.n + ' students assessed',
-        ctx: [{k: 'Attendance', v: att + '%'}, {k: 'Learning needs', v: needs + ' of ' + ss.length + ' students'}, {k: 'Prior attainment (Gr 4)', v: prior + '%'}, {k: 'Assessment conditions', v: D.SECCTX[sec].cond}], units: [{l: 'Unit 1', v: h[0]}, {l: 'Unit 2', v: h[1]}, {l: 'Unit 3', v: k.mast}].map(u => ({l: u.l, v: u.v == null ? '—' : u.v, ht: u.v == null ? 4 : Math.round(u.v * 1.3), c: u.l === 'Unit 3' ? '#054431' : '#B7C9C2', pend: u.v == null})), prior, needs, mast: k.mast, open: () => this.openWork(sec)}; });
-    const notes = [];
-    const un = cols.filter(c => c.mast == null).map(c => c.sec); if (un.length) notes.push(un.join(' and ') + ' haven’t taken the Unit 3 assessment yet, so Unit 3 mastery isn’t compared.');
-    K.SECS.forEach(sec => { if (/shortened/i.test(D.SECCTX[sec].cond)) notes.push(sec + ': ' + D.SECCTX[sec].cond.toLowerCase() + '. Its Unit 2 result isn’t directly comparable.'); });
-    cols.forEach(c => { if (c.prior < tot - 3) notes.push(c.sec + ' starts from lower prior attainment (' + c.prior + '%). Compare growth from Unit 1, not raw mastery.'); if (c.needs >= 3) notes.push(c.sec + ' has ' + c.needs + ' students with learning supports (IEP or ELL).'); });
-    return {cols, notes, hasNotes: notes.length > 0, ctxOn: s.ctxOn, togCtx: v => this.setState({ctxOn: v})};
+    const L = this.CMP.find(x => x.id === s.cmpL) || this.CMP[0], gl = g => 'Grade ' + g;
+    const gs = [...new Set(this.CMP.map(x => x.g))].sort(), ss = [...new Set(this.CMP.filter(x => x.g === L.g).map(x => x.sj))], ls = this.CMP.filter(x => x.g === L.g && x.sj === L.sj);
+    const pickers = {cmpG: L.g, cmpS: L.sj, cmpL: L.id, cmpDemo: L.id !== 'live', cmpLatest: L.units[L.units.length - 1],
+      cmpGOpts: gs.map(g => ({v: g, l: gl(g)})), cmpSOpts: ss.map(x => ({v: x, l: x})), cmpLOpts: ls.map(x => ({v: x.id, l: x.l})),
+      cmpSetG: e => { const g = e.target.value, f = this.CMP.find(x => x.g === g); if (f) this.setState({cmpL: f.id}); },
+      cmpSetS: e => { const v = e.target.value, f = this.CMP.find(x => x.g === L.g && x.sj === v); if (f) this.setState({cmpL: f.id}); },
+      cmpSetL: e => this.setState({cmpL: e.target.value})};
+    const bar = (l, v, c) => ({l, v: v == null ? 'Not assessed yet' : v + '%', w: v == null ? 0 : v, c, has: v != null, no: v == null});
+    const unitCols = (vals) => L.units.map((l, i) => ({l, v: vals[i]})).map((u, i, arr) => ({l: u.l, v: u.v == null ? '—' : u.v, ht: u.v == null ? 4 : Math.round(u.v * 1.3), c: i === arr.length - 1 ? '#054431' : '#B7C9C2', pend: u.v == null}));
+    let cols;
+    if (L.id === 'live') {
+      cols = K.SECS.map(sec => { const k = K.stats(M, sec), ss2 = K.stu(M, sec), T = this.secT(sec), cur = K.curIdx(M, sec), st = M.impl[sec][cur], h = D.HIST[sec];
+        const att = (ss2.reduce((q, x) => q + x.att, 0) / ss2.length).toFixed(1), needs = ss2.filter(x => x.need).length, prior = Math.round(ss2.reduce((q, x) => q + x.prior, 0) / ss2.length);
+        return {sec, teacher: T.name, photoBg: this.bgUrl(this.photo(T.name, T.id)), stage: 'Stage ' + (cur + 1) + ' · ' + D.STAGES[cur].name, chip: this.chipOf(st.s), dots: this.dots(sec), hasOd: K.overdue(M, sec) > 0, odL: K.overdue(M, sec) + ' overdue stage' + (K.overdue(M, sec) > 1 ? 's' : ''), bars: [bar('Instruction', k.instr, '#054431'), bar('Evidence', k.evid, '#3B82F6'), bar('Verified', k.vrf, '#00B894'), bar('Mastery', k.mast, '#111827')],
+          ctx: [{k: 'Attendance', v: att + '%'}, {k: 'Learning needs', v: needs + ' of ' + ss2.length + ' students'}, {k: 'Prior attainment', v: prior + '%'}, {k: 'Assessment conditions', v: D.SECCTX[sec].cond}], units: unitCols([h[0], h[1], k.mast]), prior, needs, mast: k.mast, cond: D.SECCTX[sec].cond, canOpen: true, open: () => this.openWork(sec)};
+      });
+    } else {
+      cols = L.secs.map(r => { const [sec, teacher, done, ev, ver, mast, h1, h2, att, needs, n, prior, cond, od] = r;
+        const stOf = i => i < ver ? 'verified' : i < Math.min(done, ev) ? 'awaiting_review' : i < done ? 'in_progress' : i === done ? 'in_progress' : 'not_started';
+        const cur = Math.min(done, 8), cs = done >= 9 ? 'verified' : stOf(cur);
+        const dots = D.STAGES.map((x, i) => { const c = D.STATUS[stOf(i)]; return {c: c.dot, t: (i + 1) + '. ' + x.name + ' — ' + c.l, fill: stOf(i) === 'not_started' ? 'transparent' : c.dot, bd: c.dot}; });
+        const hist = L.units.length === 2 ? [h1, mast] : [h1, h2, mast];
+        return {sec, teacher, photoBg: this.bgUrl(this.photo(teacher)), stage: done >= 9 ? 'All 9 stages complete' : 'Stage ' + (cur + 1) + ' · ' + D.STAGES[cur].name, chip: this.chipOf(cs), dots, hasOd: od > 0, odL: od + ' overdue stage' + (od > 1 ? 's' : ''),
+          bars: [bar('Instruction', Math.round(done / 9 * 100), '#054431'), bar('Evidence', Math.round(ev / 9 * 100), '#3B82F6'), bar('Verified', Math.round(ver / 9 * 100), '#00B894'), bar('Mastery', mast, '#111827')],
+          ctx: [{k: 'Attendance', v: att + '%'}, {k: 'Learning needs', v: needs + ' of ' + n + ' students'}, {k: 'Prior attainment', v: prior + '%'}, {k: 'Assessment conditions', v: cond}], units: unitCols(hist), prior, needs, mast, cond, canOpen: false, open: () => {}};
+      });
+    }
+    const tot = cols.reduce((q, c) => q + c.prior, 0) / cols.length, notes = [];
+    const un = cols.filter(c => c.mast == null).map(c => c.sec); if (un.length) notes.push(un.join(' and ') + (un.length > 1 ? ' haven’t' : ' hasn’t') + ' taken the ' + pickers.cmpLatest + ' assessment yet, so its mastery isn’t compared.');
+    cols.forEach(c => { if (/shortened/i.test(c.cond)) notes.push(c.sec + ': ' + c.cond.toLowerCase() + '. Its result isn’t directly comparable.'); });
+    cols.forEach(c => { if (c.prior < tot - 3) notes.push(c.sec + ' starts from lower prior attainment (' + c.prior + '%). Compare growth, not raw mastery.'); if (c.needs >= 3) notes.push(c.sec + ' has ' + c.needs + ' students with learning supports (IEP or ELL).'); });
+    return Object.assign(pickers, {cmpSub: gl(L.g) + ' ' + L.sj + ' · ' + L.l + ' · ' + cols[0].sec + ' to ' + cols[cols.length - 1].sec + ', side by side.', cols, notes, hasNotes: notes.length > 0, ctxOn: s.ctxOn, togCtx: v => this.setState({ctxOn: v})});
   }
+
   tSubjLabel(tid) { return Object.keys(this.TSUBJ[tid] || {}).map(x => x === 'English Language Arts' ? 'ELA' : x).join(', '); }
   gl(g) { return g === 'K' ? 'Kindergarten' : 'Grade ' + g; }
   kid() { return 'k' + Math.random().toString(36).slice(2, 9); }
