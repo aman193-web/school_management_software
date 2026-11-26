@@ -195,9 +195,9 @@
           <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ad2">Address line 2 <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="ad2" class="ui-input" style="height:40px"></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px">
             <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ac">City <span style="color:var(--destructive)">*</span></label><input id="ac" class="ui-input" defaultValue="Winnipeg" style="height:40px"></div>
-            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ap">Province / Territory <span style="color:var(--destructive)">*</span></label><div class="ui-native-select-wrap"><select id="ap" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Manitoba</option><option>Alberta</option><option>British Columbia</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Northwest Territories</option><option>Nunavut</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Yukon</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ap">{{ provLabel }} <span style="color:var(--destructive)">*</span></label><sc-if value="{{ isCA }}" hint-placeholder-val="{{ true }}"><div class="ui-native-select-wrap"><select id="ap" class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Manitoba</option><option>Alberta</option><option>British Columbia</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Nova Scotia</option><option>Northwest Territories</option><option>Nunavut</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Yukon</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></sc-if><sc-if value="{{ notCA }}" hint-placeholder-val="{{ false }}"><input id="apx" class="ui-input" placeholder="Province / state / region" style="height:40px"></sc-if></div>
             <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="apc">Postal code <span style="color:var(--destructive)">*</span></label><input id="apc" class="ui-input" defaultValue="R3M 1B7" placeholder="A1A 1A1" style="height:40px;font-family:var(--font-mono)"></div>
-            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="aco">Country</label><input id="aco" class="ui-input" defaultValue="Canada" style="height:40px"></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="aco">Country</label><div class="ui-native-select-wrap"><select id="aco" class="ui-select-trigger ui-native-select" value="{{ country }}" onChange="{{ onCountry }}" style="width:100%;height:40px"><sc-for list="{{ countries }}" as="c" hint-placeholder-count="5"><option value="{{ c.n }}">{{ c.n }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
             <div style="display:flex;flex-direction:column;gap:8px"><label class="ui-label" for="ae">Alternate email <span style="font-weight:400;color:var(--muted-foreground)">(optional)</span></label><input id="ae" type="email" class="ui-input" style="height:40px"></div>
@@ -286,7 +286,7 @@
   <div data-screen-label="Staff Detail" style="display:flex;flex-direction:column;gap:20px">
     <nav aria-label="Breadcrumb"><ol style="display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted-foreground)"><li><a href="#staff" onClick="{{ goList }}" style="color:var(--muted-foreground)">Staff</a></li><li aria-hidden="true">/</li><li aria-current="page" style="color:var(--foreground)">{{ p.name }}</li></ol></nav>
     <sc-if value="{{ p.deactivated }}" hint-placeholder-val="{{ false }}">
-      <div class="ui-alert has-icon" style="background:var(--muted)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div class="ui-alert-title">Deactivated on Aug 30, 2026</div><div class="ui-alert-description"><p>Login is disabled and this employee is removed from class and subject assignments. Records are kept for audit.</p><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ reactivate }}" style="height:32px;margin-top:6px">Reactivate</button></div></div>
+      <div class="ui-alert has-icon" style="background:var(--muted)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div class="ui-alert-title">Deactivated on 2026-08-30</div><div class="ui-alert-description"><p>Login is disabled and this employee is removed from class and subject assignments. Records are kept for audit.</p><button type="button" class="ui-btn ui-btn--outline ui-btn--sm" onClick="{{ reactivate }}" style="height:32px;margin-top:6px">Reactivate</button></div></div>
     </sc-if>
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
       <span class="ui-avatar" style="width:64px;height:64px"><span class="ui-avatar-fallback" style="font-size:20px;font-weight:500">{{ p.initials }}</span></span>
@@ -398,7 +398,7 @@ const DEPTS = ['Academics', 'Office Administration', 'Casual / Substitute', 'Tra
 const DESIG = ['Administrator', 'Principal', 'Class Teacher', 'Class Teacher (Coordinator Admin)', 'Class Teacher (Coordinator)', 'Class Teacher (LTP)', 'Teacher', 'Teacher Assistant', 'Dance Teacher', 'ECE Teacher', 'Child Care Assistant', 'Office Administrator', 'Driver', 'Transportation', 'General'];
 const ROLES = ['Administrator', 'Principal', 'Class Teacher', 'Class Teacher (Coordinator Admin)', 'Class Teacher (Coordinator)', 'Class Teacher (LTP)', 'Teacher', 'Teacher Assistant', 'Dance Teacher', 'ECE Teacher', 'Child Care Assistant', 'Office Administrator', 'Driver', 'Transportation', 'General'];
 const STEPS = ['Account & Identity', 'Employment', 'Contact & Address', 'Qualifications & Compliance', 'Documents', 'Review & Create'];
-const fmt = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+const fmt = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-CA') : '—';
 
 function complianceFor(designation, roles, teaching) {
   const driver = /Driver|Transportation/.test(designation) || roles.some(r => /Driver|Transportation/.test(r));
@@ -415,7 +415,7 @@ function complianceFor(designation, roles, teaching) {
 }
 
 class Component extends DCLogic {
-  state = { q: '', branch: '', dept: '', role: '', status: '', teachF: '', sel: {}, more: false, step: 0, openC: 'police', invite: 'now', f: { first: 'Nicole', last: 'Fontaine', email: 'nicole.fontaine@dasmesh-demo.ca', login: true, dept: 'Academics', designation: 'Class Teacher', roles: ['Class Teacher'], teaching: true }, touched: false, draftAt: null, tab: 'overview', reveal: false };
+  state = { country: 'Canada', q: '', branch: '', dept: '', role: '', status: '', teachF: '', sel: {}, more: false, step: 0, openC: 'police', invite: 'now', f: { first: 'Nicole', last: 'Fontaine', email: 'nicole.fontaine@dasmesh-demo.ca', login: true, dept: 'Academics', designation: 'Class Teacher', roles: ['Class Teacher'], teaching: true }, touched: false, draftAt: null, tab: 'overview', reveal: false };
   componentDidUpdate(pp) { if (pp.route !== this.props.route || (pp.params || {}).id !== (this.props.params || {}).id) { if (this.state.tab !== 'overview' || this.state.reveal) this.setState({ tab: 'overview', reveal: false }); } }
   renderVals() {
     const p = this.props, s = this.state, route = p.route || 'staff', mobile = !!p.mobile;
@@ -460,7 +460,7 @@ class Component extends DCLogic {
 
       stepList: STEPS.map(t => ({ title: t })), step: s.step, stepNo: s.step + 1, stepTitle: STEPS[s.step], stepRemain: Math.round(100 - (s.step + 1) / 6 * 100),
       goStep: (i) => this.setState({ step: i }), st: { s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5 },
-      canBack: s.step > 0, back: () => this.setState({ step: s.step - 1 }), next, nextLabel: s.step === 5 ? 'Create Staff' : 'Continue',
+      canBack: s.step > 0, back: () => this.setState({ step: s.step - 1 }), country: s.country, countries: ['Canada','United States','Australia','France','Germany','India','Ireland','Italy','Jamaica','Japan','Mexico','Netherlands','New Zealand','Nigeria','Pakistan','Philippines','South Africa','South Korea','United Kingdom','Other'].map(n => ({ n })), onCountry: (e) => this.setState({ country: e.target.value }), isCA: s.country === 'Canada', notCA: s.country !== 'Canada', provLabel: s.country === 'Canada' ? 'Province / Territory' : 'Province / state / region', next, nextLabel: s.step === 5 ? 'Create Staff' : 'Continue',
       saveDraft: () => { this.setState({ draftAt: new Date() }); toast('Draft saved', 'Find it under Staff → Drafts.'); },
       draftMsg: s.draftAt ? 'Draft saved just now' : 'Autosaves as you go',
       f, lastInvalid,
@@ -472,7 +472,7 @@ class Component extends DCLogic {
       docs: [['licence.pdf', '420 KB', 'Linked to Teacher licence', 'Compliance'], ['crc-2025.pdf', '1.1 MB', 'Linked to Police check', 'Compliance'], ['resume-nfontaine.pdf', '220 KB', 'Not linked', 'Employment']].map(([name, size, linked, cat]) => ({ name, size, linked, cat })),
       review: [
         { title: 'Account & Identity', step: 0, items: [['Name', (f.first + ' ' + f.last).trim() || '—'], ['Employee ID', 'EMP-1142'], ['Work email', f.email], ['Portal login', f.login ? (s.invite === 'now' ? 'Invite on create' : 'Invite later') : 'Disabled']] },
-        { title: 'Employment', step: 1, items: [['Campus', 'Weston Campus'], ['Department', f.dept], ['Designation', f.designation], ['Roles', f.roles.join(', ') || '—'], ['Teaching', f.teaching ? 'Yes' : 'No'], ['Joining', 'Oct 5, 2026']] },
+        { title: 'Employment', step: 1, items: [['Campus', 'Weston Campus'], ['Department', f.dept], ['Designation', f.designation], ['Roles', f.roles.join(', ') || '—'], ['Teaching', f.teaching ? 'Yes' : 'No'], ['Joining', '2026-10-05']] },
         { title: 'Contact & Address', step: 2, items: [['Address', '42 Sample Crescent, Winnipeg, MB R3M 1B7'], ['Country', 'Canada']] },
         { title: 'Qualifications & Compliance', step: 3, items: comp.map(c => [c.name, c.status]) },
         { title: 'Documents', step: 4, items: [['Files', '3 attached']] },
@@ -482,13 +482,13 @@ class Component extends DCLogic {
       reactivate: () => toast('Reactivation requested', 'Principal approval required.'), resend: () => toast('Invitation sent', person.email),
       dTabs: [['overview', 'Overview'], ['roles', 'Roles & assignments'], ['docs', 'Documents & compliance'], ['activity', 'Activity']].map(([v, l]) => ({ label: l, state: s.tab === v ? 'active' : 'inactive', pick: () => this.setState({ tab: v }) })),
       dt: { overview: s.tab === 'overview', roles: s.tab === 'roles', docs: s.tab === 'docs', activity: s.tab === 'activity' },
-      overview: [['Work email', person.email], ['Mobile', person.phone], ['Department', person.dept], ['Designation', person.designation], ['Roles', person.roles.join(', ')], ['Teaching', person.teachingB ? 'Teaching employee' : 'Non-teaching'], ['Campus', person.branch], ['Date of joining', 'Aug 21, 2019'], ['Employment status', 'Full-time'], ['Login', person.status === 'Pending invite' ? 'Invitation pending' : 'Active · MFA on']].map(([k, v]) => ({ k, v })),
-      dob: s.reveal ? 'Mar 14, 1988' : '••• ••, 19••', dobCta: s.reveal ? 'Hide' : 'Reveal',
+      overview: [['Work email', person.email], ['Mobile', person.phone], ['Department', person.dept], ['Designation', person.designation], ['Roles', person.roles.join(', ')], ['Teaching', person.teachingB ? 'Teaching employee' : 'Non-teaching'], ['Campus', person.branch], ['Date of joining', '2019-08-21'], ['Employment status', 'Full-time'], ['Login', person.status === 'Pending invite' ? 'Invitation pending' : 'Active · MFA on']].map(([k, v]) => ({ k, v })),
+      dob: s.reveal ? '1988-03-14' : '••• ••, 19••', dobCta: s.reveal ? 'Hide' : 'Reveal',
       revealDob: () => { if (!s.reveal) toast('Access logged', 'Viewing date of birth is recorded in the Audit Log.'); this.setState({ reveal: !s.reveal }); },
       pCompliance: pComp,
-      pRoles: person.roles.map((r, i) => ({ role: r, scope: person.branch === 'All campuses' ? 'All School' : (/Teacher|Assistant/.test(r) ? 'Assigned classes · ' + person.branch : 'Own campus · ' + person.branch), granted: i ? 'Sep 2, 2026 by Amrit Kaur' : 'Aug 21, 2019 by Amrit Kaur' })),
+      pRoles: person.roles.map((r, i) => ({ role: r, scope: person.branch === 'All campuses' ? 'All School' : (/Teacher|Assistant/.test(r) ? 'Assigned classes · ' + person.branch : 'Own campus · ' + person.branch), granted: i ? '2026-09-02 by Amrit Kaur' : '2019-08-21 by Amrit Kaur' })),
       pAssign: assigns.map(([cls, subj, type, ppw]) => ({ cls, subj, type, ppw })), hasAssign: assigns.length > 0, noAssign: assigns.length === 0,
-      pActivity: [['clipboard-check', 'Role “Teacher” scope changed to Assigned classes', 'Amrit Kaur', 'Sep 26, 2026'], ['eye', 'Date of birth revealed', 'Jas Brar', 'Sep 18, 2026'], ['file-text', 'Police check document uploaded', 'Amrit Kaur', 'Nov 2, 2025'], ['user-plus', 'Assigned to Grade 5-A as class teacher', 'Amrit Kaur', 'Aug 28, 2025'], ['mail', 'Activation email sent', 'System', 'Aug 21, 2019']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
+      pActivity: [['clipboard-check', 'Role “Teacher” scope changed to Assigned classes', 'Amrit Kaur', '2026-09-26'], ['eye', 'Date of birth revealed', 'Jas Brar', '2026-09-18'], ['file-text', 'Police check document uploaded', 'Amrit Kaur', '2025-11-02'], ['user-plus', 'Assigned to Grade 5-A as class teacher', 'Amrit Kaur', '2025-08-28'], ['mail', 'Activation email sent', 'System', '2019-08-21']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
     };
   }
 }

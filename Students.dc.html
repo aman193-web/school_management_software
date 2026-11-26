@@ -66,7 +66,7 @@
         <table class="ui-table">
           <thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)">
             <th style="width:44px;padding-left:16px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" checked="{{ allSel }}" on-checked-change="{{ toggleAll }}" aria-label="Select all" hint-size="16px,16px"></x-import></th>
-            <th>Student</th><th>Reg No</th><th>Roll</th><th>Class</th><th>Campus</th><th>Guardians</th><th>Primary contact</th><th>Status</th><th style="width:48px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Open</span></th>
+            <th>Student</th><th>Reg No</th><th>Roll</th><th>Grade</th><th>Campus</th><th>Guardians</th><th>Primary contact</th><th>Status</th><th style="width:48px"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Open</span></th>
           </tr></thead>
           <tbody>
             <sc-for list="{{ rows }}" as="s" hint-placeholder-count="8">
@@ -147,7 +147,7 @@
           <div class="ui-field"><label class="ui-label">Academic year *</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>2026–27</option><option>2027–28 (planning)</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
           <div class="ui-field"><label class="ui-label">Class &amp; section *</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Grade 1-A · 22 of 24 seats</option><option>Grade 1-B · 24 of 24 seats (full)</option><option>Grade 2-A · 19 of 24 seats</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div><span style="font-size:12px;color:var(--muted-foreground)">Seats come from class capacity set in Classes &amp; Sections.</span></div>
           <div class="ui-field"><label class="ui-label">Admission date *</label><input type="date" class="ui-input" value="2026-10-05" style="height:40px"></div>
-          <div class="ui-field"><label class="ui-label">Roll number</label><input class="ui-input" value="23" style="height:40px"><span style="font-size:12px;color:var(--muted-foreground)">Next free roll in class. Editable.</span></div>
+          <div class="ui-field"><label class="ui-label">Student number</label><input class="ui-input" value="23" style="height:40px"><span style="font-size:12px;color:var(--muted-foreground)">Next free roll in class. Editable.</span></div>
           <div class="ui-field"><label class="ui-label">House</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Assign later (teacher can assign)</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
         </div>
       </sc-if>
@@ -242,7 +242,7 @@
           <div class="ui-card" style="padding:20px;gap:12px">
             <span style="font-size:14px;font-weight:600">Tags &amp; goals</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="ui-badge ui-badge--secondary">Reading support</span><span class="ui-badge ui-badge--secondary">Bus Route 3</span><span class="ui-badge ui-badge--outline">House: Blue</span></div>
-            <span style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">Goal · Read 20 minutes daily at home (set by Sarah Mitchell, Sep 8)</span>
+            <span style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">Goal · Read 20 minutes daily at home (set by Sarah Mitchell, 2026-09-08)</span>
           </div>
         </div>
       </div>
@@ -267,7 +267,7 @@
       </div>
     </sc-if>
     <sc-if value="{{ tb.history }}" hint-placeholder-val="{{ false }}">
-      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);max-width:880px;background:#FFFFFF"><table class="ui-table"><thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Session</th><th>Class</th><th>Campus</th><th>Class teacher</th><th>Source</th></tr></thead><tbody>
+      <div class="ui-table-wrap" style="border:1px solid var(--border);border-radius:var(--radius-lg);max-width:880px;background:#FFFFFF"><table class="ui-table"><thead><tr style="background:color-mix(in oklab,var(--muted) 50%,transparent)"><th style="padding-left:16px">Session</th><th>Grade</th><th>Campus</th><th>Class teacher</th><th>Source</th></tr></thead><tbody>
         <sc-for list="{{ history }}" as="h" hint-placeholder-count="3"><tr style="height:48px"><td style="padding-left:16px;font-variant-numeric:tabular-nums">{{ h.y }}</td><td>{{ h.c }}</td><td>{{ h.b }}</td><td>{{ h.t }}</td><td><span class="ui-badge ui-badge--outline">{{ h.s }}</span></td></tr></sc-for>
       </tbody></table></div>
     </sc-if>
@@ -363,8 +363,8 @@ class Component extends DCLogic {
       linkSibling: () => { this.setState({ linked: true }); toast('Guardian linked', 'Harjit Gill now appears on both students.'); }, linkLabel: s.linked ? 'Linked' : 'Link guardian',
       guardians, customFields: CUSTOM.map(([label, ph]) => ({ label, ph })),
       review: [
-        { title: 'Student', step: 0, items: [['Name', 'Simran Gill'], ['Reg no', 'STU-26114'], ['Date of birth', 'Apr 11, 2019']] },
-        { title: 'Class placement', step: 1, items: [['Campus', 'Weston Campus'], ['Class', 'Grade 1-A'], ['Roll', '23'], ['Admission', 'Oct 5, 2026']] },
+        { title: 'Student', step: 0, items: [['Name', 'Simran Gill'], ['Reg no', 'STU-26114'], ['Date of birth', '2019-04-11']] },
+        { title: 'Class placement', step: 1, items: [['Campus', 'Weston Campus'], ['Class', 'Grade 1-A'], ['Roll', '23'], ['Admission', '2026-10-05']] },
         { title: 'Guardians', step: 2, items: [['Primary', 'Harjit Gill' + (s.linked ? ' (linked)' : '')], ['Second', 'Rajvir Gill']] },
         { title: 'Health & custom fields', step: 3, items: [['Health card', '•••• 6789'], ['Custom fields', '2 of 4 filled']] },
       ].map(x => ({ title: x.title, items: x.items.map(([k, v]) => ({ k, v })), edit: () => this.setState({ step: x.step }) })),
@@ -372,15 +372,15 @@ class Component extends DCLogic {
       msgGuardians: go('circular-new'),
       tabs: tabs.map(([v, l]) => ({ label: l, state: s.tab === v ? 'active' : 'inactive', pick: () => this.setState({ tab: v }) })),
       tb: Object.fromEntries(tabs.map(([v]) => [v, s.tab === v])),
-      details: [['Gender', person.gender], ['Class', person.cls], ['Roll no', person.roll], ['Campus', person.campus], ['Admission date', 'Sep 3, 2021'], ['Student type', person.isNew ? 'New' : 'Returning'], ['Home language', 'Punjabi'], ['Primary contact', person.phone]].map(([k, v]) => ({ k, v })),
-      dob: s.dob ? 'Mar 14, 2016' : '••• ••, 20••', dobCta: s.dob ? 'Hide' : 'Reveal',
+      details: [['Gender', person.gender], ['Class', person.cls], ['Student number', person.roll], ['Campus', person.campus], ['Admission date', '2021-09-03'], ['Student type', person.isNew ? 'New' : 'Returning'], ['Home language', 'Punjabi'], ['Primary contact', person.phone]].map(([k, v]) => ({ k, v })),
+      dob: s.dob ? '2016-03-14' : '••• ••, 20••', dobCta: s.dob ? 'Hide' : 'Reveal',
       revealDob: () => { if (!s.dob) toast('Access logged', 'Viewing date of birth is recorded in the Audit Log.'); this.setState({ dob: !s.dob }); },
       att: [['96%', 'Present'], ['2', 'Absent'], ['1', 'Late'], ['0', 'Excused']].map(([v, k]) => ({ v, k })),
       healthCta: s.health ? 'Hide' : 'Reveal',
       revealHealth: () => { if (!s.health) toast('Access logged', 'Health data view recorded in the Audit Log.'); this.setState({ health: !s.health }); },
       health: [['Manitoba Health card', s.health ? '123 456 789' : '•••• 6789'], ['Allergies', s.health ? 'Peanuts — EpiPen in office' : 'Hidden'], ['Conditions', s.health ? 'Mild asthma' : 'Hidden'], ['Family doctor', s.health ? 'Dr. K. Bains · (204) 555-0300' : 'Hidden']].map(([k, v]) => ({ k, v })),
       history: [['2026–27', person.cls, person.campus, 'Sarah Mitchell', 'New system'], ['2025–26', 'Grade 4-A', person.campus, 'Emily Chen', 'SchoolPad import'], ['2024–25', 'Grade 3-A', person.campus, 'Harpreet Grewal', 'SchoolPad import']].map(([y, c, b, t, sr]) => ({ y, c, b, t, s: sr })),
-      activity: [['clipboard-check', 'Marked late · 8:52 AM', 'Sarah Mitchell', 'Sep 24, 2026'], ['eye', 'Health data revealed', 'Jas Brar', 'Sep 12, 2026'], ['upload', 'Imported from SchoolPad (reg no matched)', 'System', 'Aug 30, 2026']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
+      activity: [['clipboard-check', 'Marked late · 8:52 AM', 'Sarah Mitchell', '2026-09-24'], ['eye', 'Health data revealed', 'Jas Brar', '2026-09-12'], ['upload', 'Imported from SchoolPad (reg no matched)', 'System', '2026-08-30']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
     };
   }
 }

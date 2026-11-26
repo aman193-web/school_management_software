@@ -525,7 +525,7 @@ class Component extends DCLogic {
     if (/add (a )?staff|hire|new teacher/.test(q)) return { text: 'I can open the Add staff form. You’ll set their role and campus; they get a login invite once saved.', acts: ['addStaff', 'roles'] };
     if (/circular|notice|announce/.test(q)) return { text: 'I can start a circular for you. Choose audience (staff, guardians or both), campus and whether acknowledgement is required.', acts: ['circ'] };
     if (/how many|count|enrol|students|staff/.test(q)) return { text: 'All campuses, 2026–27: 612 students in 38 classes, and 58 staff (41 teaching · 17 non-teaching) across 2 branches — Weston and Second Campus.', acts: ['stu', 'staff'] };
-    if (/year|term|rollover/.test(q)) return { text: '2026–27 is active (Sep 2 – Jun 26). Term 1 ends Dec 18. Next year’s rollover can be prepared from Academic Years.', acts: ['years'] };
+    if (/year|term|rollover/.test(q)) return { text: '2026–27 is active (2026-09-02 – 2027-06-26). Term 1 ends 2026-12-18. Next year’s rollover can be prepared from Academic Years.', acts: ['years'] };
     return { text: 'I can help with staff, students, roles, classes, teacher assignments, timetables, circulars and imports. Try a suggestion below or tell me what to do.', acts: ['dash', 'staff', 'assign'] }; }
   aiSend = async (q) => { q = (q || '').trim(); if (!q || this.state.aiBusy) return; this.setState(s => ({ aiMsgs: [...(s.aiMsgs || []), { role: 'u', text: q }], aiQ: '', aiBusy: true }));
     const c = this.aiCanned(q); let text = c.text;
@@ -575,8 +575,8 @@ class Component extends DCLogic {
       yearOpts: [['2026–27', 'Current'], ['2027–28', 'Planning'], ['2025–26', 'Archived']].map(([l, m]) => ({ label: l, meta: m, on: s.ay === l, pick: pick('ay', l) })),
       notifOpen: s.notif, toggleNotif: () => this.setState(x => ({ notif: !x.notif, ctx: false, year: false, profile: false })), popRight: mobile ? '12px' : '64px',
       notifications: [
-        { title: '17 import rows need review', body: 'Students · Weston Campus import from Sep 28', time: '2h ago', dot: 'oklch(0.75 0.15 75)', go: () => this.go('import') },
-        { title: 'First Aid certificate expiring', body: 'Mark Leblanc — expires Oct 14, 2026', time: 'Yesterday', dot: 'var(--destructive)', go: () => this.go('staff-detail', { id: 'EMP-1135' }) },
+        { title: '17 import rows need review', body: 'Students · Weston Campus import from 2026-09-28', time: '2h ago', dot: 'oklch(0.75 0.15 75)', go: () => this.go('import') },
+        { title: 'First Aid certificate expiring', body: 'Mark Leblanc — expires 2026-10-14', time: 'Yesterday', dot: 'var(--destructive)', go: () => this.go('staff-detail', { id: 'EMP-1135' }) },
         { title: 'Circular acknowledged by 82%', body: 'Fall Picture Day — 402 of 490 guardians', time: 'Yesterday', dot: 'var(--blue-600)', go: () => this.go('circular-detail') },
         { title: 'Timetable conflict detected', body: 'Daniel Okafor double-booked Tue P3', time: '2 days ago', dot: 'var(--destructive)', go: () => this.go('timetable') },
       ],

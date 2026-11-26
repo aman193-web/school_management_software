@@ -205,7 +205,7 @@ const PROV={
 const FMTS=[['g16','Grades 1–6'],['g78','Grades 7–8'],['sem','Gr 9–12 · Semestered'],['non','Gr 9–12 · Non-semestered'],['mix','Gr 9–12 · Mixed semestered']];
 const FTITLE={g16:'Grades 1 to 6 Report Card',g78:'Grades 7 and 8 Report Card',sem:'Grades 9 to 12 Report Card · Semestered',non:'Grades 9 to 12 Report Card · Non-semestered',mix:'Grades 9 to 12 Report Card · Mixed semestered'};
 const PERIODS={g16:['Term 1','Term 2','Final · Term 3'],g78:['Term 1','Term 2','Final · Term 3'],non:['Term 1','Term 2','Final · Term 3'],mix:['Term 1','Term 2','Term 3','Final · Term 4'],sem:['Semester 1 · Term 1','Semester 1 · Final','Semester 2 · Term 1','Semester 2 · Final']};
-const ISSUED={3:['11/27/2026','03/12/2027','06/25/2027'],4:['11/06/2026','01/29/2027','04/16/2027','06/25/2027']};
+const ISSUED={3:['2026-11-27','2027-03-12','2027-06-25'],4:['2026-11-06','2027-01-29','2027-04-16','2027-06-25']};
 const ELEM=[
   {n:'English Language Arts',b:80,rows:[['Comprehension','Reading'],['','Listening and viewing'],['Communication','Writing'],['','Speaking and representing'],['','Critical thinking']],ers:true,cm:'{n} reads grade-level texts fluently and retells key events in order. Next step: supporting opinions in writing with evidence from the text.'},
   {n:'Mathematics',b:84,rows:[['','Knowledge and understanding'],['','Mental math and estimation'],['','Problem solving']],cm:'{n} is confident with place value and addition strategies. Next step: explaining her thinking when solving multi-step problems.'},
@@ -294,7 +294,7 @@ class Component extends DCLogic {
         const box=(on,ks,pick)=>ks.map(k=>({k,ck:on&&k===pick?'✓':''}));
         return{n:sb.n,t:sb.t||teacher,ind:(sb.noEal?[]:[{k:'EAL',ck:''}]).concat([{k:'M',ck:''}]),rows,sk:useSk,hasOv:mid,ov:ov.map(x=>({x:x==null?'':x+'%'})),
           cm:sb.cm.split('{n}').join(first),showCm:s.showCm,ers,
-          ersRows:[{h:'Term 1: Early Reading Screening (ERS)',done:box(true,['Yes','No','N/A'],'Yes'),d:'10/16/2026',res:box(true,['Met','Not Yet'],'Met')},{h:'Term 2: Early Reading Screening (ERS)',done:box(P>=1,['Yes','No','N/A'],'Yes'),d:P>=1?'02/05/2027':'MM/DD/YYYY',res:box(P>=1,['Met','Not Yet'],'Met')}]};
+          ersRows:[{h:'Term 1: Early Reading Screening (ERS)',done:box(true,['Yes','No','N/A'],'Yes'),d:'2026-10-16',res:box(true,['Met','Not Yet'],'Met')},{h:'Term 2: Early Reading Screening (ERS)',done:box(P>=1,['Yes','No','N/A'],'Yes'),d:P>=1?'2027-02-05':'MM/DD/YYYY',res:box(P>=1,['Met','Not Yet'],'Met')}]};
       });
       const cols=useSk?'minmax(0,1.6fr) 54px 54px 54px minmax(0,1.3fr) 40px 40px 40px':'minmax(0,1fr) 72px 72px 72px';
       const groups=mid?chunk(subs,2):[subs.slice(0,3),subs.slice(3,6),subs.slice(6)];

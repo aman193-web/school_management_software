@@ -157,7 +157,7 @@ class Component extends DCLogic {
       { icon: 'users', tone: WARN, title: '3 classes have no class teacher', detail: 'Grade 4-D, Grade 6-C, Kindergarten-BB · attendance cannot be taken', cta: 'Assign', go: go('classes') },
       { icon: 'book-open', tone: WARN, title: '4 subjects have no teacher assigned', detail: 'French (5-B, 5-C), Music (3-A), Phys. Ed. (9-A)', cta: 'Resolve', go: go('assignments') },
       { icon: 'upload', tone: 'var(--destructive)', title: '17 imported student rows require review', detail: 'Missing guardian email or invalid postal code', cta: 'Review', go: go('import') },
-      { icon: 'clipboard-check', tone: 'var(--destructive)', title: '2 staff compliance certificates expire soon', detail: 'First Aid · Mark Leblanc (Oct 14) · Police check · Priya Sharma (Oct 30)', cta: 'View', go: go('staff') },
+      { icon: 'clipboard-check', tone: 'var(--destructive)', title: '2 staff compliance certificates expire soon', detail: 'First Aid · Mark Leblanc (2026-10-14) · Police check · Priya Sharma (2026-10-30)', cta: 'View', go: go('staff') },
     ];
     return {
       goImport: go('import'), goCircular: go('circular-new'), goAudit: go('audit'),
@@ -181,7 +181,7 @@ class Component extends DCLogic {
         { who: 'Amrit Kaur', what: 'added staff member Mark Leblanc', when: 'Today, 8:52 AM' },
         { who: 'Gurpreet Dhillon', what: 'published circular “Fall Picture Day”', when: 'Yesterday, 3:30 PM' },
         { who: 'Jas Brar', what: 'updated timetable for Grade 5-A', when: 'Yesterday, 11:02 AM' },
-        { who: 'Amrit Kaur', what: 'created role profile “Class Teacher (LTP)”', when: 'Sep 26' },
+        { who: 'Amrit Kaur', what: 'created role profile “Class Teacher (LTP)”', when: '2026-09-26' },
       ],
     };
   }
