@@ -1,5 +1,6 @@
 (function(){
-const D = window.CURDATA, C = window.CURCORE = {};
+function init(){
+const D = window.CURDATA, C = {};
 const SECS = ['5A','5B','5C','5D'];
 C.SECS = SECS;
 C.fresh = () => {
@@ -85,4 +86,7 @@ C.exportRows = (M, id) => {
   if (id === 'enrichment') return {head:['Section','Student','Assessment %','Status','Feedback'], rows: M.stu.filter(s => C.needsEn(M, s)).map(s => { const e = C.en(M, s); return [s.sec, s.name, C.pct(s), e.st, e.fb || '']; })};
   return {head:['Section','Instruction %','Evidence %','Verified %','Mastery %','Attendance %','Learning needs','Prior attainment %','Assessment conditions'], rows: SECS.map(s => { const k = C.stats(M, s), ss = C.stu(M, s); return [s, k.instr, k.evid, k.vrf, k.mast == null ? 'n/a' : k.mast, (ss.reduce((t, x) => t + x.att, 0)/ss.length).toFixed(1), ss.filter(x => x.need).length, Math.round(ss.reduce((t, x) => t + x.prior, 0)/ss.length), D.SECCTX[s].cond]; })};
 };
+window.CURCORE = C;
+}
+(function wait(){ if (window.CURDATA) init(); else setTimeout(wait, 20); })();
 })();

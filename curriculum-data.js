@@ -28,7 +28,7 @@ D.TEACHERS = [
   {id:'t4',name:'Jordan Fehr',emp:'EMP-1121',sec:'5D'}
 ];
 D.PEOPLE = {
-  principal:{name:'Gurpreet Dhillon',title:'Principal',emp:'EMP-1007'},
+  principal:{name:'Rupinder Sidhu',title:'Principal',emp:'EMP-1007'},
   coordinator:{name:'Sarah Mitchell',title:'Academic Coordinator · Grades 3–6',emp:'EMP-1042'},
   student:{name:'Aarav Singh',title:'Grade 5A student',emp:'STU-26-0412'},
   parent:{name:'Simran Singh',title:'Parent of Aarav Singh',emp:'PAR-26-0412'}

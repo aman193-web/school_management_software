@@ -55,7 +55,7 @@ input[type=range]{accent-color:var(--primary)}
 <script src="curriculum-core.js"></script>
 </helmet>
 <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;min-height:100vh;background:var(--background)">
+<div style="display:flex;min-height:{{ shellMinH }};background:{{ shellBg }}">
   <sc-if value="{{ showRail }}" hint-placeholder-val="{{ true }}">
     <aside aria-label="Primary" style="position:sticky;top:0;height:100vh;width:{{ railW }};flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--sidebar-border);background:var(--sidebar);transition:width 200ms ease;z-index:20">
       <div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-bottom:1px solid var(--sidebar-border)">
@@ -87,6 +87,7 @@ input[type=range]{accent-color:var(--primary)}
   </sc-if>
 
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
     <header style="position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:8px;padding:0 {{ headPad }};border-bottom:1px solid var(--border);background:var(--card)">
       <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
         <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Open navigation" onClick="{{ openMnav }}" style="width:44px;height:44px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="panel-left" hint-size="18px,18px"></x-import></button>
@@ -136,14 +137,16 @@ input[type=range]{accent-color:var(--primary)}
         </sc-if>
       </div>
     </header>
+    </sc-if>
 
-    <main style="flex:1;min-width:0;width:100%;max-width:1360px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:24px">
+    <main style="flex:1;min-width:0;width:100%;max-width:{{ mainMax }};margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:24px">
+      <sc-if value="{{ embed }}" hint-placeholder-val="{{ false }}"><div role="tablist" aria-label="Curriculum sections" style="display:inline-flex;align-self:flex-start;background:var(--muted);border-radius:10px;padding:3px;gap:2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none"><sc-for list="{{ embTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;flex:none;white-space:nowrap;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px">{{ t.l }}<sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ t.badge }}</span></sc-if></button></sc-for></div></sc-if>
 <sc-if value="{{ is.tLesson }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end">
     <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
       <span style="font-size:12px;color:var(--muted-foreground)">{{ trail }}</span>
-      <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">{{ L.title }} · {{ wsSec }}</h1>
+      <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ L.title }} · {{ wsSec }}</h2>
       <p style="margin:0;color:var(--muted-foreground)">{{ wsTeacher }} · Master plan {{ L.version }} <span style="font-family:'Geist Mono',monospace;font-size:12px">{{ L.id }}</span></p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -350,7 +353,7 @@ input[type=range]{accent-color:var(--primary)}
 </sc-if>
 <sc-if value="{{ is.tToday }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:24px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">{{ greet }}</h1><p style="margin:0;color:var(--muted-foreground)">{{ dateLine }} · Your lessons, what’s next and what’s pending.</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ greet }}</h2><p style="margin:0;color:var(--muted-foreground)">{{ dateLine }} · Your lessons, what’s next and what’s pending.</p></div>
   <div style="background:var(--primary);color:#fff;border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;box-shadow:0 18px 40px -24px rgba(5,68,49,.7);animation:d2up .45s both">
     <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:18px;min-width:0">
       <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)">Today · 09:10 · Period 2</span><div style="font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em">{{ hero.title }}</div><div style="color:rgba(255,255,255,.82)">{{ hero.sub }} · Section {{ tSec }}</div></div>
@@ -389,7 +392,7 @@ input[type=range]{accent-color:var(--primary)}
 </sc-if>
 <sc-if value="{{ is.review }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">{{ rvTitle }}</h1><p style="margin:0;color:var(--muted-foreground)">{{ rvDesc }}</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ rvTitle }}</h2><p style="margin:0;color:var(--muted-foreground)">{{ rvDesc }}</p></div>
   <div class="ui-tabs-list ui-tabs-list--line" role="tablist" style="border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;height:40px">
     <sc-for list="{{ rvTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}" style="height:40px;flex:0 0 auto;padding:0 14px;gap:8px">{{ t.l }}<sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--primary);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center">{{ t.n }}</span></sc-if></button></sc-for>
   </div>
@@ -432,7 +435,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.cOverview }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:24px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Good morning, {{ coName }}</h1><p style="margin:0;color:var(--muted-foreground)">Grade 5 Mathematics · Equivalent Fractions · what needs your verification today.</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Good morning, {{ coName }}</h2><p style="margin:0;color:var(--muted-foreground)">Grade 5 Mathematics · Equivalent Fractions · what needs your verification today.</p></div>
   <div style="display:flex;flex-wrap:wrap;gap:12px"><sc-for list="{{ pills }}" as="p" hint-placeholder-count="3"><div style="display:flex;align-items:baseline;gap:10px;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border)"><span style="font-size:13px;color:var(--muted-foreground);white-space:nowrap">{{ p.k }}</span><span style="font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap">{{ p.v }}</span></div></sc-for></div>
   <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
     <section style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font-size:16px;font-weight:600">Needs your attention</h2>
@@ -457,7 +460,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.cFollow }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Follow-ups</h1><p style="margin:0;color:var(--muted-foreground)">Observations, corrective actions and reteaching you’re tracking.</p></div><button type="button" class="ui-btn ui-btn--default" onClick="{{ addAction }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Assign action</button></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Follow-ups</h2><p style="margin:0;color:var(--muted-foreground)">Observations, corrective actions and reteaching you’re tracking.</p></div><button type="button" class="ui-btn ui-btn--default" onClick="{{ addAction }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="plus" hint-size="16px,16px"></x-import>Assign action</button></div>
   <div class="ui-tabs-list ui-tabs-list--line" role="tablist" style="border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;height:40px"><sc-for list="{{ fuTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}" style="height:40px;flex:0 0 auto;padding:0 14px">{{ t.l }}</button></sc-for></div>
 
   <sc-if value="{{ fuObs }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
@@ -486,7 +489,7 @@ input[type=range]{accent-color:var(--primary)}
 <sc-if value="{{ is.pOverview }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:24px;animation:d2fade .3s both">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-    <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px;min-width:0"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em;text-wrap:balance">{{ ovTitle }}</h1><p style="margin:0;color:var(--muted-foreground);text-wrap:pretty">{{ ovSub }}</p></div>
+    <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px;min-width:0"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;text-wrap:balance">{{ ovTitle }}</h2><p style="margin:0;color:var(--muted-foreground);text-wrap:pretty">{{ ovSub }}</p></div>
     <div class="ui-tabs-list" role="tablist"><sc-for list="{{ scopeTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" class="ui-tabs-trigger" onClick="{{ t.pick }}" style="padding:0 14px;background:{{ t.bg }}">{{ t.l }}</button></sc-for></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
@@ -523,7 +526,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.pCompare }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Compare sections</h1><p style="margin:0;color:var(--muted-foreground)">{{ cmpSub }}</p></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Compare sections</h2><p style="margin:0;color:var(--muted-foreground)">{{ cmpSub }}</p></div>
     <label style="display:flex;align-items:center;gap:10px;font-weight:500">Show context<x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Switch" checked="{{ ctxOn }}" on-checked-change="{{ togCtx }}" hint-size="32px,18px"></x-import></label></div>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
     <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted-foreground);flex:1 1 180px;max-width:280px">Class<div class="ui-native-select-wrap" style="width:100%"><select class="ui-select-trigger ui-native-select" value="{{ cmpG }}" onChange="{{ cmpSetG }}" style="width:100%;height:40px;color:var(--foreground);font-weight:400"><sc-for list="{{ cmpGOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="14px,14px"></x-import></div></label>
@@ -563,7 +566,7 @@ input[type=range]{accent-color:var(--primary)}
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
       <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
         <span style="font-size:12px;color:var(--muted-foreground)">Curriculum › {{ cbGradeLabel }}</span>
-        <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Curriculum</h1>
+        <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Curriculum</h2>
         <p style="margin:0;color:var(--muted-foreground)">{{ cbSummary }}</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -603,7 +606,7 @@ input[type=range]{accent-color:var(--primary)}
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">Curriculum</button>›<button type="button" onClick="{{ cbBackList }}" style="border:0;background:transparent;padding:0;cursor:pointer;color:var(--muted-foreground);font-size:12px" style-hover="color:var(--foreground);text-decoration:underline">{{ cbGradeLabel }}</button>›<span>{{ cbSp.name }}</span></span>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <span style="width:12px;height:12px;border-radius:4px;background:{{ cbSp.color }}"></span>
-          <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">{{ cbSp.name }}</h1>
+          <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ cbSp.name }}</h2>
           <span class="ui-badge" style="background:{{ cbSp.bbg }};color:{{ cbSp.bfg }}">{{ cbSp.badge }}</span>
         </div>
         <p style="margin:0;color:var(--muted-foreground)">{{ cbSp.summary }}</p>
@@ -806,7 +809,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.library }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Lesson library</h1><p style="margin:0;color:var(--muted-foreground)">Approved plans, worksheets, assessments and answer keys. Reuse them in later years.</p></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Lesson library</h2><p style="margin:0;color:var(--muted-foreground)">Approved plans, worksheets, assessments and answer keys. Reuse them in later years.</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-if value="{{ canAi }}" hint-placeholder-val="{{ false }}"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ openAi }}"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="smile" hint-size="16px,16px"></x-import>AI assistant</button></sc-if><label class="ui-btn ui-btn--default" style="cursor:pointer"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import>Bulk upload<input type="file" multiple accept=".pdf,.docx,.xlsx,.pptx" onChange="{{ onBulk }}" style="display:none"></label></div></div>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <div class="ui-input-group" style="height:40px;flex:1 1 280px;max-width:420px"><span style="display:flex;padding-left:12px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import></span><input type="search" aria-label="Search library" placeholder="Search by title, lesson or type…" value="{{ libQ }}" onChange="{{ setLibQ }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 12px;font-size:14px"></div>
@@ -824,7 +827,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.reports }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Reports</h1><p style="margin:0;color:var(--muted-foreground)">Export the nine standard reports as PDF or Excel.</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Exports</h2><p style="margin:0;color:var(--muted-foreground)">Download the nine standard curriculum summaries as PDF or Excel.</p></div>
   <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
     <div style="flex:1.4 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">
       <sc-for list="{{ reps }}" as="r" hint-placeholder-count="9"><button type="button" onClick="{{ r.pick }}" class="cur-card cur-lift" style="text-align:left;background:{{ r.bg }};border:1px solid {{ r.bd }};border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;cursor:pointer"><span style="font-weight:600">{{ r.t }}</span><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">{{ r.d }}</span></button></sc-for>
@@ -844,7 +847,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.audit }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Audit log</h1><p style="margin:0;color:var(--muted-foreground)">{{ auCount }} entries. Append-only: plan approvals, stage timestamps, uploads, reviews, corrections, overrides and verification.</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Audit log</h2><p style="margin:0;color:var(--muted-foreground)">{{ auCount }} entries. Append-only: plan approvals, stage timestamps, uploads, reviews, corrections, overrides and verification.</p></div>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
     <div class="ui-input-group" style="height:40px;flex:1 1 260px;max-width:380px"><span style="display:flex;padding-left:12px;color:var(--muted-foreground)"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="search" hint-size="16px,16px"></x-import></span><input type="search" aria-label="Search audit log" placeholder="Search actor, action or object…" value="{{ auQ }}" onChange="{{ setAuQ }}" style="flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;padding:0 12px;font-size:14px"></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ auTypes }}" as="t" hint-placeholder-count="9"><button type="button" onClick="{{ t.pick }}" style="height:32px;padding:0 12px;border:1px solid var(--border);border-radius:99px;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap">{{ t.l }}</button></sc-for></div>
@@ -858,7 +861,7 @@ input[type=range]{accent-color:var(--primary)}
 
 <sc-if value="{{ is.settings }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
-  <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.02em">Settings</h1><p style="margin:0;color:var(--muted-foreground)">School-wide rules for mastery, reminders, access and AI.</p></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Settings</h2><p style="margin:0;color:var(--muted-foreground)">School-wide rules for mastery, reminders, access and AI.</p></div>
   <div class="ui-tabs-list ui-tabs-list--line" role="tablist" style="border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;height:40px"><sc-for list="{{ setTabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="ui-tabs-trigger" data-state="{{ t.state }}" onClick="{{ t.pick }}" style="height:40px;flex:0 0 auto;padding:0 14px">{{ t.l }}</button></sc-for></div>
 
   <sc-if value="{{ tM }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:12px">
@@ -1009,7 +1012,7 @@ input[type=range]{accent-color:var(--primary)}
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;startRole&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;principal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;principal&quot;,&quot;coordinator&quot;,&quot;teacher&quot;],&quot;section&quot;:&quot;Preview&quot;},&quot;strictSequence&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Workflow&quot;},&quot;showWeeks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Curriculum&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;startRole&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;principal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;principal&quot;,&quot;coordinator&quot;,&quot;teacher&quot;],&quot;section&quot;:&quot;Preview&quot;},&quot;embed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;strictSequence&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Workflow&quot;},&quot;showWeeks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Curriculum&quot;}}">
 class Component extends DCLogic {
   state = {
     role:'principal', view:'p-overview', prev:'', rail:true, vw:1280, mnav:false, cmd:false, cmdQ:'', cmdI:0, notif:false, rolemenu:false,
@@ -1022,8 +1025,13 @@ class Component extends DCLogic {
   };
   M = null; files = {};
   HOME = {principal:'curriculum',coordinator:'curriculum',teacher:'t-today'};
+  TABS = {
+    principal:[['p-overview','Overview'],['curriculum','Curriculum'],['library','Resources'],['review','Approvals','plans'],['p-compare','Compare sections'],['reports','Exports'],['audit','Audit log'],['settings','Settings']],
+    coordinator:[['c-overview','Overview'],['curriculum','Curriculum'],['library','Resources'],['review','Review queue','evidence'],['c-follow','Follow-ups'],['audit','Audit log']],
+    teacher:[['t-today','Overview'],['curriculum','My curriculum'],['t-lesson','Current lesson'],['library','Resources']]
+  };
   NAV = {
-    principal:[{g:'Curriculum',i:[['curriculum','Curriculum','book-open'],['library','Resources','folder'],['review','Approvals','clipboard-check','plans']]},{g:'Progress',i:[['p-overview','Overview','layout-dashboard'],['p-compare','Compare sections','chart-column'],['reports','Reports','download']]},{g:'Admin',i:[['audit','Audit log','file-text'],['settings','Settings','settings']]}],
+    principal:[{g:'Curriculum',i:[['curriculum','Curriculum','book-open'],['library','Resources','folder'],['review','Approvals','clipboard-check','plans']]},{g:'Progress',i:[['p-overview','Overview','layout-dashboard'],['p-compare','Compare sections','chart-column'],['reports','Exports','download']]},{g:'Admin',i:[['audit','Audit log','file-text'],['settings','Settings','settings']]}],
     coordinator:[{g:'Curriculum',i:[['curriculum','Curriculum','book-open'],['library','Resources','folder']]},{g:'Progress',i:[['c-overview','Overview','layout-dashboard'],['review','Review queue','clipboard-check','evidence'],['c-follow','Follow-ups','calendar-check']]},{g:'Admin',i:[['audit','Audit log','file-text']]}],
     teacher:[{g:'Teaching',i:[['t-today','Today','calendar'],['t-lesson','Equivalent Fractions','graduation-cap']]},{g:'Curriculum',i:[['curriculum','My curriculum','book-open'],['library','Resources','folder']]}]
   };
@@ -1032,7 +1040,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this._rs = () => { const w = window.innerWidth; if (w !== this.state.vw) this.setState({vw: w}); };
     this._kd = e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.setState({cmd: !this.state.cmd, cmdQ: '', cmdI: 0}); }
+      if (!this.props.embed && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.setState({cmd: !this.state.cmd, cmdQ: '', cmdI: 0}); }
       else if (e.key === 'Escape') { if (this.state.cbDlg) { this.setState({cbDlg: null}); return; } if (this.state.cmd || this.state.dlg || this.state.sheet || this.state.notif || this.state.rolemenu || this.state.mnav) this.setState({cmd: false, dlg: null, sheet: null, notif: false, rolemenu: false, mnav: false}); }
     };
     window.addEventListener('resize', this._rs); window.addEventListener('keydown', this._kd); this._rs();
@@ -1049,7 +1057,7 @@ class Component extends DCLogic {
     this.M = M || K.fresh();
     let role = this.props.startRole || (ui && ui.role) || 'principal'; if (!this.HOME[role]) role = 'principal';
     const tid = (ui && ui.tid) || 't1'; const t = window.CURDATA.TEACHERS.find(x => x.id === tid);
-    this.state.role = role; this.state.tid = tid; this.state.view = (ui && ui.role === role && ui.view) || this.HOME[role];
+    this.state.role = role; this.state.tid = tid; this.state.view = this.props.embed ? this.TABS[role][0][0] : ((ui && ui.role === role && ui.view) || this.HOME[role]);
     this.state.sec = role === 'teacher' ? t.sec : ((ui && ui.sec) || '5A'); this.state.stage = K.curIdx(this.M, this.state.sec);
     if (typeof window.innerWidth === 'number') this.state.vw = window.innerWidth;
     return true;
@@ -1085,9 +1093,12 @@ class Component extends DCLogic {
     const groups = this.NAV[s.role].map(g => ({label: g.g, items: g.i.map(it => { const b = this.badgeFor(it[0], s.role); return {label: it[1], icon: it[2], active: s.view === it[0], current: s.view === it[0] ? 'page' : 'false', hasBadge: b > 0, badge: b, go: () => it[0] === 't-lesson' ? this.openWork() : this.go(it[0], it[3] ? {rvTab: it[3]} : {})}; })}));
     const roles = [['principal','Principal · all subjects',D.PEOPLE.principal.name],['coordinator','Class Coordinator · all subjects',D.PEOPLE.coordinator.name]].concat(D.TEACHERS.map(t => ['teacher', 'Subject Teacher · ' + this.tSubjLabel(t.id), t.name, t.id]));
     const nots = this.myNotifs().slice(0, 12);
+    const emb = !!this.props.embed, tabsDef = this.TABS[s.role] || [];
+    const embTabs = tabsDef.map(([id, l, rv]) => { const on = s.view === id, b = this.badgeFor(id, s.role); return {l, sel: on ? 'true' : 'false', bg: on ? '#fff' : 'transparent', sh: on ? '0 1px 2px rgba(0,0,0,.12)' : 'none', fg: on ? 'var(--foreground)' : 'var(--muted-foreground)', hasBadge: b > 0, badge: b, go: () => id === 't-lesson' ? this.openWork() : this.go(id, rv ? {rvTab: rv} : {})}; });
     return {
-      navGroups: groups, showRail: !mobile, mobile, notMobile: !mobile, railOpen: s.rail, railClosed: !s.rail, railW: s.rail ? '240px' : '56px', railJustify: s.rail ? 'flex-start' : 'center',
-      headPad: mobile ? '8px' : '20px', mainPad: mobile ? '20px 16px 40px' : '28px 32px 56px', roleMax: mobile ? '120px' : '280px',
+      embed: emb, notEmbed: !emb, embTabs, shellMinH: emb ? '0' : '100vh', shellBg: emb ? 'transparent' : 'var(--background)', mainMax: emb ? 'none' : '1360px',
+      navGroups: groups, showRail: !mobile && !emb, mobile, notMobile: !mobile, railOpen: s.rail, railClosed: !s.rail, railW: s.rail ? '240px' : '56px', railJustify: s.rail ? 'flex-start' : 'center',
+      headPad: mobile ? '8px' : '20px', mainPad: emb ? '0' : mobile ? '20px 16px 40px' : '28px 32px 56px', roleMax: mobile ? '120px' : '280px',
       roleName: rl.name, roleTitle: rl.title, avatarBg: this.bgUrl(rl.img), roleMenuOpen: s.rolemenu, notifOpen: s.notif,
       hasUnread: nots.some(n => !M.read[n.id]), noNotifs: nots.length === 0,
       notifs: nots.map(n => ({tx: n.tx, at: n.at, dot: M.read[n.id] ? '#D5D9DF' : 'oklch(0.56 0.19 255)', go: () => { M.read[n.id] = true; this.persist(); n.go === 't-lesson' ? this.openWork() : this.go(n.go, n.go === 'review' ? {rvTab: s.role === 'principal' ? 'plans' : 'evidence'} : {}); }})),
