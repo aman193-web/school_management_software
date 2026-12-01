@@ -1,4 +1,16 @@
 (function(){
+  /* Icons: serve the Lucide icons from this project's icons/ folder instead of unpkg.com, which the hosted page cannot reach */
+  if (window.__lcFix) return; window.__lcFix = true;
+  const CDN = /^https?:\/\/unpkg\.com\/lucide-static@[^/]+\/icons\//;
+  const BASE = new URL('icons/', (document.currentScript && document.currentScript.src) || document.baseURI).href;
+  const fix = el => { const s = el.getAttribute && el.getAttribute('src'); if (s && CDN.test(s)) el.setAttribute('src', BASE + s.replace(CDN, '')); };
+  const scan = root => { if (root.nodeType !== 1) return; if (root.tagName === 'IMG') fix(root); root.querySelectorAll && root.querySelectorAll('img[src*="lucide-static"]').forEach(fix); };
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') fix(m.target); else m.addedNodes.forEach(scan); } })
+    .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] });
+  const all = () => scan(document.documentElement);
+  all(); document.addEventListener('DOMContentLoaded', all);
+})();
+(function(){
   if (window.__dsFx) return; window.__dsFx = true;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
