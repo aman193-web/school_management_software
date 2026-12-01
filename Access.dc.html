@@ -40,7 +40,7 @@
         </div>
       </sc-for>
     </div>
-    <div class="ui-alert" style="display:flex;gap:12px;align-items:flex-start;max-width:880px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div><div class="ui-alert-title" style="font-weight:500">Cleaned up from SchoolPad</div><div class="ui-alert-description" style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">“Transportation” appeared as both a designation and a department, and “Office Admin” as a role, department and designation. Duplicates are merged here; the SchoolPad value is kept as an alias for import matching. <strong>Needs Product Confirmation.</strong></div></div></div>
+    <div class="ui-alert" style="display:flex;gap:12px;align-items:flex-start;max-width:880px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="info" hint-size="16px,16px"></x-import><div><div class="ui-alert-title" style="font-weight:500">Cleaned up from the previous system</div><div class="ui-alert-description" style="font-size:14px;color:var(--muted-foreground);text-wrap:pretty">“Transportation” appeared as both a designation and a department, and “Office Admin” as a role, department and designation. Duplicates are merged here; the previous system’s value is kept as an alias for import matching. <strong>Needs Product Confirmation.</strong></div></div></div>
   </div>
 </sc-if>
 
@@ -49,7 +49,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
       <div style="display:flex;flex-direction:column;gap:4px">
         <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Roles &amp; Permissions</h1>
-        <p style="margin:0;font-size:14px;color:var(--muted-foreground);max-width:720px;text-wrap:pretty">Custom roles replace SchoolPad’s fixed roles. A person can hold several roles in one login; permissions add up, scope limits what records they reach.</p>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground);max-width:720px;text-wrap:pretty">Custom roles replace the previous system’s fixed roles. A person can hold several roles in one login; permissions add up, scope limits what records they reach.</p>
       </div>
       <button type="button" class="ui-btn ui-btn--default" onClick="{{ newRole }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="user-plus" hint-size="16px,16px"></x-import>Create Role</button>
     </div>

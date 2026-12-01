@@ -23,7 +23,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
       <div style="display:flex;flex-direction:column;gap:4px">
         <h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.02em">Students</h1>
-        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">{{ total }} students in 2026–27. Registration number is the permanent key across sessions and SchoolPad sync.</p>
+        <p style="margin:0;font-size:14px;color:var(--muted-foreground)">{{ total }} students in 2026–27. Registration number is the permanent key across sessions and data imports.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="upload" hint-size="16px,16px"></x-import>Bulk Import Students</button>
@@ -104,7 +104,7 @@
     <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
       <div class="ui-empty ui-empty--outline" style="min-height:320px">
         <div class="ui-empty-header"><div class="ui-empty-media ui-empty-media--icon"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="graduation-cap" hint-size="24px,24px"></x-import></div><div class="ui-empty-title">{{ emptyTitle }}</div><div class="ui-empty-description">{{ emptyDesc }}</div></div>
-        <div class="ui-empty-content" style="flex-direction:row;justify-content:center;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px">Import from SchoolPad export</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px">Add Student</button></div>
+        <div class="ui-empty-content" style="flex-direction:row;justify-content:center;flex-wrap:wrap"><button type="button" class="ui-btn ui-btn--outline" onClick="{{ goImport }}" style="height:40px">Import from previous system</button><button type="button" class="ui-btn ui-btn--default" onClick="{{ goNew }}" style="height:40px">Add Student</button></div>
       </div>
     </sc-if>
   </div>
@@ -136,7 +136,7 @@
           <div class="ui-field"><label class="ui-label">Preferred name</label><input class="ui-input" placeholder="Optional" style="height:40px"></div>
           <div class="ui-field"><label class="ui-label">Date of birth *</label><input type="date" class="ui-input" value="2019-04-11" style="height:40px"></div>
           <div class="ui-field"><label class="ui-label">Gender</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Female</option><option>Male</option><option>Another gender</option><option>Prefer not to say</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
-          <div class="ui-field"><label class="ui-label">Registration number</label><input class="ui-input" value="STU-26114" readonly style="height:40px;font-family:var(--font-mono);background:var(--muted)"><span class="ui-field-description" style="font-size:12px;color:var(--muted-foreground)">Auto-assigned. Used as the key for SchoolPad sync.</span></div>
+          <div class="ui-field"><label class="ui-label">Registration number</label><input class="ui-input" value="STU-26114" readonly style="height:40px;font-family:var(--font-mono);background:var(--muted)"><span class="ui-field-description" style="font-size:12px;color:var(--muted-foreground)">Auto-assigned. Used as the key for data imports.</span></div>
           <div class="ui-field"><label class="ui-label">Manitoba Education (MET) number</label><input class="ui-input" placeholder="If transferring from a MB school" style="height:40px"></div>
           <div class="ui-field"><label class="ui-label">Student type</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Active</option><option>Pending admission</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
         </div>
@@ -287,7 +287,7 @@
 <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
   <div class="ui-overlay" onClick="{{ closeMore }}"></div>
   <div role="dialog" aria-modal="true" class="ui-sheet ui-sheet--right" style="width:100%;max-width:400px;gap:0">
-    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 class="ui-sheet-title" style="font-size:18px">More filters</h2><p class="ui-dialog-description">All SchoolPad search criteria, grouped so the directory stays calm.</p></div>
+    <div class="ui-sheet-header" style="padding:20px 24px;border-bottom:1px solid var(--border)"><h2 class="ui-sheet-title" style="font-size:18px">More filters</h2><p class="ui-dialog-description">All search criteria, grouped so the directory stays calm.</p></div>
     <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
       <div class="ui-field"><label class="ui-label">Gender</label><div class="ui-native-select-wrap"><select class="ui-select-trigger ui-native-select" style="width:100%;height:40px"><option>Any</option><option>Female</option><option>Male</option></select><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Icon" name="chevron-down" hint-size="16px,16px"></x-import></div></div>
       <div class="ui-field"><label class="ui-label">Date of birth between</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="date" class="ui-input" style="height:40px"><input type="date" class="ui-input" style="height:40px"></div><label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px"><x-import component-from-global-scope="ShadcnUiDesignSystem_6106e5.Checkbox" hint-size="16px,16px"></x-import>Match year too (off = birthdays in range)</label></div>
@@ -351,7 +351,7 @@ class Component extends DCLogic {
       reset: () => this.setState({ q: '', campus: '', cls: '', status: '', newF: '' }),
       openMore: () => this.setState({ more: true }), closeMore: () => this.setState({ more: false }), moreOpen: s.more,
       rows, shown: rows.length, showTable: !mobile && rows.length > 0, showCards: mobile && rows.length > 0, noRows: rows.length === 0,
-      emptyTitle: src.length ? 'No students match' : 'No students yet', emptyDesc: src.length ? 'Try a registration number or a parent’s name.' : 'Import the SchoolPad export to bring in students, guardians and custom fields together.',
+      emptyTitle: src.length ? 'No students match' : 'No students yet', emptyDesc: src.length ? 'Try a registration number or a parent’s name.' : 'Import your student data file to bring in students, guardians and custom fields together.',
       allSel: rows.length > 0 && rows.every(r => r.sel), toggleAll: (v) => this.setState({ sel: v ? Object.fromEntries(rows.map(r => [r.id, true])) : {} }),
       hasSel: selCount > 0, selCount, clearSel: () => this.setState({ sel: {} }),
       bulk: ['Change class', 'Assign house', 'Message guardians', 'Export'].map(l => ({ label: l, run: () => { toast(l + ' · ' + selCount + ' students', l === 'Export' ? 'Exports are logged and restricted by role.' : 'Recorded in the Audit Log.'); this.setState({ sel: {} }); } })),
@@ -379,8 +379,8 @@ class Component extends DCLogic {
       healthCta: s.health ? 'Hide' : 'Reveal',
       revealHealth: () => { if (!s.health) toast('Access logged', 'Health data view recorded in the Audit Log.'); this.setState({ health: !s.health }); },
       health: [['Manitoba Health card', s.health ? '123 456 789' : '•••• 6789'], ['Allergies', s.health ? 'Peanuts — EpiPen in office' : 'Hidden'], ['Conditions', s.health ? 'Mild asthma' : 'Hidden'], ['Family doctor', s.health ? 'Dr. K. Bains · (204) 555-0300' : 'Hidden']].map(([k, v]) => ({ k, v })),
-      history: [['2026–27', person.cls, person.campus, 'Sarah Mitchell', 'New system'], ['2025–26', 'Grade 4-A', person.campus, 'Emily Chen', 'SchoolPad import'], ['2024–25', 'Grade 3-A', person.campus, 'Harpreet Grewal', 'SchoolPad import']].map(([y, c, b, t, sr]) => ({ y, c, b, t, s: sr })),
-      activity: [['clipboard-check', 'Marked late · 8:52 AM', 'Sarah Mitchell', '2026-09-24'], ['eye', 'Health data revealed', 'Jas Brar', '2026-09-12'], ['upload', 'Imported from SchoolPad (reg no matched)', 'System', '2026-08-30']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
+      history: [['2026–27', person.cls, person.campus, 'Sarah Mitchell', 'New system'], ['2025–26', 'Grade 4-A', person.campus, 'Emily Chen', 'Data import'], ['2024–25', 'Grade 3-A', person.campus, 'Harpreet Grewal', 'Data import']].map(([y, c, b, t, sr]) => ({ y, c, b, t, s: sr })),
+      activity: [['clipboard-check', 'Marked late · 8:52 AM', 'Sarah Mitchell', '2026-09-24'], ['eye', 'Health data revealed', 'Jas Brar', '2026-09-12'], ['upload', 'Imported from previous system (reg no matched)', 'System', '2026-08-30']].map(([icon, text, who, when]) => ({ icon, text, who, when })),
     };
   }
 }
