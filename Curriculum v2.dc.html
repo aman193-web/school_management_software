@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><script src="./_runtime/open-from-disk.js" data-key="a0eab06c-eb74-4a12-b982-3f31b0a92b20"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -140,7 +140,7 @@ input[type=range]{accent-color:var(--primary)}
     </sc-if>
 
     <main style="flex:1;min-width:0;width:100%;max-width:{{ mainMax }};margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:24px">
-      <sc-if value="{{ embed }}" hint-placeholder-val="{{ false }}"><div role="tablist" aria-label="Curriculum sections" style="display:inline-flex;align-self:flex-start;background:var(--muted);border-radius:10px;padding:3px;gap:2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none"><sc-for list="{{ embTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;flex:none;white-space:nowrap;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px">{{ t.l }}<sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ t.badge }}</span></sc-if></button></sc-for></div></sc-if>
+      <sc-if value="{{ embTabsOn }}" hint-placeholder-val="{{ false }}"><div role="tablist" aria-label="Curriculum sections" style="display:inline-flex;align-self:flex-start;background:var(--muted);border-radius:10px;padding:3px;gap:2px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none"><sc-for list="{{ embTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="height:30px;padding:0 12px;border-radius:7px;border:0;flex:none;white-space:nowrap;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px">{{ t.l }}<sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums">{{ t.badge }}</span></sc-if></button></sc-for></div></sc-if>
 <sc-if value="{{ is.tLesson }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:20px;animation:d2fade .3s both">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end">
@@ -1046,7 +1046,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._rs); window.addEventListener('keydown', this._kd); this._rs();
   }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); window.removeEventListener('keydown', this._kd); }
-  componentDidUpdate(pp, ps) { if (ps && !ps.cbDlg && this.state.cbDlg) setTimeout(() => { const el = document.querySelector('[data-cb-focus]'); if (el) el.focus(); }, 40); if (pp.startRole !== this.props.startRole && this.props.startRole && this.M) this.switchRole(this.props.startRole); }
+  componentDidUpdate(pp, ps) { if (ps && !ps.cbDlg && this.state.cbDlg) setTimeout(() => { const el = document.querySelector('[data-cb-focus]'); if (el) el.focus(); }, 40); if (pp.startRole !== this.props.startRole && this.props.startRole && this.M) this.switchRole(this.props.startRole); if (pp.startView !== this.props.startView && this.props.startView && this.M && this.TABS[this.state.role].some(t => t[0] === this.props.startView)) this.go(this.props.startView); }
   boot() {
     if (this.M) return true;
     if (!window.CURCORE || !window.CURDATA) return false;
@@ -1058,6 +1058,7 @@ class Component extends DCLogic {
     let role = this.props.startRole || (ui && ui.role) || 'principal'; if (!this.HOME[role]) role = 'principal';
     const tid = (ui && ui.tid) || 't1'; const t = window.CURDATA.TEACHERS.find(x => x.id === tid);
     this.state.role = role; this.state.tid = tid; this.state.view = this.props.embed ? this.TABS[role][0][0] : ((ui && ui.role === role && ui.view) || this.HOME[role]);
+    if (this.props.startView && this.TABS[role].some(x => x[0] === this.props.startView)) this.state.view = this.props.startView;
     this.state.sec = role === 'teacher' ? t.sec : ((ui && ui.sec) || '5A'); this.state.stage = K.curIdx(this.M, this.state.sec);
     if (typeof window.innerWidth === 'number') this.state.vw = window.innerWidth;
     return true;
@@ -1096,7 +1097,7 @@ class Component extends DCLogic {
     const emb = !!this.props.embed, tabsDef = this.TABS[s.role] || [];
     const embTabs = tabsDef.map(([id, l, rv]) => { const on = s.view === id, b = this.badgeFor(id, s.role); return {l, sel: on ? 'true' : 'false', bg: on ? '#fff' : 'transparent', sh: on ? '0 1px 2px rgba(0,0,0,.12)' : 'none', fg: on ? 'var(--foreground)' : 'var(--muted-foreground)', hasBadge: b > 0, badge: b, go: () => id === 't-lesson' ? this.openWork() : this.go(id, rv ? {rvTab: rv} : {})}; });
     return {
-      embed: emb, notEmbed: !emb, embTabs, shellMinH: emb ? '0' : '100vh', shellBg: emb ? 'transparent' : 'var(--background)', mainMax: emb ? 'none' : '1360px',
+      embed: emb, notEmbed: !emb, embTabs, embTabsOn: emb && !this.props.hideTabs, shellMinH: emb ? '0' : '100vh', shellBg: emb ? 'transparent' : 'var(--background)', mainMax: emb ? 'none' : '1360px',
       navGroups: groups, showRail: !mobile && !emb, mobile, notMobile: !mobile, railOpen: s.rail, railClosed: !s.rail, railW: s.rail ? '240px' : '56px', railJustify: s.rail ? 'flex-start' : 'center',
       headPad: mobile ? '8px' : '20px', mainPad: emb ? '0' : mobile ? '20px 16px 40px' : '28px 32px 56px', roleMax: mobile ? '120px' : '280px',
       roleName: rl.name, roleTitle: rl.title, avatarBg: this.bgUrl(rl.img), roleMenuOpen: s.rolemenu, notifOpen: s.notif,
