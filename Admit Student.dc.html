@@ -36,17 +36,34 @@
   </sc-if>
 
   <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
-    <nav style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">
-      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
-        <button type="button" onClick="{{ st.go }}" style="display:flex;flex-direction:column;gap:8px;padding:0 0 4px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;color:var(--foreground);min-width:0">
-          <span style="height:3px;border-radius:999px;background:{{ st.bar }}"></span>
-          <span style="display:flex;align-items:center;gap:10px;min-width:0">
-            <span style="flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.cBg }};color:{{ st.cFg }};border:1px solid {{ st.cBd }}"><sc-if value="{{ st.ok }}" hint-placeholder-val="{{ false }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/check.svg" alt="" style="width:14px;height:14px"></sc-if><sc-if value="{{ st.notOk }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if></span>
-            <span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:14px;font-weight:{{ st.fw }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ st.label }}</span><sc-if value="{{ showSub }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:16px;color:{{ st.subFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ st.sub }}</span></sc-if></span>
-          </span>
-        </button>
-      </sc-for>
-    </nav>
+   <div style="display:grid;grid-template-columns:{{ shellCols }};gap:20px;align-items:start">
+    <sc-if value="{{ vert }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Admission steps" style="position:sticky;top:76px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px;min-width:0">
+        <sc-if value="{{ railSum }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--muted);display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-foreground)"><span>Required fields</span><span style="font-variant-numeric:tabular-nums">{{ sum.reqL }}</span></div><div style="height:6px;border-radius:999px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ sum.pct }};background:var(--primary);border-radius:999px;transition:width .2s"></div></div></div></sc-if>
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+          <button type="button" onClick="{{ st.go }}" aria-current="{{ st.cur }}" style="display:flex;gap:12px;width:100%;padding:8px;border:0;border-radius:10px;background:{{ st.rowBg }};text-align:left;cursor:pointer;font:inherit;color:var(--foreground)" style-hover="background:var(--muted)">
+            <span style="flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <span style="flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.cBg }};color:{{ st.cFg }};border:1px solid {{ st.cBd }}"><sc-if value="{{ st.ok }}" hint-placeholder-val="{{ false }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/check.svg" alt="" style="width:14px;height:14px"></sc-if><sc-if value="{{ st.notOk }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if></span>
+              <span style="flex:1;width:2px;min-height:10px;border-radius:2px;background:{{ st.lineBg }};opacity:{{ st.lineOp }}"></span>
+            </span>
+            <span style="display:flex;flex-direction:column;gap:1px;min-width:0;padding:3px 0 6px"><span style="font-size:14px;line-height:20px;font-weight:{{ st.fw }};text-wrap:pretty">{{ st.short }}</span><span style="font-size:12px;line-height:16px;color:{{ st.subFg }}">{{ st.sub }}</span></span>
+          </button>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Admission steps" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px"><span style="color:var(--muted-foreground)">{{ footL }}</span><span style="color:{{ curSubFg }};text-align:right">{{ curSub }}</span></div>
+        <div id="adm-pills" style="display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -12px;padding:2px 12px">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+            <button type="button" id="{{ st.pid }}" onClick="{{ st.go }}" aria-current="{{ st.cur }}" style="flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid {{ st.pillBd }};background:{{ st.pillBg }};font:inherit;font-size:13px;font-weight:{{ st.fw }};cursor:pointer;color:var(--foreground);white-space:nowrap">
+              <span style="flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:600;background:{{ st.cBg }};color:{{ st.cFg }};border:1px solid {{ st.cBd }}"><sc-if value="{{ st.ok }}" hint-placeholder-val="{{ false }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/check.svg" alt="" style="width:14px;height:14px"></sc-if><sc-if value="{{ st.notOk }}" hint-placeholder-val="{{ true }}">{{ st.n }}</sc-if></span>{{ st.short }}
+            </button>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
 
     <div style="display:grid;grid-template-columns:{{ mainCols }};gap:20px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -151,6 +168,8 @@
       <button type="button" onClick="{{ back }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">{{ backL }}</button>
       <button type="button" onClick="{{ next }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ nextOp }}">{{ nextL }}</button>
     </div>
+    </div>
+   </div>
   </sc-if>
 
   <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;right:24px;bottom:24px;z-index:50;padding:12px 16px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:360px">{{ toast }}</div></sc-if>
@@ -249,6 +268,7 @@ class Component extends DCLogic {
   state={step:0,v:{...V0},open:{},tried:{},reqOnly:false,pwShow:{},chip:{},toast:'',saved:null,done:false,resetAsk:false,w:1200};
   rootRef=React.createRef();
   componentDidMount(){const el=this.rootRef.current;if(el&&window.ResizeObserver){this.ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(Math.abs(w-this.state.w)>4)this.setState({w});});this.ro.observe(el);}}
+  componentDidUpdate(pp,ps){if(ps&&ps.step!==this.state.step){const row=document.getElementById('adm-pills'),el=document.getElementById('adm-pill-'+this.state.step);if(row&&el)row.scrollTo({left:el.offsetLeft-row.offsetLeft-12,behavior:'smooth'});}}
   componentWillUnmount(){this.ro&&this.ro.disconnect();clearTimeout(this.tt);}
   setV(k,val){this.setState(s=>{const v={...s.v,[k]:val};if(k==='dob'){const m=String(val||'').match(/(\d{4})$/);v.by=m?m[1]:'';}if(k==='metNo')v.met=val;return {v,saved:'unsaved'};});}
   flash(t){this.setState({toast:t});clearTimeout(this.tt);this.tt=setTimeout(()=>this.setState({toast:''}),2600);}
@@ -259,7 +279,7 @@ class Component extends DCLogic {
   file(k,e){const fl=e.target.files&&e.target.files[0];if(!fl)return;const name=fl.name;if(fl.type&&fl.type.indexOf('image/')===0){const r=new FileReader();r.onload=()=>this.setV(k,{name,src:r.result});r.readAsDataURL(fl);}else this.setV(k,{name,src:''});e.target.value='';}
   reset(){const r=String((+this.state.v.reg||2310)+1);this.setState({v:{...V0,reg:r,user:'S'+r,pw:'Sd@'+r,pw2:'Sd@'+r,pUser:'P'+r,pPw:'Pd@'+r,pPw2:'Pd@'+r},open:{},tried:{},step:0,resetAsk:false,done:false,saved:null,chip:{}});this.scrollTo('adm-top');}
   renderVals(){
-    const s=this.state,v=s.v,wide=s.w>=1040;
+    const s=this.state,v=s.v,vert=s.w>=720,wide=s.w>=1180;
     const vis=f=>!f.when||!!f.when(v);
     const errOf=f=>{if(!vis(f))return '';const x=v[f.k];if(f.req&&!filled(x))return 'Required';if(f.match&&filled(x)&&x!==v[f.match])return 'Passwords don’t match';if(/email$/i.test(f.k)&&filled(x)&&!/^\S+@\S+\.\S+$/.test(x))return 'Enter a valid email';return '';};
     const secsOf=i=>SECS.filter(x=>x.step===i);
@@ -306,7 +326,10 @@ class Component extends DCLogic {
     const steps=STEPS.map(([label,sub0],i)=>{const n=i<NS?iss[i].length:nIss;const on=i===step;const hasReq=i<NS&&secsOf(i).some(sec=>sec.fields.some(f=>f.req&&vis(f)));const ok=i<NS&&n===0&&hasReq&&!on;
       const sub=i===NS?(nIss?nIss+' item'+(nIss===1?'':'s')+' to fix':'Ready to submit'):(!hasReq&&!n?'Optional':(n?n+' required left':'Complete'));
       return{n:i+1,label,sub,ok,notOk:!ok,fw:on?600:500,bar:on?'var(--primary)':(ok?'color-mix(in oklch, var(--primary) 35%, transparent)':'var(--border)'),
-        cBg:on?'var(--primary)':(ok?GRN[0]:'var(--card)'),cFg:on?'var(--primary-foreground)':'var(--foreground)',cBd:on?'var(--primary)':(ok?'transparent':'var(--border)'),subFg:n&&i<NS?AMB[1]:'var(--muted-foreground)',go:()=>this.goStep(i)};});
+        cBg:on?'var(--primary)':(ok?GRN[0]:'var(--card)'),cFg:on?'var(--primary-foreground)':'var(--foreground)',cBd:on?'var(--primary)':(ok?'transparent':'var(--border)'),subFg:n&&i<NS?AMB[1]:'var(--muted-foreground)',go:()=>this.goStep(i),
+        short:label.replace(/^\d+\.\s*/,''),pid:'adm-pill-'+i,cur:on?'step':undefined,rowBg:on?'var(--muted)':'transparent',
+        lineBg:ok?'color-mix(in oklch, var(--primary) 35%, transparent)':'var(--border)',lineOp:i===STEPS.length-1?0:1,
+        pillBg:on?'color-mix(in oklch, var(--primary) 8%, var(--card))':'var(--card)',pillBd:on?'var(--primary)':'var(--border)'};});
     const kvv=x=>filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'—';
     const name=[v.first,v.middle,v.last].filter(Boolean).join(' ');
     const consN=['cOnline','cTerms','cPhoto'].filter(k=>v[k]).length,polN=(v.policies||[]).length;
@@ -324,6 +347,7 @@ class Component extends DCLogic {
     const nm=name||'New student';
     const ph=v.photo&&v.photo.src;
     return{rootRef:this.rootRef,wide,mainCols:wide?'minmax(0,1fr) 260px':'minmax(0,1fr)',showSub:s.w>=760,
+      vert,narrow:!vert,railSum:vert&&!wide,shellCols:vert?'232px minmax(0,1fr)':'minmax(0,1fr)',curSub:steps[step].sub,curSubFg:steps[step].subFg,
       steps,sections,isReview,revCards,rail,hasRail:!isReview&&rail.length>0,
       sum:{name:nm,ini:name?name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase():'?',meta:(v.cls||'No class yet')+' · Reg '+v.reg,hasPhoto:!!ph,noPhoto:!ph,photo:ph||'',reqL:reqDone+' / '+allReq.length,pct:(allReq.length?Math.round(reqDone/allReq.length*100):100)+'%'},
       savedL:s.saved==='unsaved'?'Unsaved changes':(s.saved?'Draft saved at '+s.saved:'Not saved yet'),
