@@ -8672,7 +8672,7 @@ class Component extends DCLogic {
   hqVals(s,phone){
     const t=s.hq.trim().toLowerCase(),isS=s.hqScope==='Students';
     const pool=isS?[{id:'sr2010',name:'AGAMBIR S CHAHAL',sub:'2010 · GRADE 6-C · MANJINDER S CHAHAL, AMANDEEP SRAN',hay:'AGAMBIR S CHAHAL 2010 2122104 GRADE 6-C MANJINDER S CHAHAL AMANDEEP SRAN 2049550402 2048906670 2045833300 ASRAN@DASMESHSCHOOLWPG.CA AMANDEEP.SRAN@GMAIL.COM',tag:'Active',tbg:'var(--success-soft)',tfg:'var(--success-ink)',ph:AV('AGAMBIR S CHAHAL'),open:()=>this.srecOpenRec()},...[...(s.srecAdm||[]),...ALLS].map(x=>({id:x.id,name:x.name,sub:x.reg+' · '+x.cls+(x.father&&x.father!=='—'?' · '+x.father+', '+x.mother:''),hay:[x.name,x.reg,x.cls,x.father,x.mother,x.mobile].join(' '),tag:'Active',tbg:'var(--success-soft)',tfg:'var(--success-ink)',ph:x.photo||AV(x.name),open:()=>this.srecOpenStu(x.id)}))]
-      :s.staff.map(x=>({id:x.id,name:x.name,sub:x.code+' · '+x.desig+' · '+x.email,hay:[x.name,x.code,x.desig,x.role,x.dept,x.email,x.mobile].join(' '),tag:x.teaching?'Teaching':'Non-teaching',tbg:'var(--muted)',tfg:'#404040',ph:AV(x.name),open:()=>this.setState({hqOn:false,hq:'',rNav:false,screen:'staff',drawer:'staff',step:1,editStaff:x.id})}));
+      :s.staff.map(x=>({id:x.id,name:x.name,sub:x.code+' · '+x.desig+' · '+x.email,hay:[x.name,x.code,x.desig,x.role,x.dept,x.email,x.mobile].join(' '),tag:x.teaching?'Teaching':'Non-teaching',tbg:'var(--muted)',tfg:'#404040',ph:AV(x.name),open:()=>{this.setState({hqOn:false,hq:'',rNav:false});this.openStaffRec(x.id,'view');}}));
     const words=t.split(/\s+/).filter(Boolean);
     const all=pool.filter(x=>words.every(w=>x.hay.toLowerCase().includes(w)));
     const res=all.slice(0,6),hi=Math.min(s.hqI,Math.max(0,res.length-1));
