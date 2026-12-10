@@ -14,7 +14,34 @@
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/spacing.css">
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/effects.css">
 <link rel="stylesheet" href="_ds/shadcn-ui-design-system-6106e5e8-eeb3-4f22-befb-f0630d43a651/tokens/base.css">
-<style>a{color:var(--foreground)}a:hover{color:var(--muted-foreground)}</style>
+<style>a{color:var(--foreground)}a:hover{color:var(--muted-foreground)}
+.ds-tabs{display:flex;align-items:flex-end;gap:6px;align-self:stretch;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid var(--border);padding:0 2px}
+.ds-tabs::-webkit-scrollbar{display:none}
+.ds-tab{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;margin:4px 0 -1px;padding:0 18px;border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--muted);color:var(--muted-foreground);font:inherit;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .15s,color .15s}
+.ds-tab:hover{color:var(--foreground);background:color-mix(in oklab,var(--muted) 60%,var(--card))}
+.ds-tab[aria-selected="true"]{height:44px;margin-top:0;background:var(--card);color:var(--foreground);font-weight:600;box-shadow:inset 0 -2px 0 var(--primary);position:relative;z-index:1}
+.ds-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.sr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sr-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
+.sr-sec-t{font-size:15px;line-height:22px;font-weight:600}
+.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box}
+.sr-body{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sr-grid{display:grid;gap:12px 16px;min-width:0}
+.sr-lbl{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sr-ro{min-height:36px;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--muted);font-size:14px;font-weight:400;overflow-wrap:anywhere;box-sizing:border-box}
+.sr-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--foreground);white-space:nowrap;font-family:inherit}
+.sr-btn img{width:14px;height:14px;opacity:.7}
+.sr-btn:hover{background:var(--muted)}
+.sr-btn:focus-visible,.sr-subtab:focus-visible,.sr-link:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.sr-pri{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.sr-pri:hover{background:var(--primary);filter:brightness(1.08)}
+.sr-link{border:0;background:none;padding:0;color:var(--primary);font-weight:500;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:2px;font-family:inherit;text-align:left}
+.sr-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.sr-note{font-size:12px;color:var(--muted-foreground);line-height:18px}
+.sr-subtabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:var(--muted);border-radius:10px;width:fit-content;max-width:100%;box-sizing:border-box}
+.sr-subtab{height:32px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13px;font-weight:500;color:var(--muted-foreground);cursor:pointer;font-family:inherit}
+.sr-subtab[aria-selected="true"]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (max-width:760px){.sr-grid{grid-template-columns:minmax(0,1fr)!important}}</style>
 </helmet>
 <div ref="{{ rootRef }}" id="stf-top" style="display:flex;flex-direction:column;gap:20px;min-width:0;color:var(--foreground);font-size:14px;line-height:20px">
   <sc-if value="{{ notView }}" hint-placeholder-val="{{ true }}">
@@ -176,61 +203,64 @@
   </sc-if>
 
   <sc-if value="{{ isView }}" hint-placeholder-val="{{ false }}">
-   <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-      <span style="width:56px;height:56px;border-radius:999px;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;flex:none;overflow:hidden"><sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}">{{ recIni }}</sc-if></span>
-      <div style="flex:1 1 260px;min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;text-wrap:balance">{{ title }}</h1><div style="color:var(--muted-foreground);text-wrap:pretty">{{ desc }}</div></div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:12px;line-height:16px;font-weight:500;padding:3px 10px;border-radius:999px;background:{{ presBg }};color:{{ presFg }};white-space:nowrap">{{ presL }}</span>
-        <span style="font-size:12px;line-height:16px;font-weight:500;padding:3px 10px;border-radius:999px;background:{{ compBg }};color:{{ compFg }};white-space:nowrap">{{ compL }}</span>
-        <button type="button" onClick="{{ backOut }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Back to staff</button>
-        <button type="button" onClick="{{ toEdit }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer"><img src="https://unpkg.com/lucide-static@0.460.0/icons/pencil.svg" alt="" style="width:14px;height:14px;filter:invert(1)">Edit</button>
-      </div>
-    </div>
-    <div role="tablist" aria-label="Employee record tabs" style="display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:thin">
-      <sc-for list="{{ vw.tabs }}" as="t" hint-placeholder-count="11"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}" style="flex:none;border:0;border-bottom:2px solid {{ t.bd }};margin-bottom:-1px;background:transparent;padding:10px 12px;font:inherit;font-size:14px;font-weight:{{ t.fw }};color:{{ t.fg }};white-space:nowrap;cursor:pointer" style-hover="color:var(--foreground)">{{ t.label }}</button></sc-for>
-    </div>
-    <sc-if value="{{ vw.hasSubs }}" hint-placeholder-val="{{ true }}">
-      <div role="tablist" aria-label="Sections" style="display:flex;gap:6px;flex-wrap:wrap">
-        <sc-for list="{{ vw.subs }}" as="b" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ b.sel }}" onClick="{{ b.go }}" style="height:32px;padding:0 12px;border-radius:999px;border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap">{{ b.label }}</button></sc-for>
-      </div>
-    </sc-if>
-    <section style="border:1px solid var(--border);border-radius:12px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <h2 style="margin:0;flex:1 1 200px;font-size:16px;line-height:24px;font-weight:600">{{ vw.title }}</h2>
-        <span style="font-size:12px;color:var(--muted-foreground)">Can view</span>
-        <span style="display:flex;gap:4px"><sc-for list="{{ vw.roles }}" as="r" hint-placeholder-count="4"><span title="{{ r.name }}" aria-label="{{ r.name }}" style="width:24px;height:24px;border-radius:999px;display:inline-grid;place-items:center;font-size:11px;font-weight:600;background:{{ r.bg }};color:{{ r.fg }};text-decoration:{{ r.deco }}">{{ r.r }}</span></sc-for></span>
-      </div>
-      <p style="margin:0;color:var(--muted-foreground);max-width:72ch;text-wrap:pretty">{{ vw.desc }}</p>
-      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
-        <sc-for list="{{ vw.rows }}" as="r" hint-placeholder-count="5">
-          <div style="display:grid;grid-template-columns:minmax(120px,40%) minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--muted);font-size:14px">
-            <span style="color:var(--muted-foreground)">{{ r.l }}</span>
-            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0">
-              <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="overflow-wrap:anywhere">{{ r.v }}</span></sc-if>
-              <sc-if value="{{ r.pill }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:999px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.v }}</span></sc-if>
-              <sc-if value="{{ r.hasMask }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ r.tog }}" style="height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:12px;cursor:pointer;color:var(--foreground)">{{ r.maskL }}</button></sc-if>
-            </span>
-          </div>
-        </sc-for>
-      </div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <p style="margin:0;flex:1 1 240px;font-size:13px;color:var(--muted-foreground)"><b style="color:var(--foreground);font-weight:600">Connects to:</b> {{ vw.conn }}</p>
-        <sc-if value="{{ vw.canEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ vw.editSec }}" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)" style-hover="background:var(--muted)"><img src="https://unpkg.com/lucide-static@0.460.0/icons/pencil.svg" alt="" style="width:13px;height:13px">{{ vw.editL }}</button></sc-if>
-      </div>
-    </section>
-    <section style="border:1px solid var(--border);border-radius:12px;background:var(--card)">
-      <button type="button" onClick="{{ togAbout }}" aria-expanded="{{ about }}" style="width:100%;display:flex;gap:8px;align-items:center;padding:14px 20px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--foreground);text-align:left"><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-right.svg" alt="" style="width:16px;height:16px;transform:{{ aboutRot }};transition:transform .15s"><b style="font-weight:600">About this screen</b><span style="color:var(--muted-foreground)">· meaning, connections, permissions and access</span></button>
-      <sc-if value="{{ about }}" hint-placeholder-val="{{ false }}">
-        <div style="padding:0 20px 18px 44px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:8px 16px;font-size:13px">
-          <span style="color:var(--muted-foreground)">What it shows</span><span>{{ vw.desc }}</span>
-          <span style="color:var(--muted-foreground)">Who can view</span><span>{{ vw.aboutWho }}</span>
-          <span style="color:var(--muted-foreground)">Connects to</span><span>{{ vw.conn }}</span>
-          <span style="color:var(--muted-foreground)">How it is filled</span><span>Entered on Add new staff or with Edit. Attendance, timesheets, requests and appointments fill in from the school app as the employee works.</span>
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+    <div><button type="button" class="sr-link" style="font-size:13px;display:inline-flex;align-items:center;gap:4px;text-decoration:none" onClick="{{ backOut }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/arrow-left.svg" alt="" style="width:14px;height:14px">Back to Manage staff</button></div>
+    <section class="sr-card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+        <sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;background:var(--muted)"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}"><span style="flex:none;width:56px;height:56px;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-weight:600;font-size:18px">{{ recIni }}</span></sc-if>
+        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ title }}</h1><span class="sr-pill" style="background:{{ presBg }};color:{{ presFg }}">● STATUS: {{ vw.stat }}</span><span class="sr-pill" style="background:{{ compBg }};color:{{ compFg }}">{{ compL }}</span></div>
+          <div style="font-size:14px;color:var(--muted-foreground)">{{ desc }}</div>
+          <div style="font-size:14px">Mobile: <b style="font-weight:500">{{ vw.mob }}</b><span style="color:var(--muted-foreground)"> | </span>Work email: <b style="font-weight:500">{{ vw.mail }}</b></div>
         </div>
-      </sc-if>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sr-btn sr-pri" onClick="{{ toEdit }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/user-pen.svg" alt="" style="filter:invert(1);opacity:1">Edit Staff</button></div>
+      </div>
+      <sc-if value="{{ vw.hasBanner }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:{{ vw.banBg }};color:{{ vw.banFg }};font-size:13px;font-weight:500"><img src="https://unpkg.com/lucide-static@0.460.0/icons/triangle-alert.svg" alt="" style="width:14px;height:14px;opacity:.8">{{ vw.banner }}</div></sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px">
+        <sc-for list="{{ vw.facts }}" as="x" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--muted-foreground)">{{ x.k }}</span><span style="font-size:14px;font-weight:500;overflow-wrap:anywhere">{{ x.v }}</span></div></sc-for>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch">
+        <div style="display:flex;flex-direction:column;justify-content:center;padding:8px 12px;border-radius:10px;border:1px solid var(--border);font-size:12px;color:var(--muted-foreground)"><span>Today</span><b style="font-size:13px;color:var(--foreground);font-weight:500">{{ vw.day }}</b></div>
+        <sc-for list="{{ vw.today }}" as="x" hint-placeholder-count="3"><div style="flex:1 1 180px;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--border)"><span style="font-size:12px;color:var(--muted-foreground)">{{ x.k }}</span><span class="sr-pill" style="width:fit-content;max-width:100%;white-space:normal;height:auto;min-height:22px;background:{{ x.bg }};color:{{ x.fg }}">{{ x.v }}</span></div></sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted-foreground)"><span style="font-weight:500">Can view:</span><sc-for list="{{ vw.legend }}" as="x" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:4px"><span class="sr-vb" style="background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)">{{ x.l }}</span>{{ x.t }}</span></sc-for></div>
     </section>
-   </div>
+    <div style="display:flex;flex-direction:column;min-width:0">
+      <div class="ds-tabs" role="tablist" aria-label="Employee record tabs" style="overflow-x:auto"><sc-for list="{{ vw.tabs }}" as="t" hint-placeholder-count="11"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
+      <div role="tabpanel" style="background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0">
+        <sc-if value="{{ vw.hasSubs }}" hint-placeholder-val="{{ true }}"><div class="sr-subtabs" role="tablist" aria-label="Sub-tabs"><sc-for list="{{ vw.subs }}" as="t" hint-placeholder-count="5"><button type="button" role="tab" class="sr-subtab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div></sc-if>
+        <section class="sr-card" style="min-width:0">
+          <div class="sr-sec-h">
+            <span class="sr-sec-t">{{ vw.title }}</span>
+            <span style="display:inline-flex;gap:3px;align-items:center" aria-label="Who can view"><img src="https://unpkg.com/lucide-static@0.460.0/icons/eye.svg" alt="" style="width:13px;height:13px;opacity:.5;margin-right:2px"><sc-for list="{{ vw.roles }}" as="v" hint-placeholder-count="4"><span class="sr-vb" title="{{ v.name }}" style="background:{{ v.bg }};color:{{ v.fg }};border-color:{{ v.bd }}">{{ v.r }}</span></sc-for></span>
+            <sc-if value="{{ vw.canEdit }}" hint-placeholder-val="{{ true }}"><span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="sr-btn" onClick="{{ vw.editSec }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/pencil.svg" alt="">Edit</button></span></sc-if>
+          </div>
+          <div class="sr-body">
+            <div class="sr-note" style="font-size:13px;line-height:20px">{{ vw.desc }}</div>
+            <div class="sr-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+              <sc-for list="{{ vw.rows }}" as="r" hint-placeholder-count="6"><div class="sr-lbl"><span>{{ r.l }}</span><div class="sr-ro">
+                <sc-if value="{{ r.plain }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0">{{ r.v }}</span></sc-if>
+                <sc-if value="{{ r.pill }}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:0"><span class="sr-pill" style="background:{{ r.bg }};color:{{ r.fg }}">{{ r.v }}</span></span></sc-if>
+                <sc-if value="{{ r.hasMask }}" hint-placeholder-val="{{ false }}"><button type="button" class="sr-link" style="font-size:12px" onClick="{{ r.tog }}">{{ r.maskL }}</button></sc-if>
+              </div></div></sc-for>
+            </div>
+            <div class="sr-note"><b style="color:var(--foreground);font-weight:600">Connects to:</b> {{ vw.conn }}</div>
+          </div>
+        </section>
+        <section class="sr-card">
+          <button type="button" onClick="{{ togAbout }}" aria-expanded="{{ about }}" style="width:100%;display:flex;gap:8px;align-items:center;padding:12px 16px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--foreground);text-align:left"><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-right.svg" alt="" style="width:16px;height:16px;transform:{{ aboutRot }};transition:transform .15s"><b style="font-weight:600">About this screen</b><span style="color:var(--muted-foreground)">· meaning, connections, permissions and access</span></button>
+          <sc-if value="{{ about }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 16px 16px 40px;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:8px 16px;font-size:13px">
+              <span style="color:var(--muted-foreground)">What it shows</span><span>{{ vw.desc }}</span>
+              <span style="color:var(--muted-foreground)">Who can view</span><span>{{ vw.aboutWho }}</span>
+              <span style="color:var(--muted-foreground)">Connects to</span><span>{{ vw.conn }}</span>
+              <span style="color:var(--muted-foreground)">How it is filled</span><span>Entered on Add new staff or with Edit Staff. Attendance, timesheets, requests and appointments fill in from the school app as the employee works.</span>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </div>
   </sc-if>
 
   <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;right:24px;bottom:24px;z-index:50;padding:12px 16px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-width:360px">{{ toast }}</div></sc-if>
@@ -499,18 +529,25 @@ class Component extends DCLogic {
     const recBadges=isRec?[{l:v.status==='Inactive'?'Inactive':'Active',bg:(v.status==='Inactive'?MUT:GRN)[0],fg:(v.status==='Inactive'?MUT:GRN)[1]},{l:comp.l,bg:TONE[comp.tone][0],fg:TONE[comp.tone][1]}]:[];
     const showNext=!isRec||step<NT-1;
     const isView=isRec&&s.mode==='view';
-    let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:''};
+    let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:'',stat:'',mob:'',mail:'',hasBanner:false,banner:'',banBg:'',banFg:'',facts:[],day:'',today:[],legend:[]};
     if(isView){const vt=Math.min(s.vt,VT.length-1),cur=VT[vt],subs=cur[1],vs=Math.min(s.vs,subs.length-1),sb=subs[vs];
       const raw=typeof sb[2]==='function'?sb[2](v):sb[2];
       vw={tabs:VT.map((t,i)=>{const on=i===vt;return{label:T[t[0]],sel:on?'true':'false',fg:on?'var(--foreground)':'var(--muted-foreground)',fw:on?600:500,bd:on?'var(--primary)':'transparent',go:()=>this.setState({vt:i,vs:0,about:false})};}),
         subs:subs.map((x,i)=>{const on=i===vs;return{label:x[0],sel:on?'true':'false',bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--foreground)',bd:on?'var(--primary)':'var(--border)',go:()=>this.setState({vs:i,about:false})};}),
         hasSubs:subs.length>1,title:sb[0],desc:sb[1],conn:sb[3],
-        roles:'EOAH'.split('').map(r=>{const on=sb[4].includes(r);return{r,name:ROLEN[r]+(on?' can view':' cannot view'),bg:on?GRN[0]:'var(--muted)',fg:on?GRN[1]:'var(--muted-foreground)',deco:on?'none':'line-through'};}),
+        roles:'EOAH'.split('').map(r=>{const on=sb[4].includes(r);return{r,name:ROLEN[r]+(on?' can view':' cannot view'),bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--muted-foreground)',bd:on?'var(--primary)':'var(--border)'};}),
         aboutWho:sb[4].split('').map(r=>ROLEN[r]).join(', '),
         rows:raw.map(([l,x,tone,mask],i)=>{const key=vt+'.'+vs+'.'+i,has=filled(x),c=TONE[tone],shown=!!s.reveal[key];
           let disp=has?String(x):'—';if(mask&&has&&!shown)disp=mask==='m'?'••• ••• '+String(x).replace(/\D/g,'').slice(-4):'Hidden';
           return{l,v:disp,pill:!!c,plain:!c,bg:c?c[0]:'',fg:c?c[1]:'',hasMask:!!mask&&has,maskL:shown?'Hide':'Show',tog:()=>this.setState(z=>({reveal:{...z.reveal,[key]:!shown}}))};}),
         canEdit:!!sb[5],editL:'Edit '+sb[0],
+        stat:String(v.status||'Active').toUpperCase(),
+        mob:filled(v.mobile)?'••• ••• '+String(v.mobile).replace(/\D/g,'').slice(-4):'—',mail:dash(v.email),
+        hasBanner:comp.tone!=='good',banner:'Certificates: '+comp.l,banBg:comp.tone==='bad'?'oklch(0.96 0.03 27)':'oklch(0.96 0.05 85)',banFg:comp.tone==='bad'?'oklch(0.45 0.18 27)':'oklch(0.40 0.10 60)',
+        facts:[['Department',dash(v.dept)],['Portal role',dash(v.role)],['Teaching',dash(v.teaching)],['Joined',fmtD(v.doj)],['School location',dash(v.loc)],['Shift',dash(v.shift)]].map(([k,x])=>({k,v:x})),
+        day:(()=>{const d=new Date();return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+', '+fmt(d);})(),
+        today:[['Attendance',v.status==='Inactive'?'NOT WORKING':'PRESENT · in 8:02',v.status==='Inactive'?MUT:GRN],['Schedule today',(isT(v)&&v.ctof?v.ctof+' · ':'')+(v.shift||'Not set'),BLU],['Certificates',comp.l,TONE[comp.tone]]].map(([k,x,c])=>({k,v:x,bg:c[0],fg:c[1]})),
+        legend:'EOAH'.split('').map(r=>({l:r,t:ROLEN[r]})),
         editSec:()=>{const sec=sb[5];this.setState(z=>({mode:'edit',step:vt,tried:{},open:{...z.open,[sec]:true}}));this.scrollTo('stf-sec-'+sec);}};}
     const toEdit=()=>{this.setState({mode:'edit',step:Math.min(s.vt,NT-1),tried:{}});this.scrollTo('stf-top');};
     const toView=()=>{const dirty=s.saved==='unsaved';this.load(null);this.setState({mode:'view',vt:Math.min(step,VT.length-1),vs:0});if(dirty)this.flash('Changes discarded.');this.scrollTo('stf-top');};
