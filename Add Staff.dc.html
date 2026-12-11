@@ -280,6 +280,9 @@ const T={per:'1. Personal Info',jd:'2. Job Description',duty:'3. Duties & Assign
 const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, groups',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment',tasks:'Tasks given to them'};
 const ADD=['per','jd','duty','ts','trn','hr','items'];
 const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items','tasks'];
+const LETTERS=['Interview invitation','Offer letter','Contract for signature','Welcome and first-day letter','Document expiry reminder','Training reminder','Observation follow-up','Experience letter','Exit letter'];
+const LTR0=[['Expiry alert','Sent Dec 5 · Email','good'],['Welcome and first-day letter','Sent Aug 26 · Email','good']];
+const letterRows=v=>[...(v.ltrSent||[]).map(l=>[l.t,'Sent '+l.d+' · '+l.by,'info']),...LTR0];
 const SECS=[
  {id:'emp',tab:'per',title:'Employee Detail',desc:'Personal Info › Employee Detail',fields:[
   F('photo','Staff Photo','photo'),
@@ -339,6 +342,18 @@ const SECS=[
  {id:'hire',tab:'hr',title:'Application & Interview (steps 1–3)',desc:'HR Portal. Only HR and administrators see this tab.',fields:[F('appd','Application received','d'),F('intd','Interview date','d'),F('dec','Decision','r',{opts:['Accepted','On hold','Rejected']}),F('demo','Demo lesson / road test','r',{opts:['Done','Not needed']})]},
  {id:'offer',tab:'hr',title:'Offer & Confirmation (steps 4–5)',fields:[F('offd','Offer sent','d'),F('offa','Offer accepted on','d'),F('accN','Accounts notified','cb')]},
  {id:'ctr',tab:'hr',title:'Contract (step 6 · HR only)',desc:'Prepared by Accounts. Pay details stay with HR.',docs:'ctrdocs',fields:[F('ctr','Signed contract','r',{opts:['Received','Pending']}),F('ctrdocs','Contract','docs',{list:['Signed contract']})]},
+ {id:'efile',tab:'hr',title:'Employee File (steps 7–12)',desc:'Tracks the file, documents, expiry alerts, training and sign-off. The exit checklist is used when the employee leaves.',fields:[
+  INFO('efile',v=>{const c=compOf(v);return[['Required documents',c.l,c.tone],['Training modules',((v.mods||[]).length)+' assigned'],['Items to return on exit',(v.items||[]).length+' issued']];}),
+  F('efOpen','File opened on','d'),F('efStat','File status','r',{opts:['Complete','In progress','Missing items']}),
+  F('efSteps','Steps completed','c',{full:1,opts:['7 · Employee file opened','8 · Required documents received','9 · Expiry alerts set','10 · Orientation and training assigned','11 · Training completed','12 · Principal sign-off']}),
+  F('efSign','Signed off by','t',{ph:'e.g. Rupinder Sidhu, Principal'}),F('efSignD','Sign-off date','d'),
+  F('exitChk','Exit checklist (when leaving)','c',{full:1,opts:['Resignation or termination letter on file','Issued items returned','Logins and access removed','Final timesheet approved','Final pay sent to Accounts','Record of employment issued']}),
+  F('efNotes','File notes','a',{full:1,help:'Visible to HR and administrators only'})]},
+ {id:'letter',tab:'hr',title:'Send Letter / Document',desc:'Default letters with fields that fill in from this record. Every letter sent is kept in the sent log.',fields:[
+  INFO('letter',v=>letterRows(v)),
+  F('ltrT','Letter or document','s',{opts:LETTERS}),F('ltrBy','Send by','c',{opts:['Email','App','Print']}),
+  F('ltrAtt','Attach a document','docs',{list:['Attachment']}),
+  F('ltrMsg','Message (optional)','a',{full:1,ph:'Added above the default letter text',help:'Sent when you save. Name, position, dates and school details fill in on their own.'})]},
  {id:'reqs',tab:'req',rec:1,title:'My Requests',desc:'Leave, item, timesheet correction, document update, duty swap. Same four steps as student requests: Received, Review, Approve, Complete.',fields:[INFO('reqs',[['Leave Dec 17','In process','warn'],['Timesheet correction Dec 4','In process','warn'],['Duty swap','Completed','good']])]},
  {id:'apts',tab:'apt',rec:1,title:'My Appointments',desc:'Appointments with the principal, HR or parents. Reminders go by email.',fields:[INFO('apts',[['Dec 14 · appraisal','Confirmed','good'],['Dec 16 · parent meeting','Requested','info']])]},
  {id:'items',tab:'items',title:'Issued Items',desc:'Items still issued are flagged when the employee leaves.',fields:[F('items','Items issued','c',{full:1,opts:['Office key','Classroom key','Laptop','ID fob','Walkie-talkie','Parking pass']}),F('iret','Return by','d'),F('inotes','Condition / notes','a',{full:1})]},
@@ -407,8 +422,8 @@ const VT=[
   ['1–3 Application & Interview','Website application, interview invitation, interview and decision, demo lesson or road test.',v=>[['Application received',fmtD(v.appd)],['Interview',fmtD(v.intd)],['Decision',dash(v.dec),v.dec==='Accepted'?'good':v.dec==='Rejected'?'bad':(v.dec?'warn':null)],['Demo lesson / road test',dash(v.demo)]],'Send Letter / Document','AH','hire'],
   ['4–5 Offer & Confirmation','Job offer, candidate confirmation, accounts notified.',v=>[['Offer sent',fmtD(v.offd)],['Offer accepted',fmtD(v.offa)],['Accounts notified',v.accN?'Yes':'No']],'Contract','AH','offer'],
   ['6 Contract (HR only)','Prepared by accounts; pay details stay with HR.',v=>[['Signed contract',dash(v.ctr),v.ctr==='Received'?'good':(v.ctr?'warn':null)],['Contract file',v.ctrdocs_0?v.ctrdocs_0.name:'Not uploaded']],'Accounts payroll file','H','ctr'],
-  ['7–12 Employee File','Tracks the file, documents, expiry alerts, training and sign-off; exit checklist.',v=>{const c=compOf(v);return[['Required documents',c.l,c.tone],['Items to return on exit',(v.items||[]).length+' issued']];},'Issued Items · Personal Info','AH',null],
-  ['Send Letter / Document','Default letters with fields that update; sent log.',[['Last sent','Expiry alert · Dec 5']],'Communication hub','AH',null]]],
+  ['7–12 Employee File','Tracks the file, documents, expiry alerts, training and sign-off; exit checklist.',v=>{const c=compOf(v);return[['Required documents',c.l,c.tone],['Items to return on exit',(v.items||[]).length+' issued']];},'Issued Items · Personal Info','AH','efile'],
+  ['Send Letter / Document','Default letters with fields that update; sent log.',v=>letterRows(v).slice(0,4),'Communication hub','AH','letter']]],
  ['req',[['My Requests','Leave, item, timesheet correction, document update, duty swap. Same four steps as student requests.',[['Leave Dec 17','In process','warn'],['Timesheet correction Dec 4','In process','warn'],['Duty swap','Completed','good']],'Attendance & Leave · Timesheet · Issued Items','EOAH',null]]],
  ['apt',[['My Appointments','Appointments with principal, HR or parents; reminders by email.',[['Dec 14 · appraisal','Confirmed','good'],['Dec 16 · parent meeting','Requested','info']],'My Calendar · PTM','EOAH',null]]],
  ['items',[['Issued Items','Keys, laptop, ID fob, walkie-talkie; condition and return date. Items still issued are flagged on leaving.',v=>[...((v.items||[]).length?v.items.map(i=>[i,'Issued']):[['Items','None issued']]),['Return by',fmtD(v.iret)],['Condition / notes',dash(v.inotes)]],'Key register · HR exit','EOAH','items']]],
@@ -513,7 +528,7 @@ class Component extends DCLogic {
     const payload=()=>({...v,name,first:String(v.first||'').trim(),last:String(v.last||'').trim(),comp:comp.c,id:isRec?props.record.id:undefined});
     const markAll=()=>{const t={};for(let i=0;i<NT;i++)t[i]=true;const first=iss.findIndex(l=>l.length);this.setState({tried:t});if(first>=0)this.jump(first,iss[first][0].sec.id);};
     const saveRec=()=>{if(nIss){markAll();this.flash('Fix '+nIss+' item'+(nIss===1?'':'s')+' before saving.');return;}
-      const d=new Date();const nt=String(v.newTask||'').trim();const tk=nt?{tasksAdded:[{t:nt,d:v.newDue||'',r:v.newRep||''},...(v.tasksAdded||[])],newTask:'',newDue:'',newRep:''}:{};this.setState(z=>({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),v:{...z.v,...tk,obsNote:'',pwReset:false}}));if(props.onSave)props.onSave({...payload(),...tk});this.setState({mode:'view',vt:step,vs:0,about:false});this.scrollTo('stf-top');
+      const d=new Date();const nt=String(v.newTask||'').trim();const tk=nt?{tasksAdded:[{t:nt,d:v.newDue||'',r:v.newRep||''},...(v.tasksAdded||[])],newTask:'',newDue:'',newRep:''}:{};if(v.ltrT){tk.ltrSent=[{t:v.ltrT,d:d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),by:(v.ltrBy&&v.ltrBy.length?v.ltrBy:['Email']).join(', ')},...(v.ltrSent||[])];tk.ltrT='';tk.ltrMsg='';}this.setState(z=>({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),v:{...z.v,...tk,obsNote:'',pwReset:false}}));if(props.onSave)props.onSave({...payload(),...tk});this.setState({mode:'view',vt:step,vs:0,about:false});this.scrollTo('stf-top');
       this.flash('Changes saved'+(v.pwReset?' · reset link sent to '+(v.user||'their email'):'')+'.');};
     const next=()=>{
       if(isRec){if(step<NT-1)this.goStep(step+1);return;}
