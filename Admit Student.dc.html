@@ -18,11 +18,12 @@
 </helmet>
 <div ref="{{ rootRef }}" id="adm-top" style="display:flex;flex-direction:column;gap:20px;min-width:0;color:var(--foreground);font-size:14px;line-height:20px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-    <div style="min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Admit student</h1><div style="color:var(--muted-foreground);text-wrap:pretty">Admit a new student into a class. The form uses the same tabs and fields as the student record, so everything entered here appears in the record. Move between steps in any order; your progress is kept as a draft.</div></div>
+    <div style="min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">{{ hTitle }}</h1><div style="color:var(--muted-foreground);text-wrap:pretty">{{ hDesc }}</div></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span style="font-size:12px;color:var(--muted-foreground);white-space:nowrap">{{ savedL }}</span>
       <button type="button" onClick="{{ togReq }}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)"><span style="width:28px;height:16px;border-radius:999px;background:{{ reqTrack }};position:relative;flex:none"><span style="position:absolute;top:2px;left:{{ reqKnob }};width:12px;height:12px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span></span>Required fields only</button>
-      <button type="button" onClick="{{ saveDraft }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Save draft</button>
+      <sc-if value="{{ notEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ saveDraft }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Save draft</button></sc-if>
+      <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back0 }}" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">Cancel</button><button type="button" onClick="{{ saveEdit }}" style="height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer">Save changes</button></sc-if>
     </div>
   </div>
 
@@ -162,8 +163,8 @@
     </div>
 
     <div style="position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:color-mix(in oklch, var(--card) 94%, transparent);backdrop-filter:blur(6px);box-shadow:0 -4px 16px rgba(0,0,0,.04)">
-      <sc-if value="{{ resetAsk }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px">Discard everything entered so far?</span><button type="button" onClick="{{ cancelReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)">Keep</button><button type="button" onClick="{{ doReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--destructive);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--destructive)">Reset form</button></sc-if>
-      <sc-if value="{{ noResetAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askReset }}" style="height:36px;padding:0 10px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--muted-foreground)" style-hover="background:var(--muted)">Reset</button></sc-if>
+      <sc-if value="{{ resetAsk }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px">{{ resetQ }}</span><button type="button" onClick="{{ cancelReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--foreground)">Keep</button><button type="button" onClick="{{ doReset }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--destructive);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--destructive)">{{ resetDoL }}</button></sc-if>
+      <sc-if value="{{ noResetAsk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askReset }}" style="height:36px;padding:0 10px;border-radius:8px;border:0;background:transparent;font:inherit;font-size:14px;cursor:pointer;color:var(--muted-foreground)" style-hover="background:var(--muted)">{{ resetL }}</button></sc-if>
       <span style="flex:1;min-width:8px;text-align:center;font-size:12px;color:var(--muted-foreground)">{{ footL }}</span>
       <button type="button" onClick="{{ back }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--foreground)">{{ backL }}</button>
       <button type="button" onClick="{{ next }}" style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ nextOp }}">{{ nextL }}</button>
@@ -267,8 +268,10 @@ const AMB=['oklch(0.97 0.04 85)','oklch(0.48 0.12 65)'],GRN=['oklch(0.95 0.05 15
 class Component extends DCLogic {
   state={step:0,v:{...V0},open:{},tried:{},reqOnly:false,pwShow:{},chip:{},toast:'',saved:null,done:false,resetAsk:false,w:1200};
   rootRef=React.createRef();
-  componentDidMount(){const el=this.rootRef.current;if(el&&window.ResizeObserver){this.ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(Math.abs(w-this.state.w)>4)this.setState({w});});this.ro.observe(el);}}
-  componentDidUpdate(pp,ps){if(ps&&ps.step!==this.state.step){const row=document.getElementById('adm-pills'),el=document.getElementById('adm-pill-'+this.state.step);if(row&&el)row.scrollTo({left:el.offsetLeft-row.offsetLeft-12,behavior:'smooth'});}}
+  editLoad(r){const v={...V0,...r};SECS.forEach(sec=>sec.fields.forEach(f=>{if(f.t==='cb'&&Array.isArray(v[f.k]))v[f.k]=v[f.k].length>0;if(f.t==='c'&&v[f.k]!=null&&!Array.isArray(v[f.k]))v[f.k]=String(v[f.k]).trim()?[String(v[f.k])]:[];if((f.t==='s'||f.t==='r'||f.t==='t'||f.t==='d'||f.t==='a')&&Array.isArray(v[f.k]))v[f.k]=v[f.k][0]||'';if((f.t==='s'||f.t==='r')&&f.opts&&typeof v[f.k]==='string'&&v[f.k]&&!f.opts.includes(v[f.k])){const m=f.opts.find(o=>o.toLowerCase()===v[f.k].toLowerCase()||o.toLowerCase().startsWith(v[f.k].toLowerCase()+' ')||v[f.k].toLowerCase().startsWith(o.toLowerCase()));if(m)v[f.k]=m;}}));
+    this._base=v;let st0=0;if(!window.__dsAdmitNavDone)try{window.__dsAdmitNavDone=true;const o=JSON.parse(sessionStorage.getItem('dsAdmit-step')||'null');if(o&&o.id===(r._id||'new'))st0=o.step||0;}catch(e){}this.setState({v:{...v},step:st0,open:{},tried:{},saved:null,done:false,resetAsk:false,chip:{}});}
+  componentDidMount(){if(this.props.record)this.editLoad(this.props.record);else if(!window.__dsAdmitNavDone){window.__dsAdmitNavDone=true;try{const o=JSON.parse(sessionStorage.getItem('dsAdmit-step')||'null');if(o&&o.id==='new'&&o.step)this.setState({step:o.step});}catch(e){}}const el=this.rootRef.current;if(el&&window.ResizeObserver){this.ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(Math.abs(w-this.state.w)>4)this.setState({w});});this.ro.observe(el);}}
+  componentDidUpdate(pp,ps){{const j=JSON.stringify({id:(this.props.record&&this.props.record._id)||'new',step:this.state.step});if(j!==this._navJ){this._navJ=j;try{sessionStorage.setItem('dsAdmit-step',j);}catch(e){}}}if(this.props.record&&(!pp.record||pp.record._id!==this.props.record._id))this.editLoad(this.props.record);if(ps&&ps.step!==this.state.step){const row=document.getElementById('adm-pills'),el=document.getElementById('adm-pill-'+this.state.step);if(row&&el)row.scrollTo({left:el.offsetLeft-row.offsetLeft-12,behavior:'smooth'});}}
   componentWillUnmount(){this.ro&&this.ro.disconnect();clearTimeout(this.tt);}
   setV(k,val){this.setState(s=>{const v={...s.v,[k]:val};if(k==='dob'){const m=String(val||'').match(/(\d{4})$/);v.by=m?m[1]:'';}if(k==='metNo')v.met=val;return {v,saved:'unsaved'};});}
   flash(t){this.setState({toast:t});clearTimeout(this.tt);this.tt=setTimeout(()=>this.setState({toast:''}),2600);}
@@ -277,7 +280,7 @@ class Component extends DCLogic {
   goStep(i){this.setState({step:i,resetAsk:false});this.scrollTo('adm-top');}
   jump(step,sec){this.setState(s=>({step,open:{...s.open,[sec]:true}}));this.scrollTo('adm-sec-'+sec);}
   file(k,e){const fl=e.target.files&&e.target.files[0];if(!fl)return;const name=fl.name;if(fl.type&&fl.type.indexOf('image/')===0){const r=new FileReader();r.onload=()=>this.setV(k,{name,src:r.result});r.readAsDataURL(fl);}else this.setV(k,{name,src:''});e.target.value='';}
-  reset(){const r=String((+this.state.v.reg||2310)+1);this.setState({v:{...V0,reg:r,user:'S'+r,pw:'Sd@'+r,pw2:'Sd@'+r,pUser:'P'+r,pPw:'Pd@'+r,pPw2:'Pd@'+r},open:{},tried:{},step:0,resetAsk:false,done:false,saved:null,chip:{}});this.scrollTo('adm-top');}
+  reset(){if(this.props.record&&this._base){this.setState({v:{...this._base},open:{},tried:{},step:0,resetAsk:false,saved:null,chip:{}});this.flash('Changes discarded.');this.scrollTo('adm-top');return;}const r=String((+this.state.v.reg||2310)+1);this.setState({v:{...V0,reg:r,user:'S'+r,pw:'Sd@'+r,pw2:'Sd@'+r,pUser:'P'+r,pPw:'Pd@'+r,pPw2:'Pd@'+r},open:{},tried:{},step:0,resetAsk:false,done:false,saved:null,chip:{}});this.scrollTo('adm-top');}
   renderVals(){
     const s=this.state,v=s.v,vert=s.w>=720,wide=s.w>=1180;
     const vis=f=>!f.when||!!f.when(v);
@@ -338,7 +341,11 @@ class Component extends DCLogic {
       return{label:STEPS[i][0],hasIssues:list.length>0,status:list.length?list.length+' to fix':'Ready',bBg:(list.length?AMB:GRN)[0],bFg:(list.length?AMB:GRN)[1],
       kv:kv.length?kv:[{k:'Details',v:'Nothing entered yet'}],edit:()=>this.goStep(i),
       issues:list.map(({f,sec,e})=>({l:f.l,sec:sec.title,e,go:()=>{this.setState(z=>({tried:{...z.tried,[i]:true}}));this.jump(i,sec.id);}}))};});
+    const isEdit=!!this.props.record;
+    const saveEdit=()=>{const hard=iss.flat().filter(x=>x.e!=='Required').length;if(hard){const t={};for(let i=0;i<NS;i++)t[i]=true;this.setState({tried:t});const first=iss.findIndex(x=>x.some(y=>y.e!=='Required'));this.flash('Fix '+hard+' item'+(hard===1?'':'s')+' before saving.');if(first>=0&&first!==step)this.goStep(first);return;}
+      this.setState({saved:null});if(this.props.onSave)this.props.onSave({...v,_left:nIss,first:String(v.first||'').trim(),last:String(v.last||'').trim()});};
     const next=()=>{
+      if(isReview&&isEdit){saveEdit();return;}
       if(isReview){if(nIss){const t={};for(let i=0;i<NS;i++)t[i]=true;this.setState({tried:t});this.flash('Fix '+nIss+' item'+(nIss===1?'':'s')+' before submitting.');return;}this.setState({done:true,saved:null});if(this.props.onAdmit)this.props.onAdmit({...v,first:String(v.first||'').trim(),last:String(v.last||'').trim()});this.scrollTo('adm-top');return;}
       const list=iss[step];
       if(list.length){const ids=[...new Set(list.map(x=>x.sec.id))];this.setState(z=>{const open={...z.open};ids.forEach(id=>open[id]=true);return{tried:{...z.tried,[step]:true},open};});this.flash(list.length+' required field'+(list.length===1?'':'s')+' need attention.');this.scrollTo('adm-sec-'+ids[0]);return;}
@@ -350,14 +357,17 @@ class Component extends DCLogic {
       vert,narrow:!vert,railSum:vert&&!wide,shellCols:vert?'232px minmax(0,1fr)':'minmax(0,1fr)',curSub:steps[step].sub,curSubFg:steps[step].subFg,
       steps,sections,isReview,revCards,rail,hasRail:!isReview&&rail.length>0,
       sum:{name:nm,ini:name?name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase():'?',meta:(v.cls||'No class yet')+' · Reg '+v.reg,hasPhoto:!!ph,noPhoto:!ph,photo:ph||'',reqL:reqDone+' / '+allReq.length,pct:(allReq.length?Math.round(reqDone/allReq.length*100):100)+'%'},
-      savedL:s.saved==='unsaved'?'Unsaved changes':(s.saved?'Draft saved at '+s.saved:'Not saved yet'),
+      savedL:s.saved==='unsaved'?'Unsaved changes':(this.props.record?'No changes yet':(s.saved?'Draft saved at '+s.saved:'Not saved yet')),
       saveDraft:()=>{const d=new Date();this.setState({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});this.flash('Draft saved.');},
       togReq:()=>this.setState(z=>({reqOnly:!z.reqOnly})),reqTrack:s.reqOnly?'var(--primary)':'var(--border)',reqKnob:s.reqOnly?'14px':'2px',
       done:s.done,notDone:!s.done,doneMsg:nm+' has been admitted to '+(v.cls||'the selected class')+' with reg no '+v.reg+'. Student and parent portal logins ('+v.user+', '+v.pUser+') are now active.',
       backOut:()=>this.props.onBack&&this.props.onBack(),openRec:()=>this.props.onOpen&&this.props.onOpen(v.reg),hasOpen:!!this.props.onOpen,doReset:()=>this.reset(),
       resetAsk:s.resetAsk,noResetAsk:!s.resetAsk,askReset:()=>this.setState({resetAsk:true}),cancelReset:()=>this.setState({resetAsk:false}),
-      footL:'Step '+(step+1)+' of '+(NS+1),backL:step===0?'Cancel':'Back',nextL:isReview?'Submit admission':'Next: '+STEPS[step+1][0],nextOp:isReview&&nIss?0.55:1,next,back,
-      hasToast:!!s.toast,toast:s.toast};
+      footL:'Step '+(step+1)+' of '+(NS+1),backL:step===0?'Cancel':'Back',nextL:isReview?(isEdit?'Save changes':'Submit admission'):'Next: '+STEPS[step+1][0],nextOp:isReview&&nIss?0.55:1,next,back,
+      hasToast:!!s.toast,toast:s.toast,isEdit,notEdit:!isEdit,saveEdit,back0:()=>this.props.onBack&&this.props.onBack(),
+      hTitle:isEdit?'Edit student · '+(name||'Student'):'Admit student',
+      hDesc:isEdit?'Update this student’s details step by step. The form uses the same tabs and fields as the student record, so your changes appear in the record when you save.':'Admit a new student into a class. The form uses the same tabs and fields as the student record, so everything entered here appears in the record. Move between steps in any order; your progress is kept as a draft.',
+      resetL:isEdit?'Discard changes':'Reset',resetQ:isEdit?'Discard your changes and go back to the saved details?':'Discard everything entered so far?',resetDoL:isEdit?'Discard':'Reset form'};
   }
 }
 </script>

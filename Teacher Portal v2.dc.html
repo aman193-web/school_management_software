@@ -34,7 +34,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
 .sr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .sr-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
 .sr-sec-t{font-size:15px;line-height:22px;font-weight:600}
-.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box}
+.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box;line-height:1;text-align:center;vertical-align:middle;text-box:trim-both cap alphabetic}
 .sr-body{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .sr-grid{display:grid;gap:12px 16px;min-width:0}
 .sr-lbl{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -805,7 +805,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
       </sc-if>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted-foreground)"><span style="font-weight:500">Can view:</span><sc-for list="{{ srec.hdr.legend }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;gap:4px"><span class="sr-vb" style="background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)">{{ x.l }}</span>{{ x.t }}</span></sc-for></div>
     </section>
-    <div style="display:flex;flex-direction:column;min-width:0">
+    <div id="srec-body" style="display:flex;flex-direction:column;min-width:0;scroll-margin-top:72px">
       <div class="ds-tabs" role="tablist" aria-label="Student record tabs" style="overflow-x:auto"><sc-for list="{{ srec.tabs }}" as="t" hint-placeholder-count="8"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
       <div role="tabpanel" style="background:var(--card);border:1px solid var(--border);border-top:0;border-radius:0 0 14px 14px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0">
         <div class="sr-subtabs" role="tablist" aria-label="Sub-tabs"><sc-for list="{{ srec.subs }}" as="t" hint-placeholder-count="7"><button type="button" role="tab" class="sr-subtab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}<sc-if value="{{ t.dot }}" hint-placeholder-val="{{ false }}"><span title="Unsaved changes" style="display:inline-block;width:6px;height:6px;border-radius:999px;background:oklch(0.65 0.15 60);margin-left:6px;vertical-align:middle"></span></sc-if></button></sc-for></div>
@@ -2400,7 +2400,7 @@ class Component extends DCLogic {
   tabs(key,items){return items.map(([id,label,count])=>{const on=this.state[key]===id;return{label,count,has:count!=null,bg:on?'#fff':'transparent',fg:on?'var(--foreground)':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',ul:on?'inset 0 -2px 0 var(--primary)':'none',ulFg:on?'var(--foreground)':'var(--muted-foreground)',go:()=>this.setState({[key]:id})};});}
 
   aiScroll=React.createRef();
-  componentDidUpdate(pP,pS){const _on=s=>!!(s.auth&&s.screen==='today'&&s.dashV!=='1');const _o=_on(this.state);this._bdOn=_o;const el=this.aiScroll.current;if(el&&this._aiN!==(this.state.aiMsgs||[]).length+(this.state.aiBusy?1:0)){this._aiN=(this.state.aiMsgs||[]).length+(this.state.aiBusy?1:0);el.scrollTop=el.scrollHeight;}}
+  componentDidUpdate(pP,pS){if(this.state.auth)this.navSave('dsTP-nav',['srecStu','srecPrev','cls','circSel','mThread','obStu','mrCls','mrPrev','gAlb','hmCat','hcCat','sel','selPage','tmSel','clSel']);const _on=s=>!!(s.auth&&s.screen==='today'&&s.dashV!=='1');const _o=_on(this.state);this._bdOn=_o;const el=this.aiScroll.current;if(el&&this._aiN!==(this.state.aiMsgs||[]).length+(this.state.aiBusy?1:0)){this._aiN=(this.state.aiMsgs||[]).length+(this.state.aiBusy?1:0);el.scrollTop=el.scrollHeight;}}
   aiActs(){const S0=S;return{
     att:{label:'Open Attendance',icon:'clipboard-check',run:()=>this.go('attendance')()},
     allP:{label:'Mark all present',icon:'check-check',run:()=>{const att={...this.state.att};S0.forEach(st=>att['2026-09-29|'+st.id]='Present');this.setState({att,screen:'attendance',aFrom:'2026-09-29',aTo:'2026-09-29'});this.flash('Marked all 12 present · review, then Save');}},
@@ -2444,7 +2444,11 @@ class Component extends DCLogic {
     document.addEventListener('mouseover',over);document.addEventListener('mouseout',out);document.addEventListener('focusin',fin);document.addEventListener('focusout',hide);document.addEventListener('click',click);addEventListener('scroll',hide,true);
     this.killTips=()=>{document.removeEventListener('mouseover',over);document.removeEventListener('mouseout',out);document.removeEventListener('focusin',fin);document.removeEventListener('focusout',hide);document.removeEventListener('click',click);removeEventListener('scroll',hide,true);tip.remove();};
   }
-  componentDidMount(){this.initTips();this._ph=()=>this.forceUpdate();window.addEventListener('ds-photos',this._ph);this._rs=()=>this.setState({vw:document.documentElement.clientWidth});this._rs();window.addEventListener('resize',this._rs);try{this._ro=new ResizeObserver(this._rs);this._ro.observe(document.body);}catch(e){}this._k=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.setState(s=>({cmd:!s.cmd,cq:''}));}if(e.key==='Escape')this.setState({cmd:false,dialog:null,sel:null,bday:false});};window.addEventListener('keydown',this._k);if(this.state.auth)void 0;}
+  navPick(s,KEYS){const o={screen:s.screen};Object.keys(s).forEach(k=>{if(!(/Tab$/.test(k)||KEYS.includes(k)))return;const v=s[k];if(v===undefined)return;if(v===null||['string','number','boolean'].includes(typeof v))o[k]=v;else if(typeof v==='object'&&!Array.isArray(v)){try{const j=JSON.stringify(v);if(j.length<1500)o[k]=v;}catch(e){}}});return o;}
+  navSave(KEY,KEYS){try{const j=JSON.stringify(this.navPick(this.state,KEYS));if(j!==this._navJ){this._navJ=j;sessionStorage.setItem(KEY,j);}}catch(e){}}
+  navRestore(KEY,ok){try{const o=JSON.parse(sessionStorage.getItem(KEY)||'null');if(o&&o.screen&&ok(o)){this._navJ=JSON.stringify(o);this.setState(o);const y=+(sessionStorage.getItem(KEY+'-y')||0);if(y>0){[350,900].forEach(t=>setTimeout(()=>{try{window.scrollTo(0,y);}catch(e){}},t));}}}catch(e){}
+    this._navY=()=>{try{sessionStorage.setItem(KEY+'-y',String(Math.round(window.scrollY||0)));}catch(e){}};window.addEventListener('pagehide',this._navY);window.addEventListener('beforeunload',this._navY);}
+  componentDidMount(){if(this.state.auth)this.navRestore('dsTP-nav',o=>SCREENS.includes(o.screen));else this.navRestore('dsTP-nav',()=>false);this.initTips();this._ph=()=>this.forceUpdate();window.addEventListener('ds-photos',this._ph);this._rs=()=>this.setState({vw:document.documentElement.clientWidth});this._rs();window.addEventListener('resize',this._rs);try{this._ro=new ResizeObserver(this._rs);this._ro.observe(document.body);}catch(e){}this._k=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.setState(s=>({cmd:!s.cmd,cq:''}));}if(e.key==='Escape')this.setState({cmd:false,dialog:null,sel:null,bday:false});};window.addEventListener('keydown',this._k);if(this.state.auth)void 0;}
   bdCheck(){const t=new Date();if(!this.bdIs())return;const key='dsTP-bday-'+t.getFullYear();try{if(localStorage.getItem(key)&&!(this.props.bdayEveryLogin??false))return;localStorage.setItem(key,'1');}catch(e){}this._bdFx=null;this.setState({bday:true,screen:'today',dashV:'2'});}
   bdIs(){const mode=this.props.birthdayPopup??'Today is birthday (demo)';if(mode==='Off')return false;if(mode!=='Real birthday only')return true;const t=new Date(),d=TEACHER_DOB.split('/');return +d[0]===t.getMonth()+1&&+d[1]===t.getDate();}
   bdFxEl(){if(this._bdFx)return this._bdFx;const h=React.createElement,C=['#054431','#00B894','#F5B700','#E8505B','#7AC7F0','#FFFFFF','#F28C28'],r=(a,b)=>a+Math.random()*(b-a),k=[];
@@ -3140,6 +3144,11 @@ class Component extends DCLogic {
     if(this.srecCfg().back)this.srecCfg().back();
   }
   srecReqd(fd,D){return !!fd.req||(D.f.cus==='YES'&&['cusdoc','cusn','cusc','cuse'].includes(fd.k))||(D.f.rf1==='YES'&&['rf2','rf3','rf5','rf6'].includes(fd.k));}
+  srecEdit(){this.setState({srecTab:'per',srecSub:'stu',srecErr:{},srecDlg:null});
+    setTimeout(()=>{try{const b=document.getElementById('srec-body');if(!b)return;b.scrollIntoView({block:'start'});
+      const f=[...b.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([disabled]):not([readonly]),select:not([disabled]),textarea:not([disabled])')].find(e=>e.offsetParent);
+      if(f){f.focus({preventScroll:true});}}catch(e){}},60);
+    this.flash('Student Info is open for editing. Change the fields, then press Save.');}
   srecGo(tab,sub){this.setState({srecTab:tab,srecSub:sub,srecErr:{},srecDlg:null});if(typeof window!=='undefined'&&window.scrollTo)try{window.scrollTo({top:0});}catch(e){}}
   srecSubSpec(id){for(const t of SR_SPEC.tabs)for(const sb of t.subs)if(sb.id===id)return sb;return SR_SPEC.tabs[0].subs[0];}
   srecTblSpec(tk){const [sid,id]=tk.split('.');const sb=this.srecSubSpec(sid);for(const sc of sb.secs)for(const it of sc.items)if((it.k==='t'||it.k==='grid')&&it.id===id)return it;return null;}
@@ -3383,7 +3392,7 @@ class Component extends DCLogic {
     return {srec:{hdr,tabs:tabsV.map(t=>({label:t.l,sel:t.id===curTab.id,go:()=>this.srecGo(t.id,visSubs(t)[0].id)})),
       subs:subs.map(x=>({label:x.l,sel:x.id===sub.id,go:()=>this.srecGo(curTab.id,x.id),dot:!!(s.srecDirty||{})[x.id]})),
       subL:sub.l,tabL:curTab.l,secs,canSave:ED,ro:!ED,roT:C.admin?'':'View only · changes to this tab go through the office',dirty,
-      save:()=>this.srecSave(),back:()=>this.srecBack(),isAdmin:!!C.admin,perm:()=>C.perm&&C.perm(),edit:()=>this.srecGo('per','stu'),
+      save:()=>this.srecSave(),back:()=>this.srecBack(),isAdmin:!!C.admin,perm:()=>C.perm&&C.perm(),edit:()=>this.srecEdit(),
       dlg,closeDlg:()=>this.setState({srecDlg:null}),stop:e=>{e&&e.stopPropagation&&e.stopPropagation();},fileRef:el=>{this._srFile=el;},filePicked:e=>this.srecFilePicked(e),
       assumedNote:P.assumed.includes(sub.id)?'This tab’s access row is cut off in the source document; access shown here is taken from its section badges.':'',hasAssumed:P.assumed.includes(sub.id)}};
   }

@@ -24,7 +24,7 @@
 .sr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .sr-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
 .sr-sec-t{font-size:15px;line-height:22px;font-weight:600}
-.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box}
+.sr-vb{width:18px;height:18px;border-radius:4px;font-size:10px;font-weight:600;display:inline-grid;place-items:center;border:1px solid;padding:0;font-family:inherit;box-sizing:border-box;line-height:1;text-align:center;vertical-align:middle;text-box:trim-both cap alphabetic}
 .sr-body{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .sr-grid{display:grid;gap:12px 16px;min-width:0}
 .sr-lbl{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -205,25 +205,17 @@
   <sc-if value="{{ isView }}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
     <div><button type="button" class="sr-link" style="font-size:13px;display:inline-flex;align-items:center;gap:4px;text-decoration:none" onClick="{{ backOut }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/arrow-left.svg" alt="" style="width:14px;height:14px">Back to Manage staff</button></div>
-    <section class="sr-card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
-        <sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;background:var(--muted)"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}"><span style="flex:none;width:56px;height:56px;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-weight:600;font-size:18px">{{ recIni }}</span></sc-if>
-        <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.01em">{{ title }}</h1><span class="sr-pill" style="background:{{ presBg }};color:{{ presFg }}">● STATUS: {{ vw.stat }}</span><span class="sr-pill" style="background:{{ compBg }};color:{{ compFg }}">{{ compL }}</span></div>
-          <div style="font-size:14px;color:var(--muted-foreground)">{{ desc }}</div>
-          <div style="font-size:14px">Mobile: <b style="font-weight:500">{{ vw.mob }}</b><span style="color:var(--muted-foreground)"> | </span>Work email: <b style="font-weight:500">{{ vw.mail }}</b></div>
+    <section class="sr-card" style="padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <sc-if value="{{ hasRecPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ recPhoto }}" alt="" style="flex:none;width:48px;height:48px;border-radius:999px;object-fit:cover;background:var(--muted)"></sc-if><sc-if value="{{ noRecPhoto }}" hint-placeholder-val="{{ true }}"><span style="flex:none;width:48px;height:48px;border-radius:999px;background:var(--muted);display:grid;place-items:center;font-weight:600;font-size:16px">{{ recIni }}</span></sc-if>
+        <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <h1 style="margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;text-wrap:balance">{{ title }} · Employee code {{ vw.code }}</h1>
+          <div style="font-size:14px;color:var(--muted-foreground)">{{ vw.sub }}</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sr-btn sr-pri" onClick="{{ toEdit }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/user-pen.svg" alt="" style="filter:invert(1);opacity:1">Edit Staff</button></div>
-      </div>
-      <sc-if value="{{ vw.hasBanner }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:{{ vw.banBg }};color:{{ vw.banFg }};font-size:13px;font-weight:500"><img src="https://unpkg.com/lucide-static@0.460.0/icons/triangle-alert.svg" alt="" style="width:14px;height:14px;opacity:.8">{{ vw.banner }}</div></sc-if>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px">
-        <sc-for list="{{ vw.facts }}" as="x" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:12px;color:var(--muted-foreground)">{{ x.k }}</span><span style="font-size:14px;font-weight:500;overflow-wrap:anywhere">{{ x.v }}</span></div></sc-for>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch">
-        <div style="display:flex;flex-direction:column;justify-content:center;padding:8px 12px;border-radius:10px;border:1px solid var(--border);font-size:12px;color:var(--muted-foreground)"><span>Today</span><b style="font-size:13px;color:var(--foreground);font-weight:500">{{ vw.day }}</b></div>
-        <sc-for list="{{ vw.today }}" as="x" hint-placeholder-count="3"><div style="flex:1 1 180px;display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--border)"><span style="font-size:12px;color:var(--muted-foreground)">{{ x.k }}</span><span class="sr-pill" style="width:fit-content;max-width:100%;white-space:normal;height:auto;min-height:22px;background:{{ x.bg }};color:{{ x.fg }}">{{ x.v }}</span></div></sc-for>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted-foreground)"><span style="font-weight:500">Can view:</span><sc-for list="{{ vw.legend }}" as="x" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:4px"><span class="sr-vb" style="background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)">{{ x.l }}</span>{{ x.t }}</span></sc-for></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="sr-pill" style="background:{{ vw.today0.bg }};color:{{ vw.today0.fg }}">{{ vw.today0.v }}</span>
+          <span class="sr-pill" style="background:{{ compBg }};color:{{ compFg }}">{{ compL }}</span>
+          <button type="button" class="sr-btn sr-pri" onClick="{{ toEdit }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/user-pen.svg" alt="" style="filter:invert(1);opacity:1">Edit Staff</button>
+        </div>
     </section>
     <div style="display:flex;flex-direction:column;min-width:0">
       <div class="ds-tabs" role="tablist" aria-label="Employee record tabs" style="overflow-x:auto"><sc-for list="{{ vw.tabs }}" as="t" hint-placeholder-count="11"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
@@ -284,10 +276,10 @@ const REQ=[['treaty','Treaty Education'],['ris','Respect in School'],['c2k','Com
 const MODS=['Orientation and school tour','Child protection (Commit to Kids)','Privacy and confidentiality','Health and safety and WHMIS','Emergency procedures','Using the school app'];
 const DAYS=['Mon','Tue','Wed','Thu','Fri'];
 const isT=v=>v.dtype==='Teacher';
-const T={per:'1. Personal Info',jd:'2. Job Description',duty:'3. Duties & Assignments',ts:'4. Timesheet',obs:'5. My Observations',cal:'6. My Calendar',trn:'7. Training Module',hr:'8. HR Portal',req:'9. My Requests',apt:'10. My Appointments',items:'11. Issued Items'};
-const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, groups',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment'};
+const T={per:'1. Personal Info',jd:'2. Job Description',duty:'3. Duties & Assignments',ts:'4. Timesheet',obs:'5. My Observations',cal:'6. My Calendar',trn:'7. Training Module',hr:'8. HR Portal',req:'9. My Requests',apt:'10. My Appointments',items:'11. Issued Items',tasks:'12. My Tasks'};
+const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, groups',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment',tasks:'Tasks given to them'};
 const ADD=['per','jd','duty','ts','trn','hr','items'];
-const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items'];
+const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items','tasks'];
 const SECS=[
  {id:'emp',tab:'per',title:'Employee Detail',desc:'Personal Info › Employee Detail',fields:[
   F('photo','Staff Photo','photo'),
@@ -422,13 +414,21 @@ const VT=[
  ['items',[['Issued Items','Keys, laptop, ID fob, walkie-talkie; condition and return date. Items still issued are flagged on leaving.',v=>[...((v.items||[]).length?v.items.map(i=>[i,'Issued']):[['Items','None issued']]),['Return by',fmtD(v.iret)],['Condition / notes',dash(v.inotes)]],'Key register · HR exit','EOAH','items']]],
 ];
 
+const TASKS0=[['Check Epi-pen expiry dates','Due Jan 5 · every month','warn'],['Call 5 families about consent forms','Due Dec 9','warn']];
+const taskRows=v=>[...(v.tasksAdded||[]).map(t=>[t.t,'Due '+fmtD(t.d)+(t.r&&t.r!=='Does not repeat'?' · '+t.r.toLowerCase():''),'info']),...TASKS0,['Done this month','11','good']];
+VT.push(['tasks',[['My Tasks','Tasks given to me, with due dates. Repeating tasks come back on their own.',v=>taskRows(v),'Tasks · My Calendar','EOAH','tasks']]]);
+SECS.push({id:'tasks',tab:'tasks',rec:1,title:'My Tasks',desc:'Tasks given to this employee, with due dates. Repeating tasks come back on their own.',fields:[
+  INFO('tasks',v=>taskRows(v)),
+  F('newTask','Assign a new task','t',{full:1,ph:'e.g. Check Epi-pen expiry dates',help:'Added to their task list and My Calendar when you save'}),
+  F('newDue','Due date','d'),F('newRep','Repeats','r',{opts:['Does not repeat','Every week','Every month']})]});
+
 class Component extends DCLogic {
   state={step:0,v:V0(),open:{},tried:{},reqOnly:false,pwShow:{},chip:{},toast:'',saved:null,done:false,resetAsk:false,w:1200,recId:null,mode:'edit',vt:0,vs:0,reveal:{},about:false};
   rootRef=React.createRef();
   componentDidMount(){const el=this.rootRef.current;if(el&&window.ResizeObserver){this.ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(Math.abs(w-this.state.w)>4)this.setState({w});});this.ro.observe(el);}
     this.load(this.props.mode);}
-  load(mode){const r=this.props.record;if(r){const st={v:fromRec(r),recId:r.id,open:{},tried:{},saved:null,done:false,resetAsk:false,reveal:{}};if(mode){st.mode=mode;st.step=0;st.vt=0;st.vs=0;}this.setState(st);}else if(!this.state.v.code)this.setState(s=>({v:{...s.v,code:this.props.nextCode||'EMP-1306'}}));}
-  componentDidUpdate(pp,ps){const r=this.props.record;if(r&&r.id!==this.state.recId)this.load(this.props.mode);
+  load(mode){const r=this.props.record;if(r){const st={v:fromRec(r),recId:r.id,open:{},tried:{},saved:null,done:false,resetAsk:false,reveal:{}};if(mode){st.mode=mode;st.step=0;st.vt=0;st.vs=0;}if(!window.__dsStaffNavDone){window.__dsStaffNavDone=true;try{const o=JSON.parse(sessionStorage.getItem('dsAS-staffNav')||'null');if(o&&o.id===r.id)Object.assign(st,{mode:o.mode,step:o.step,vt:o.vt,vs:o.vs});}catch(e){}}this.setState(st);}else if(!this.state.v.code)this.setState(s=>({v:{...s.v,code:this.props.nextCode||'EMP-1306'}}));}
+  componentDidUpdate(pp,ps){const r=this.props.record;if(r&&r.id!==this.state.recId)this.load(this.props.mode);if(this.state.recId!=null){const n=this.state,j=JSON.stringify({id:n.recId,mode:n.mode,step:n.step,vt:n.vt,vs:n.vs});if(j!==this._navJ){this._navJ=j;try{sessionStorage.setItem('dsAS-staffNav',j);}catch(e){}}}
     if(ps&&ps.step!==this.state.step){const row=document.getElementById('stf-pills'),el=document.getElementById('stf-pill-'+this.state.step);if(row&&el)row.scrollTo({left:el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-12,behavior:'smooth'});}}
   componentWillUnmount(){this.ro&&this.ro.disconnect();clearTimeout(this.tt);}
   setV(k,val){this.setState(s=>{const v={...s.v,[k]:val};
@@ -513,7 +513,7 @@ class Component extends DCLogic {
     const payload=()=>({...v,name,first:String(v.first||'').trim(),last:String(v.last||'').trim(),comp:comp.c,id:isRec?props.record.id:undefined});
     const markAll=()=>{const t={};for(let i=0;i<NT;i++)t[i]=true;const first=iss.findIndex(l=>l.length);this.setState({tried:t});if(first>=0)this.jump(first,iss[first][0].sec.id);};
     const saveRec=()=>{if(nIss){markAll();this.flash('Fix '+nIss+' item'+(nIss===1?'':'s')+' before saving.');return;}
-      const d=new Date();this.setState(z=>({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),v:{...z.v,obsNote:'',pwReset:false}}));if(props.onSave)props.onSave(payload());this.setState({mode:'view',vt:step,vs:0,about:false});this.scrollTo('stf-top');
+      const d=new Date();const nt=String(v.newTask||'').trim();const tk=nt?{tasksAdded:[{t:nt,d:v.newDue||'',r:v.newRep||''},...(v.tasksAdded||[])],newTask:'',newDue:'',newRep:''}:{};this.setState(z=>({saved:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),v:{...z.v,...tk,obsNote:'',pwReset:false}}));if(props.onSave)props.onSave({...payload(),...tk});this.setState({mode:'view',vt:step,vs:0,about:false});this.scrollTo('stf-top');
       this.flash('Changes saved'+(v.pwReset?' · reset link sent to '+(v.user||'their email'):'')+'.');};
     const next=()=>{
       if(isRec){if(step<NT-1)this.goStep(step+1);return;}
@@ -529,7 +529,7 @@ class Component extends DCLogic {
     const recBadges=isRec?[{l:v.status==='Inactive'?'Inactive':'Active',bg:(v.status==='Inactive'?MUT:GRN)[0],fg:(v.status==='Inactive'?MUT:GRN)[1]},{l:comp.l,bg:TONE[comp.tone][0],fg:TONE[comp.tone][1]}]:[];
     const showNext=!isRec||step<NT-1;
     const isView=isRec&&s.mode==='view';
-    let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:'',stat:'',mob:'',mail:'',hasBanner:false,banner:'',banBg:'',banFg:'',facts:[],day:'',today:[],legend:[]};
+    let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:'',stat:'',mob:'',mail:'',hasBanner:false,banner:'',banBg:'',banFg:'',facts:[],day:'',today:[],legend:[],code:'',sub:'',today0:{v:'',bg:'',fg:''}};
     if(isView){const vt=Math.min(s.vt,VT.length-1),cur=VT[vt],subs=cur[1],vs=Math.min(s.vs,subs.length-1),sb=subs[vs];
       const raw=typeof sb[2]==='function'?sb[2](v):sb[2];
       vw={tabs:VT.map((t,i)=>{const on=i===vt;return{label:T[t[0]],sel:on?'true':'false',fg:on?'var(--foreground)':'var(--muted-foreground)',fw:on?600:500,bd:on?'var(--primary)':'transparent',go:()=>this.setState({vt:i,vs:0,about:false})};}),
@@ -545,7 +545,7 @@ class Component extends DCLogic {
         mob:filled(v.mobile)?'••• ••• '+String(v.mobile).replace(/\D/g,'').slice(-4):'—',mail:dash(v.email),
         hasBanner:comp.tone!=='good',banner:'Certificates: '+comp.l,banBg:comp.tone==='bad'?'oklch(0.96 0.03 27)':'oklch(0.96 0.05 85)',banFg:comp.tone==='bad'?'oklch(0.45 0.18 27)':'oklch(0.40 0.10 60)',
         facts:[['Department',dash(v.dept)],['Portal role',dash(v.role)],['Teaching',dash(v.teaching)],['Joined',fmtD(v.doj)],['School location',dash(v.loc)],['Shift',dash(v.shift)]].map(([k,x])=>({k,v:x})),
-        day:(()=>{const d=new Date();return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+', '+fmt(d);})(),
+        code:v.code||'—',sub:[v.desig,v.etype,v.reports?'Reports to '+v.reports:''].filter(Boolean).join(' · '),today0:v.status==='Inactive'?{v:'Inactive',bg:MUT[0],fg:MUT[1]}:{v:'Present · in 8:02',bg:GRN[0],fg:GRN[1]},day:(()=>{const d=new Date();return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+', '+fmt(d);})(),
         today:[['Attendance',v.status==='Inactive'?'NOT WORKING':'PRESENT · in 8:02',v.status==='Inactive'?MUT:GRN],['Schedule today',(isT(v)&&v.ctof?v.ctof+' · ':'')+(v.shift||'Not set'),BLU],['Certificates',comp.l,TONE[comp.tone]]].map(([k,x,c])=>({k,v:x,bg:c[0],fg:c[1]})),
         legend:'EOAH'.split('').map(r=>({l:r,t:ROLEN[r]})),
         editSec:()=>{const sec=sb[5];this.setState(z=>({mode:'edit',step:vt,tried:{},open:{...z.open,[sec]:true}}));this.scrollTo('stf-sec-'+sec);}};}
