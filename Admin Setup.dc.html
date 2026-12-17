@@ -6029,12 +6029,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
         <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Session name *<input value="{{ sessF.name }}" onChange="{{ setSessName }}" placeholder="e.g. 2027-2028" style="height:36px;border-radius:8px;padding:0 10px;font-size:14px;background:var(--card);font-variant-numeric:tabular-nums;border:1px solid {{ sessNBd }}"><sc-if value="{{ sessNErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Enter a session name</span></sc-if></label>
         <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Abbreviation *<input value="{{ sessF.abbr }}" onChange="{{ setSessAbbr }}" placeholder="e.g. 2027" style="height:36px;border-radius:8px;padding:0 10px;font-size:14px;background:var(--card);font-variant-numeric:tabular-nums;border:1px solid {{ sessABd }}"><sc-if value="{{ sessAErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--destructive)">Enter an abbreviation</span></sc-if></label>
       </div>
-      <sc-if value="{{ sessIsNew }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;flex-direction:column;gap:2px;border:1px solid var(--border);border-radius:10px;padding:6px">
-          <div style="padding:6px 8px 4px;font-size:12px;font-weight:500;color:var(--muted-foreground)">Copy from active session</div>
-          <sc-for list="{{ sessCopy }}" as="c" hint-placeholder-count="8"><label style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:6px;font-size:14px;cursor:pointer" style-hover="background:var(--muted)"><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.tog }}" style="width:16px;height:16px;margin:0;accent-color:var(--primary)">{{ c.l }}</label></sc-for>
-        </div>
-      </sc-if>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--border);background:var(--muted)"><button onClick="{{ closeSess }}" style="height:36px;padding:0 14px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:14px;cursor:pointer">Close</button><button onClick="{{ saveSess }}" style="height:36px;padding:0 16px;border-radius:8px;background:var(--primary);color:var(--sidebar);border:0;font-size:14px;font-weight:500;cursor:pointer">Save</button></div>
   </div></div>
@@ -15123,10 +15117,9 @@ const visT=r=>[...(r.roles.length?[{t:r.roles.length+' Role(s)',go:()=>this.setS
     const dx=s.sessions.find(x=>x.id===s.sessDel);
     const bd=e=>e?'var(--destructive)':'var(--border)';
     return {sessRows,sessCount:s.sessions.length,hasSessDlg:s.sessDlg!==null,sessIsNew:isNew,sessDlgT:isNew?'Add session':'Edit session',sessF:f,
-      sessCopy:COPY.map((l,i)=>({l,on:f.copy.includes(i),tog:()=>this.setState({sessF:{...f,copy:f.copy.includes(i)?f.copy.filter(z=>z!==i):[...f.copy,i]}})})),
       setSessName:setF('name'),setSessAbbr:setF('abbr'),setSessStart:setF('start'),setSessEnd:setF('end'),
       sessNErr:eN,sessAErr:eA,sessSErr:eS,sessEErr:eE,sessNBd:bd(eN),sessABd:bd(eA),sessSBd:bd(eS),sessEBd:bd(eE),
-      newSess:()=>this.setState({sessDlg:'new',sessTried:false,sessF:{name:'',abbr:'',start:'2026-09-26',end:'2026-09-25',copy:COPY.map((_,i)=>i)}}),
+      newSess:()=>this.setState({sessDlg:'new',sessTried:false,sessF:{name:'',abbr:'',start:'2026-09-26',end:'2026-09-25',copy:[]}}),
       closeSess:()=>this.setState({sessDlg:null}),
       saveSess:()=>{if(!f.name.trim()||!f.abbr.trim()||!re.test(f.start)||!re.test(f.end)){this.setState({sessTried:true});return;}
         let list=s.sessions,id=s.sessDlg;const rec={name:f.name.trim(),year:f.start.slice(0,4),abbr:f.abbr.trim(),start:f.start,end:f.end};
