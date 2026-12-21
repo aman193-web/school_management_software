@@ -32,6 +32,22 @@
     {
       "source": "/parent/",
       "destination": "/parent/index.html"
+    },
+    {
+      "source": "/parent-v2",
+      "destination": "/parent-v2/index.html"
+    },
+    {
+      "source": "/parent-v2/",
+      "destination": "/parent-v2/index.html"
+    },
+    {
+      "source": "/parentv2",
+      "destination": "/parent-v2/index.html"
+    },
+    {
+      "source": "/parentv2/",
+      "destination": "/parent-v2/index.html"
     }
   ]
 }
