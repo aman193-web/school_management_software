@@ -3694,10 +3694,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
     </nav>
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
 
-      <section id="csn-details" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">1</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Class details</h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Name the class and choose its wing. The wing groups classes on the overview.</span></div></div></div>
-        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 120px;gap:12px;padding:16px 20px 18px" class="cs-detgrid">
+      <section id="csn-details" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">1</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Class details</h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Name the class and set its display order.</span></div></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:12px;padding:16px 20px 18px" class="cs-detgrid">
           <label class="cs-lbl"><span>Class name <span style="color:var(--destructive)">*</span></span><input class="cs-in" value="{{ csN.f.name }}" onChange="{{ csN.setName }}" placeholder="e.g. Grade 7" autocomplete="off" style="border-color:{{ csN.nameBd }}"><sc-if value="{{ csN.hasNameErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:12px;font-weight:400;color:var(--destructive)">{{ csN.nameErr }}</span></sc-if></label>
-          <label class="cs-lbl"><span>Wing <span style="color:var(--destructive)">*</span></span><span class="cs-sel"><select value="{{ csN.f.wing }}" onChange="{{ csN.setWing }}"><sc-for list="{{ csN.wingOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><sc-if value="{{ csN.wingHint }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:400;color:var(--muted-foreground)">Suggested from the class name</span></sc-if></label>
           <label class="cs-lbl"><span>Display order <span style="color:var(--destructive)">*</span></span><input class="cs-in" value="{{ csN.f.order }}" onChange="{{ csN.setOrder }}" inputmode="numeric"></label>
         </div></section>
 
@@ -3717,28 +3716,27 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
         <sc-if value="{{ csN.hasSecErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:10px 20px;border-top:1px solid var(--border);font-size:13px;color:var(--destructive)">{{ csN.secErr }}</div></sc-if>
       </section>
 
-      <section id="csn-subjects" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">3</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Subjects <span style="color:var(--destructive)">*</span></h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Choose one way to add subjects. Periods per week can be changed in the next step.</span></div></div></div>
+      <section id="csn-subjects" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">3</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Subjects <span style="color:var(--destructive)">*</span></h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Choose one way to add subjects.</span></div></div></div>
         <div style="padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px">
           <div role="radiogroup" aria-label="How to add subjects" class="cs-srcrow" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch">
-            <label style="display:flex;gap:10px;align-items:flex-start;padding:14px;cursor:pointer;border:1.5px solid {{ csN.copyBd }};border-radius:12px;background:{{ csN.copyBg }};height:100%;box-sizing:border-box"><input type="radio" name="csn-src" checked="{{ csN.isCopy }}" onChange="{{ csN.pickCopy }}" style="width:16px;height:16px;margin:2px 0 0;accent-color:var(--primary);flex:none"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px;font-weight:600">Copy from a class</b><span style="font-size:12px;color:var(--muted-foreground)">Subjects and periods per week come along. Teachers can come too.</span></span></label>
+            <label style="display:flex;gap:10px;align-items:flex-start;padding:14px;cursor:pointer;border:1.5px solid {{ csN.copyBd }};border-radius:12px;background:{{ csN.copyBg }};height:100%;box-sizing:border-box"><input type="radio" name="csn-src" checked="{{ csN.isCopy }}" onChange="{{ csN.pickCopy }}" style="width:16px;height:16px;margin:2px 0 0;accent-color:var(--primary);flex:none"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px;font-weight:600">Copy from a class</b><span style="font-size:12px;color:var(--muted-foreground)">Subjects come along. Teachers can come too.</span></span></label>
             <span class="cs-or" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;color:var(--muted-foreground)"><i style="width:1px;flex:1;background:var(--border)"></i>or<i style="width:1px;flex:1;background:var(--border)"></i></span>
             <label style="display:flex;gap:10px;align-items:flex-start;padding:14px;cursor:pointer;border:1.5px solid {{ csN.pickBd }};border-radius:12px;background:{{ csN.pickBg }};height:100%;box-sizing:border-box"><input type="radio" name="csn-src" checked="{{ csN.isPick }}" onChange="{{ csN.pickMaster }}" style="width:16px;height:16px;margin:2px 0 0;accent-color:var(--primary);flex:none"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px;font-weight:600">Pick from subject master</b><span style="font-size:12px;color:var(--muted-foreground)">Choose each subject from the subject master.</span></span></label>
           </div>
           <sc-if value="{{ csN.isCopy }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px">
               <label class="cs-lbl" style="max-width:380px"><span>Class to copy from</span><span class="cs-sel"><select value="{{ csN.f.from }}" onChange="{{ csN.setFrom }}"><sc-for list="{{ csN.fromOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></label>
-              <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;align-self:flex-start"><input type="checkbox" checked="{{ csN.copyT }}" onChange="{{ csN.togCopyT }}" style="width:16px;height:16px;margin:0;accent-color:var(--primary)">Also copy subject teachers (only those with free periods)</label>
-              <sc-if value="{{ csN.hasFrom }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ csN.fromSubs }}" as="o" hint-placeholder-count="8"><span style="height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);display:inline-flex;align-items:center;gap:6px;font-size:13px">{{ o.l }}<span style="font-size:12px;color:var(--muted-foreground)">{{ o.p }}</span></span></sc-for></div></sc-if>
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;align-self:flex-start"><input type="checkbox" checked="{{ csN.copyT }}" onChange="{{ csN.togCopyT }}" style="width:16px;height:16px;margin:0;accent-color:var(--primary)">Also copy subject teachers</label>
+              <sc-if value="{{ csN.hasFrom }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ csN.fromSubs }}" as="o" hint-placeholder-count="8"><span style="height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);display:inline-flex;align-items:center;gap:6px;font-size:13px">{{ o.l }}</span></sc-for></div></sc-if>
             </div></sc-if>
           <sc-if value="{{ csN.isPick }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><label class="cs-lbl" style="flex:0 1 380px"><span>Subjects <span style="color:var(--destructive)">*</span> <span style="font-weight:400;color:var(--muted-foreground)">· {{ csN.pick.cnt }}</span></span><span style="position:relative;display:block"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.5;pointer-events:none"><input class="cs-in" value="{{ csN.pick.q }}" onChange="{{ csN.pick.setQ }}" placeholder="Search the subject master" aria-label="Search subjects" style="padding-left:34px"></span></label><span style="display:flex;gap:14px"><button type="button" class="cs-link" onClick="{{ csN.pick.all }}" style="font-size:13px">Select all</button><button type="button" class="cs-link" onClick="{{ csN.pick.clear }}" style="font-size:13px;color:var(--muted-foreground)">Clear</button></span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ csN.pick.items }}" as="o" hint-placeholder-count="10"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.tog }}" style="height:32px;padding:0 12px 0 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font:inherit;font-size:13px;font-weight:{{ o.fw }};cursor:pointer;display:inline-flex;align-items:center;gap:6px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/{{ o.ic }}.svg" alt="" style="width:14px;height:14px;opacity:.7">{{ o.l }}</button></sc-for></div><sc-if value="{{ csN.pick.none }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted-foreground)">No subject matches your search. Add it in the Subject master tab.</span></sc-if></div></sc-if>
         </div></section>
 
-      <section id="csn-teachers" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">4</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Subject teachers <span style="font-size:12px;font-weight:500;color:var(--muted-foreground)">· optional now</span></h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Each list shows only the teachers of that subject, with the periods per week they already teach (out of 36). Teachers without enough free periods are greyed out.</span></div></div><button type="button" class="cs-btn" onClick="{{ csN.fillAll }}">Fill empty cells from first section</button></div>
+      <section id="csn-teachers" style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden;scroll-margin-top:84px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:10px;align-items:flex-start;flex:1 1 300px;min-width:0"><span style="width:24px;height:24px;border-radius:999px;background:var(--primary);color:var(--sidebar);font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;margin-top:1px">4</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h2 style="margin:0;font-size:15px;line-height:22px;font-weight:600">Subject teachers <span style="font-size:12px;font-weight:500;color:var(--muted-foreground)">· optional now</span></h2><span style="font-size:13px;color:var(--muted-foreground);text-wrap:pretty">Each list shows only the teachers of that subject.</span></div></div><button type="button" class="cs-btn" onClick="{{ csN.fillAll }}">Fill empty cells from first section</button></div>
         <div style="overflow-x:auto"><div role="table" aria-label="Subject teachers" style="min-width:{{ csN.gmin }}">
-          <div role="row" class="cs-th" style="display:grid;grid-template-columns:{{ csN.gcols }};column-gap:12px;padding:0 20px;min-height:40px;align-items:center;background:var(--muted)"><span role="columnheader">Subject</span><span role="columnheader" style="white-space:nowrap">Periods per week <span style="color:var(--destructive)">*</span></span><sc-for list="{{ csN.cols }}" as="c" hint-placeholder-count="2"><span role="columnheader">{{ c.l }}</span></sc-for><span></span></div>
+          <div role="row" class="cs-th" style="display:grid;grid-template-columns:{{ csN.gcols }};column-gap:12px;padding:0 20px;min-height:40px;align-items:center;background:var(--muted)"><span role="columnheader">Subject</span><sc-for list="{{ csN.cols }}" as="c" hint-placeholder-count="2"><span role="columnheader">{{ c.l }}</span></sc-for><span></span></div>
           <sc-for list="{{ csN.subs }}" as="r" hint-placeholder-count="4"><div role="row" style="display:grid;grid-template-columns:{{ csN.gcols }};column-gap:12px;padding:10px 20px;min-height:52px;align-items:center;border-top:1px solid var(--border)">
-            <span role="cell" style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600">{{ r.name }}</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><span style="font-family:'Geist Mono',monospace">{{ r.code }}</span></span><sc-if value="{{ r.hasSame }}" hint-placeholder-val="{{ false }}"><button type="button" class="cs-link" onClick="{{ r.same }}">Same for all sections</button></sc-if></span>
-            <span role="cell"><input class="cs-in" value="{{ r.periods }}" onChange="{{ r.setP }}" inputmode="numeric" aria-label="{{ r.pLbl }}" style="width:72px;text-align:center;border-color:{{ r.pBd }}"></span>
-            <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><span role="cell" style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="cs-sel"><select value="{{ c.v }}" onChange="{{ c.set }}" aria-label="{{ c.lbl }}" style="border:{{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}"><sc-for list="{{ c.opts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}" disabled="{{ o.dis }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><sc-if value="{{ c.hasCap }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;line-height:14px;color:{{ c.capFg }}">{{ c.cap }}</span></sc-if></span></sc-for>
+            <span role="cell" style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:14px;font-weight:600">{{ r.name }}</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><span style="font-family:'Geist Mono',monospace">{{ r.code }}</span></span></span>
+            <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><span role="cell" style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="cs-sel"><select value="{{ c.v }}" onChange="{{ c.set }}" aria-label="{{ c.lbl }}" style="border:{{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}"><sc-for list="{{ c.opts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span></sc-for>
             <span role="cell"><button type="button" class="cs-ic" onClick="{{ r.del }}" aria-label="{{ r.delL }}" title="Remove subject"><img src="https://unpkg.com/lucide-static@0.460.0/icons/trash-2.svg" alt=""></button></span>
           </div></sc-for>
           <sc-if value="{{ csN.noSubs }}" hint-placeholder-val="{{ false }}"><div style="padding:28px 20px;text-align:center;font-size:14px;color:var(--muted-foreground);border-top:1px solid var(--border)">Add subjects in step 3 to assign their teachers here.</div></sc-if>
@@ -3751,8 +3749,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
   </sc-if>
   <sc-if value="{{ csIsView }}" hint-placeholder-val="{{ false }}">
   <div><button type="button" class="cs-link" onClick="{{ csV.back }}" style="font-size:13px;display:inline-flex;align-items:center;gap:6px"><img src="https://unpkg.com/lucide-static@0.460.0/icons/arrow-left.svg" alt="" style="width:14px;height:14px;opacity:.8">All classes</button></div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">{{ csV.name }}</h1><span class="cs-chip" style="background:var(--muted);color:var(--foreground)">{{ csV.wing }}</span><span class="cs-chip" style="background:{{ csV.stBg }};color:{{ csV.stFg }}">{{ csV.stL }}</span></div><div style="color:var(--muted-foreground)">{{ csV.meta }}</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cs-btn" onClick="{{ csV.copySubs }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/copy.svg" alt="">Copy subjects to another class</button><button type="button" class="cs-btn d" onClick="{{ csV.del }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/trash-2.svg" alt="">Delete class</button><button type="button" class="cs-btn p" onClick="{{ csV.edit }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/pencil.svg" alt="">Edit class</button></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">{{ csV.name }}</h1><span class="cs-chip" style="background:{{ csV.stBg }};color:{{ csV.stFg }}">{{ csV.stL }}</span></div><div style="color:var(--muted-foreground)">{{ csV.meta }}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cs-btn" onClick="{{ csV.copySubs }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/copy.svg" alt="">Copy subjects to another class</button><button type="button" class="cs-btn p" onClick="{{ csV.edit }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/pencil.svg" alt="">Edit class</button></div></div>
   <div class="ds-tabs" role="tablist" aria-label="Class details"><sc-for list="{{ csV.tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
   </sc-if>
   <sc-if value="{{ csIsCls }}" hint-placeholder-val="{{ true }}">
@@ -3760,7 +3758,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cs-btn" onClick="{{ csO.copyYear }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/copy.svg" alt="">Copy setup from 2025–26</button><button type="button" class="cs-btn p" onClick="{{ csO.addClass }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="">Add class</button></div></div>
   </sc-if>
   <sc-if value="{{ csIsSubs }}" hint-placeholder-val="{{ false }}">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Classes &amp; subjects</h1><div style="color:var(--muted-foreground);text-wrap:pretty">The subject master: where each subject is taught and how it’s examined. Set periods per week from the Classes tab.</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:0"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Classes &amp; subjects</h1><div style="color:var(--muted-foreground);text-wrap:pretty">The subject master: where each subject is taught and how it’s examined.</div></div>
     <button type="button" class="cs-btn p" onClick="{{ csM.add }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/plus.svg" alt="">Add subject</button></div>
   </sc-if>
   <sc-if value="{{ csShowTabs }}" hint-placeholder-val="{{ true }}"><div class="ds-tabs" role="tablist" aria-label="Classes and subjects"><sc-for list="{{ csTabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" class="ds-tab" aria-selected="{{ t.sel }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div></sc-if>
@@ -3769,13 +3767,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
   <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;padding:12px 16px;border-bottom:1px solid var(--border)">
       <label class="cs-lbl" style="flex:1 1 260px;max-width:340px;font-size:12px;color:var(--muted-foreground)">Search<span style="position:relative;display:block"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.5;pointer-events:none"><input class="cs-in" value="{{ csO.q }}" onChange="{{ csO.setQ }}" placeholder="Class or teacher name" style="padding-left:34px"></span></label>
-      <label class="cs-lbl" style="flex:0 1 200px;font-size:12px;color:var(--muted-foreground)">Wing<span class="cs-sel"><select value="{{ csO.wing }}" onChange="{{ csO.setWing }}"><sc-for list="{{ csO.wings }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></label>
       <button type="button" role="switch" aria-checked="{{ csO.inc }}" onClick="{{ csO.togInc }}" style="height:36px;border:0;background:none;padding:0 4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:var(--foreground)"><span style="width:36px;height:20px;border-radius:999px;background:{{ csO.incBg }};position:relative;flex:none;transition:background .15s"><span style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transform:{{ csO.incX }};transition:transform .15s"></span></span>Show only incomplete</button>
     </div>
     <div style="overflow-x:auto"><div role="table" aria-label="Classes" style="min-width:980px">
       <div role="row" class="cs-th" style="display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) minmax(230px,1.8fr) 80px minmax(160px,1.1fr) 120px 32px;column-gap:16px;padding:0 16px;min-height:40px;align-items:center;background:var(--muted)"><span role="columnheader">Class</span><span role="columnheader">Sections</span><span role="columnheader">Homeroom teachers</span><span role="columnheader">Subjects</span><span role="columnheader">Subject teachers</span><span role="columnheader">Status</span><span></span></div>
       <sc-for list="{{ csO.rows }}" as="r" hint-placeholder-count="8"><div role="row" class="cs-row" onClick="{{ r.open }}" style="display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) minmax(230px,1.8fr) 80px minmax(160px,1.1fr) 120px 32px;column-gap:16px;padding:10px 16px;min-height:52px;align-items:center;border-top:1px solid var(--border);cursor:pointer;font-size:14px">
-        <span role="cell" style="display:flex;flex-direction:column;gap:2px;min-width:0"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.openL }}" style="border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--foreground);cursor:pointer;text-align:left">{{ r.name }}</button><span style="font-size:12px;color:var(--muted-foreground)">{{ r.wing }}</span></span>
+        <span role="cell" style="display:flex;flex-direction:column;gap:2px;min-width:0"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.openL }}" style="border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--foreground);cursor:pointer;text-align:left">{{ r.name }}</button></span>
         <span role="cell">{{ r.secs }}</span>
         <span role="cell" style="display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0"><sc-for list="{{ r.homes }}" as="h" hint-placeholder-count="2"><span style="color:{{ h.fg }};font-weight:{{ h.fw }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-weight:600;color:var(--muted-foreground)">{{ h.n }}</b> · {{ h.t }}</span></sc-for></span>
         <span role="cell" style="font-variant-numeric:tabular-nums">{{ r.nSub }}</span>
@@ -3783,7 +3780,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
         <span role="cell"><span class="cs-chip" style="background:{{ r.stBg }};color:{{ r.stFg }}">{{ r.stL }}</span></span>
         <span role="cell" style="display:grid;place-items:center"><img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-right.svg" alt="" style="width:16px;height:16px;opacity:.5"></span>
       </div></sc-for>
-      <sc-if value="{{ csO.none }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 16px;text-align:center;color:var(--muted-foreground);font-size:14px;border-top:1px solid var(--border)">No classes match. Try another search or wing.</div></sc-if>
+      <sc-if value="{{ csO.none }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 16px;text-align:center;color:var(--muted-foreground);font-size:14px;border-top:1px solid var(--border)">No classes match. Try another search or filter.</div></sc-if>
     </div></div>
     <div style="padding:12px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted-foreground)">{{ csO.foot }} · Subjects come from the subject master. Exam rules stay in Examination setup.</div>
   </section>
@@ -3809,11 +3806,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ring);outline-of
   </sc-if>
   <sc-if value="{{ csV.isSub }}" hint-placeholder-val="{{ false }}">
   <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden"><div style="overflow-x:auto"><div role="table" aria-label="Subjects and subject teachers" style="min-width:{{ csV.gmin }}">
-    <div role="row" class="cs-th" style="display:grid;grid-template-columns:{{ csV.gcols }};column-gap:16px;padding:0 20px;align-items:center;min-height:40px;background:var(--muted)"><span role="columnheader">Subject</span><span role="columnheader">Periods per week</span><sc-for list="{{ csV.cols }}" as="c" hint-placeholder-count="2"><span role="columnheader">{{ c.l }}</span></sc-for></div>
+    <div role="row" class="cs-th" style="display:grid;grid-template-columns:{{ csV.gcols }};column-gap:16px;padding:0 20px;align-items:center;min-height:40px;background:var(--muted)"><span role="columnheader">Subject</span><sc-for list="{{ csV.cols }}" as="c" hint-placeholder-count="2"><span role="columnheader">{{ c.l }}</span></sc-for></div>
     <sc-for list="{{ csV.subs }}" as="r" hint-placeholder-count="6"><div role="row" style="display:grid;grid-template-columns:{{ csV.gcols }};column-gap:16px;padding:10px 20px;align-items:center;min-height:52px;border-top:1px solid var(--border);font-size:14px">
       <span role="cell" style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-weight:600">{{ r.name }}</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted-foreground)"><span style="font-family:'Geist Mono',monospace">{{ r.code }}</span></span></span>
-      <span role="cell" style="color:var(--muted-foreground)">{{ r.p }}</span>
-      <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><span role="cell" style="display:flex;flex-direction:column;gap:2px;min-width:0"><sc-if value="{{ c.isTxt }}" hint-placeholder-val="{{ true }}"><span style="color:{{ c.fg }};font-weight:{{ c.fw }}">{{ c.t }}</span></sc-if><sc-if value="{{ c.isChip }}" hint-placeholder-val="{{ false }}"><span class="cs-chip" style="align-self:flex-start;background:oklch(0.96 0.05 85);color:oklch(0.45 0.10 60)">{{ c.t }}</span></sc-if><sc-if value="{{ c.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:{{ c.subFg }}">{{ c.sub }}</span></sc-if></span></sc-for>
+      <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><span role="cell" style="display:flex;flex-direction:column;gap:2px;min-width:0"><sc-if value="{{ c.isTxt }}" hint-placeholder-val="{{ true }}"><span style="color:{{ c.fg }};font-weight:{{ c.fw }}">{{ c.t }}</span></sc-if><sc-if value="{{ c.isChip }}" hint-placeholder-val="{{ false }}"><span class="cs-chip" style="align-self:flex-start;background:oklch(0.96 0.05 85);color:oklch(0.45 0.10 60)">{{ c.t }}</span></sc-if></span></sc-for>
     </div></sc-for>
     <sc-if value="{{ csV.noSubs }}" hint-placeholder-val="{{ false }}"><div style="padding:32px 16px;text-align:center;color:var(--muted-foreground);font-size:14px;border-top:1px solid var(--border)">No subjects yet. Use Edit class to add them.</div></sc-if>
   </div></div></section>
@@ -6677,8 +6673,6 @@ const STAFF0=[
 const CS_T=['Anita Verma','Rajiv Sharma','Gurpreet Singh','Neha Kapoor','Harpreet Kaur','Simran Gill','Kavita Joshi','Pooja Arora','Rohit Malhotra','Manjit Dhillon','Sunil Bedi','Ritu Chawla','Amandeep Sandhu','Kiran Bedi','Deepak Mehta','Jaspreet Randhawa','Meenakshi Iyer','Vikram Sethi','Navneet Grewal','Alka Saini','Tarun Khanna','Sonia Bajwa','Parminder Kang','Ishita Rao','Arjun Nair','Baljit Sidhu','Charu Malik','Dinesh Pathak','Esha Batra','Farhan Qureshi','Geeta Menon','Hardeep Virk','Inder Mann','Jyoti Saxena','Karan Ahuja','Lata Pillai','Mohit Bansal','Nisha Thakur','Omkar Desai','Preeti Lamba'].map((n,i)=>({id:'t'+i,name:n}));
 const CS_TN=Object.fromEntries(CS_T.map(t=>[t.id,t.name]));
 const CS_M0=[['ENG','English Language Arts','Core',6],['MATH','Mathematics','Core',7],['EVS','Environmental Studies','Core',5],['SCI','Science','Core',6],['SST','Social Studies','Core',5],['HIN','Hindi','Core',4],['PUN','Punjabi','Core',4],['CS','Computer Science','Core',2],['ART','Arts','Co-scholastic',2],['MUS','Music','Co-scholastic',1],['HLTH','Health & PE','Co-scholastic',3],['FRE','French','Elective',3],['PHY','Physics','Core',6],['CHEM','Chemistry','Core',6],['BIO','Biology','Core',6],['ACC','Accountancy','Core',6],['BST','Business Studies','Core',6],['ECO','Economics','Core',6]].map(([code,name,type,p])=>({id:code,code,name,type,p,abbr:'',mode:type==='Co-scholastic'?'comment':'graded',final:type==='Core',split:false,active:true}));
-const CS_WINGS=['Pre-primary','Primary','Middle','Secondary','Senior secondary'];
-const CS_LIMIT=36;
 /* Which teachers can teach each subject (used to filter the subject-teacher lists). */
 const CS_POOLS={ENG:[0,3,12,22,30,36],MATH:[1,10,15,24,31,37],EVS:[6,27,38],SCI:[9,7,17,26],SST:[2,18,28],HIN:[6,19,29,39],PUN:[4,20,34],CS:[8,21],ART:[5,25],MUS:[25],HLTH:[11,13,32],FRE:[14],PHY:[9],CHEM:[17],BIO:[7],ACC:[23],BST:[16],ECO:[35]};
 const CS_QUAL=(()=>{const X={ENG:[33,16],MATH:[26,35,28,27],SST:[33],HIN:[27,28],PUN:[18],FRE:[33],MUS:[5],PHY:[26],CHEM:[9],BIO:[17],ACC:[16],BST:[23],ECO:[2],CS:[36],EVS:[3],HLTH:[24,14]};return Object.fromEntries(Object.entries(CS_POOLS).map(([k,v])=>[k,[...new Set([...v,...(X[k]||[])])].map(n=>'t'+n)]));})();
@@ -6694,7 +6688,7 @@ function CS_SEED(){
       if(w===4){const sci=['PHY','CHEM','BIO'],com=['ACC','BST','ECO'];if((si===0&&com.includes(code))||(si===1&&sci.includes(code))){t[x.id]='-';return;}}
       const pool=pools[code].map(n=>'t'+n);const best=pool.reduce((a,b)=>(ld[b]||0)<(ld[a]||0)?b:a);t[x.id]=best;ld[best]=(ld[best]||0)+MS[code].p;});
       return{sid:code,periods:MS[code].p,t};});
-    return{id,name,wing:CS_WINGS[w],order:ci+1,sections,subjects};});
+    return{id,name,order:ci+1,sections,subjects};});
   const g5=d.find(c=>c.id==='grade-5');g5.sections[1].home='';g5.subjects[2].t[g5.sections[1].id]='';g5.subjects[5].t[g5.sections[0].id]='';
   const g6=d.find(c=>c.id==='grade-6');['SCI','PUN','FRE'].forEach(code=>{g6.subjects.find(x=>x.sid===code).t[g6.sections[2].id]='';});
   const g11=d.find(c=>c.id==='grade-11');g11.subjects.find(x=>x.sid==='ECO').t[g11.sections[1].id]='';g11.subjects.find(x=>x.sid==='CS').t[g11.sections[1].id]='';
@@ -9239,7 +9233,7 @@ class Component extends DCLogic {
   csVals(s){
     const M=s.csSubs||CS_M0,MS=Object.fromEntries(M.map(x=>[x.id,x]));
     const data=s.csData||this._csD||(this._csD=CS_SEED());
-    const U={q:'',wing:'All',inc:false,...(s.csUi||{})};
+    const U={q:'',inc:false,...(s.csUi||{})};
     const tab=s.csTab==='subjects'?'subjects':'classes';
     const V=!s.csNew&&s.csView?data.find(c=>c.id===s.csView)||null:null;
     const clone=o=>JSON.parse(JSON.stringify(o)),pl=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -9248,8 +9242,7 @@ class Component extends DCLogic {
     const saved=id=>data.find(c=>c.id===id);
     const stats=c=>{let need=0,done=0;c.subjects.forEach(su=>c.sections.forEach(x=>{const v=su.t[x.id];if(v==='-')return;need++;if(v)done++;}));const hm=c.sections.filter(x=>!x.home).length;return{need,done,hm,fix:need-done+hm};};
     const NW=s.csNew||null;
-    const loadOf=list=>{const o={};list.forEach(c=>c.subjects.forEach(su=>Object.values(su.t).forEach(t=>{if(t&&t!=='-')o[t]=(o[t]||0)+(+su.periods||0);})));return o;};
-    const BASE=data.filter(c=>!NW||c.id!==NW.editId),LB=loadOf(BASE),L=loadOf(NW?[...BASE,NW]:BASE);
+    const BASE=data.filter(c=>!NW||c.id!==NW.editId);
     const short=c=>{const m=c.name.match(/\d+/);return m?m[0]:c.name.slice(0,3);};
     const secL=(c,x)=>x.name.length>2?x.name:/\d/.test(c.name)?short(c)+'-'+x.name:c.name+' '+x.name;
     const TS=[...CS_T].sort((a,b)=>a.name.localeCompare(b.name));
@@ -9259,40 +9252,33 @@ class Component extends DCLogic {
     const hOpts=(blank,own,cur,taken)=>[{v:'',l:blank},...TS.filter(t=>t.id===cur||(!(HM[t.id]&&HM[t.id].id!==own)&&!(taken&&taken.has(t.id)))).map(t=>({v:t.id,l:t.name}))];
     // Co-homeroom: anyone except the section's own homeroom teacher
     const coOpts=home=>[{v:'',l:'None'},...TS.filter(t=>t.id!==home).map(t=>({v:t.id,l:t.name}))];
-    // Subject teacher: only teachers of that subject, with their weekly load; teachers who can't fit the subject's periods are disabled
-    const PW=n=>n+' period'+(n===1?'':'s')+' per week';
-    const qOpts=(sid,periods,cur)=>{const q=CS_QUAL[sid]||[],p=+periods||0,nm=(MS[sid]||{name:sid}).name,set=new Set(q.length?q:CS_T.map(t=>t.id));if(cur&&cur!=='-')set.add(cur);
-      const list=[...set].map(id=>{const ld=L[id]||0,dis=id!==cur&&ld+p>CS_LIMIT;return{id,n:CS_TN[id]||id,ld,dis,ok:!q.length||q.includes(id)};}).sort((a,b)=>(a.dis-b.dis)||(b.ok-a.ok)||(a.ld-b.ld)||a.n.localeCompare(b.n));
-      return[{v:'',l:'Assign teacher',dis:false},{v:'-',l:'Not taught in this section',dis:false},...list.map(t=>({v:t.id,dis:t.dis,l:t.n+' ('+t.ld+'/'+CS_LIMIT+')'+(t.dis?(CS_LIMIT-t.ld>0?' · only '+(CS_LIMIT-t.ld)+' free, needs '+p:' · no free periods'):'')+(t.ok?'':' · not a '+nm+' teacher')}))];};
-    const capOf=v=>{if(!v||v==='-')return{hasCap:false,cap:'',capFg:''};const ld=L[v]||0,f=CS_LIMIT-ld;return{hasCap:true,cap:ld+' of '+CS_LIMIT+' periods per week'+(f<0?' · '+(-f)+' over':f===0?' · full':' · '+f+' free'),capFg:f<0?'var(--destructive)':'var(--muted-foreground)'};};
-    const noFit=(sid,p)=>{const q=CS_QUAL[sid]||[];return !(q.length?q:CS_T.map(t=>t.id)).some(id=>(L[id]||0)+(+p||0)<=CS_LIMIT);};
-    const capCell=(v,sid,p)=>!v&&noFit(sid,p)?{hasCap:true,cap:'No '+(MS[sid]||{name:sid}).name+' teacher has '+(+p||0)+' free periods',capFg:'oklch(0.45 0.10 60)'}:capOf(v);
-    const fits=(t,p,extra)=>(L[t]||0)+(extra[t]||0)+(+p||0)<=CS_LIMIT;
+    // Subject teacher: only teachers of that subject, by name (the current pick always stays listed)
+    const qOpts=(sid,cur)=>{const q=CS_QUAL[sid]||[],nm=(MS[sid]||{name:sid}).name,set=new Set(q.length?q:CS_T.map(t=>t.id));if(cur&&cur!=='-')set.add(cur);
+      const list=[...set].map(id=>({id,n:CS_TN[id]||id,ok:!q.length||q.includes(id)})).sort((a,b)=>(b.ok-a.ok)||a.n.localeCompare(b.n));
+      return[{v:'',l:'Assign teacher'},{v:'-',l:'Not taught in this section'},...list.map(t=>({v:t.id,l:t.n+(t.ok?'':' · not a '+nm+' teacher')}))];};
     const AMB=['oklch(0.96 0.05 85)','oklch(0.45 0.10 60)'],OK=['var(--success-soft)','var(--success-ink)'];
-    const TYC={Core:['var(--info-soft)','var(--info-ink)'],'Co-scholastic':['oklch(0.96 0.04 300)','oklch(0.48 0.14 300)'],Elective:['oklch(0.96 0.04 200)','oklch(0.45 0.1 210)']};
-    const ty=t=>{const c=TYC[t]||['var(--muted)','var(--foreground)'];return{type:t,tbg:c[0],tfg:c[1]};};
     const stChip=st=>{const c=st.fix?AMB:OK;return{stL:st.fix?st.fix+' to fix':'Complete',stBg:c[0],stFg:c[1]};};
     const dlg=o=>this.setState({csDlg:o});
     const view=id=>{this.setState({csView:id||null,csVTab:'overview',csNew:null,csDlg:null});top();};
-    const core=n=>JSON.stringify([n.name,n.wing,String(n.order),n.secs,n.subjects.map(su=>[su.sid,String(su.periods),su.t])]);
-    const openEdit=c=>{const n={editId:c.id,origName:c.name,name:c.name,wing:c.wing,order:String(c.order),wingSet:true,orderSet:true,src:'pick',from:'',copyT:true,
+    const core=n=>JSON.stringify([n.name,String(n.order),n.secs,n.subjects.map(su=>[su.sid,su.t])]);
+    const openEdit=c=>{const n={editId:c.id,origName:c.name,name:c.name,order:String(c.order),orderSet:true,src:'pick',from:'',copyT:true,
       secs:c.sections.map(x=>({id:x.id,keep:true,name:x.name,home:x.home||'',co:x.co||'',room:String(x.room||''),cap:String(x.cap),students:+x.students||0})),
       subjects:c.subjects.map(su=>({sid:su.sid,periods:String(su.periods),t:{...su.t}}))};n.orig=core(n);this.setState({csNew:n,csDlg:null});top();};
     // ---------- overview
     const q=U.q.trim().toLowerCase();
-    const rows=[...data].sort((a,b)=>a.order-b.order).filter(c=>{if(U.wing!=='All'&&c.wing!==U.wing)return false;if(U.inc&&!stats(c).fix)return false;if(!q)return true;
+    const rows=[...data].sort((a,b)=>a.order-b.order).filter(c=>{if(U.inc&&!stats(c).fix)return false;if(!q)return true;
       return [c.name,...c.sections.map(x=>CS_TN[x.home]||''),...c.subjects.flatMap(su=>Object.values(su.t).map(t=>CS_TN[t]||''))].join(' ').toLowerCase().includes(q);})
-      .map(c=>{const st=stats(c),pct=st.need?Math.round(st.done/st.need*100):100;return{name:c.name,wing:c.wing,secs:c.sections.map(x=>x.name).join(', ')||'—',
+      .map(c=>{const st=stats(c),pct=st.need?Math.round(st.done/st.need*100):100;return{name:c.name,secs:c.sections.map(x=>x.name).join(', ')||'—',
         homes:c.sections.map(x=>({n:x.name,t:x.home?CS_TN[x.home]:'Not assigned',fg:x.home?'var(--foreground)':AMB[1],fw:x.home?'400':'500'})),nSub:String(c.subjects.length),
         prog:st.done+' / '+st.need,pw:pct+'%',pbg:pct<100?'oklch(0.72 0.15 70)':'var(--primary)',...stChip(st),open:()=>view(c.id),openL:'View '+c.name};});
     const all=data.map(stats),nSec=data.reduce((n,c)=>n+c.sections.length,0),need=all.reduce((n,x)=>n+x.need,0),done=all.reduce((n,x)=>n+x.done,0),hm=all.reduce((n,x)=>n+x.hm,0),fix=need-done+hm;
-    const csO={q:U.q,setQ:e=>setU({q:e.target.value}),wing:U.wing,setWing:e=>setU({wing:e.target.value}),wings:[{v:'All',l:'All wings'},...CS_WINGS.map(w=>({v:w,l:w}))],
+    const csO={q:U.q,setQ:e=>setU({q:e.target.value}),
       inc:U.inc,togInc:()=>setU({inc:!U.inc}),incBg:U.inc?'var(--primary)':'var(--input)',incX:U.inc?'translateX(16px)':'none',
       kpi:[{l:'Classes',n:String(data.length),sub:'',bg:'var(--card)',bd:'var(--border)',fg:'var(--foreground)'},{l:'Sections',n:String(nSec),sub:'',bg:'var(--card)',bd:'var(--border)',fg:'var(--foreground)'},
         {l:'Subject slots with a teacher',n:String(done),sub:'/ '+need,bg:'var(--card)',bd:'var(--border)',fg:'var(--foreground)'},
         {l:'Needs attention',n:String(fix),sub:(need-done)+' subject slots · '+hm+' homeroom',bg:fix?AMB[0]:'var(--card)',bd:fix?'oklch(0.85 0.09 80)':'var(--border)',fg:fix?AMB[1]:'var(--foreground)'}].map(k=>({...k,hasSub:!!k.sub})),
       rows,none:!rows.length,foot:'Showing '+rows.length+' of '+data.length+' classes',
-      addClass:()=>{this.setState({csNew:{name:'',wing:'Middle',order:String(data.length+1),secs:[{id:'n0',name:'A',home:'',co:'',room:'',cap:'40'},{id:'n1',name:'B',home:'',co:'',room:'',cap:'40'}],subjects:[],src:'copy',from:'',copyT:true},csDlg:null});top();},
+      addClass:()=>{this.setState({csNew:{name:'',order:String(data.length+1),secs:[{id:'n0',name:'A',home:'',co:'',room:'',cap:'40'},{id:'n1',name:'B',home:'',co:'',room:'',cap:'40'}],subjects:[],src:'copy',from:'',copyT:true},csDlg:null});top();},
 
       copyYear:()=>dlg({k:'year'})};
     // ---------- class view (read only, in tabs)
@@ -9302,21 +9288,21 @@ class Component extends DCLogic {
       const issues=[];V.sections.forEach(x=>{if(!x.home)issues.push({t:'Homeroom teacher missing',d:'Section '+secL(V,x)});});
       V.subjects.forEach(su=>{const m=MS[su.sid]||{name:su.sid},ms=V.sections.filter(x=>!su.t[x.id]).map(x=>secL(V,x));if(ms.length)issues.push({t:m.name+' teacher missing',d:ms.join(', ')});});
       const card=(l,n,sub)=>({l,n,sub,hasSub:!!sub});
-      csV={name:V.name,wing:V.wing,...stChip(st),meta:'Session 2026–27 · '+pl(V.sections.length,'section')+' · '+pl(V.subjects.length,'subject')+' · '+pl(stu,'student'),
-        back:()=>view(null),edit:()=>openEdit(V),del:()=>dlg({k:'delcls'}),
+      csV={name:V.name,...stChip(st),meta:'Session 2026–27 · '+pl(V.sections.length,'section')+' · '+pl(V.subjects.length,'subject')+' · '+pl(stu,'student'),
+        back:()=>view(null),edit:()=>openEdit(V),
         copySubs:()=>dlg({k:'copysubs',to:([...data].filter(x=>x.id!==V.id).sort((a,b)=>a.order-b.order)[0]||{}).id||''}),
         tabs:[['overview','Overview'],['sections','Sections & homerooms'],['subjects','Subjects & teachers']].map(([k,l])=>({l,sel:String(vt===k),go:()=>this.setState({csVTab:k})})),
         isOv:vt==='overview',isSec:vt==='sections',isSub:vt==='subjects',
-        kpi:[card('Sections',String(V.sections.length),''),card('Subjects',String(V.subjects.length),V.subjects.reduce((n,su)=>n+(+su.periods||0),0)+' periods per week'),
+        kpi:[card('Sections',String(V.sections.length),''),card('Subjects',String(V.subjects.length),''),
           card('Subject teachers assigned',String(st.done),'/ '+st.need),card('Students',String(stu),'/ '+cap+' seats')],
-        facts:[['Class name',V.name],['Wing',V.wing],['Display order',String(V.order)],['Session','2026–27'],['Homeroom teachers',V.sections.map(x=>x.name+': '+(CS_TN[x.home]||'not assigned')).join(' · ')||'—']].map(([k,v])=>({k,v})),
+        facts:[['Class name',V.name],['Display order',String(V.order)],['Session','2026–27'],['Homeroom teachers',V.sections.map(x=>x.name+': '+(CS_TN[x.home]||'not assigned')).join(' · ')||'—']].map(([k,v])=>({k,v})),
         issues:issues.slice(0,6),hasIssues:!!issues.length,noIssues:!issues.length,more:issues.length>6?'+ '+(issues.length-6)+' more':'',hasMore:issues.length>6,issueN:issues.length+' to fix',
         secs:V.sections.map(x=>{const n=+x.students||0,c=+x.cap||0,pct=c?Math.min(100,Math.round(n/c*100)):0;return{name:secL(V,x),home:CS_TN[x.home]||'Not assigned',homeFg:x.home?'var(--foreground)':AMB[1],homeFw:x.home?'500':'600',
           co:CS_TN[x.co]||'—',room:x.room||'—',stu:n+' / '+c,pw:pct+'%',pbg:n>c?'var(--destructive)':'var(--primary)'};}),
-        cols:V.sections.map(x=>({l:secL(V,x)})),gcols:'minmax(200px,1.3fr) 150px repeat('+Math.max(1,V.sections.length)+',minmax(190px,1fr))',gmin:(200+150+V.sections.length*190+(V.sections.length+2)*16+40)+'px',
-        subs:V.subjects.map(su=>{const m=MS[su.sid]||{name:su.sid,code:su.sid,type:'Core'};return{name:m.name,code:m.code,...ty(m.type),p:PW(+su.periods||0),
-          cells:V.sections.map(x=>{const v=su.t[x.id]||'';if(v==='-')return{t:'Not taught here',fg:'var(--muted-foreground)',fw:'400',isChip:false,isTxt:true,hasSub:false,sub:'',subFg:''};
-            if(!v)return{t:'Not assigned',isChip:true,isTxt:false,hasSub:false,sub:'',subFg:'',fg:'',fw:''};const c=capOf(v);return{t:CS_TN[v]||v,fg:'var(--foreground)',fw:'500',isChip:false,isTxt:true,hasSub:true,sub:c.cap,subFg:c.capFg};})};}),
+        cols:V.sections.map(x=>({l:secL(V,x)})),gcols:'minmax(220px,1.3fr) repeat('+Math.max(1,V.sections.length)+',minmax(190px,1fr))',gmin:(220+V.sections.length*190+(V.sections.length+1)*16+40)+'px',
+        subs:V.subjects.map(su=>{const m=MS[su.sid]||{name:su.sid,code:su.sid};return{name:m.name,code:m.code,
+          cells:V.sections.map(x=>{const v=su.t[x.id]||'';if(v==='-')return{t:'Not taught here',fg:'var(--muted-foreground)',fw:'400',isChip:false,isTxt:true};
+            if(!v)return{t:'Not assigned',isChip:true,isTxt:false,fg:'',fw:''};return{t:CS_TN[v]||v,fg:'var(--foreground)',fw:'500',isChip:false,isTxt:true};})};}),
         noSubs:!V.subjects.length};}
     // ---------- subject master
     const useN=id=>data.filter(c=>c.subjects.some(su=>su.sid===id)).length;
@@ -9350,9 +9336,8 @@ class Component extends DCLogic {
     if(X&&X.k!=='add'){const close=()=>dlg(null),upX=o=>this.setState(x=>({csDlg:{...x.csDlg,...o}})),sv=k=>e=>{const v=e.target.value;upX({[k]:v,err:''});};
       const base={...csD,open:true,is:{[X.k]:true},close,err:X.err||'',hasErr:!!X.err};
       if(X.k==='year')csD={...base,title:'Copy setup from 2025–26',body:'This copies last session’s classes, sections, subjects and teachers into 2026–27, so you only change what is different. This demo has a single session, so nothing is copied here.',cancelL:'Close'};
-      if(X.k==='delcls'&&V)csD={...base,title:'Delete '+V.name+'?',body:'This removes the class, its sections and all its teacher assignments. This can’t be undone.',hasOk:true,okL:'Delete class',okBg:'var(--destructive)',ok:()=>{this.setState({csData:data.filter(c=>c.id!==V.id),csView:null,csDlg:null});this.flash(V.name+' deleted');top();}};
       if(X.k==='copysubs'&&V){const D=V,others=[...data].filter(c=>c.id!==D.id).sort((a,b)=>a.order-b.order);
-        csD={...base,title:'Copy subjects to another class',body:'Copies the '+D.subjects.length+' subjects and their periods from '+D.name+'. Subjects the target already has are skipped. Teachers are left empty to assign there.',
+        csD={...base,title:'Copy subjects to another class',body:'Copies the '+D.subjects.length+' subjects from '+D.name+'. Subjects the target already has are skipped. Teachers are left empty to assign there.',
           f:{to:X.to},set:{to:sv('to')},toOpts:others.map(c=>({v:c.id,l:c.name})),hasOk:true,okL:'Copy subjects',
           ok:()=>{const t=data.find(c=>c.id===X.to);if(!t)return close();const have=new Set(t.subjects.map(x=>x.sid));let n=0;const nt=clone(t);D.subjects.forEach(su=>{if(have.has(su.sid))return;nt.subjects.push({sid:su.sid,periods:su.periods,t:Object.fromEntries(nt.sections.map(x=>[x.id,'']))});n++;});
             this.setState({csData:data.map(c=>c.id===t.id?nt:c),csDlg:null});this.flash('Copied '+n+' subject'+(n===1?'':'s')+' to '+t.name);}};}
@@ -9369,15 +9354,12 @@ class Component extends DCLogic {
       const upN=fn=>this.setState(x=>{const d=clone(x.csNew);fn(d);return{csNew:d};});
       const val=fn=>e=>{const v=e.target.value;upN(d=>fn(d,v));};
       const isEdit=!!NW.editId,name=String(NW.name||'').trim(),ordered=[...data].filter(c=>c.id!==NW.editId).sort((a,b)=>a.order-b.order);
-      const guessW=n=>{const t=n.toLowerCase();if(/nursery|pre|kg|kinder/.test(t))return 'Pre-primary';const m=t.match(/\d+/);if(!m)return '';const g=+m[0];return g<1?'':g<=5?'Primary':g<=8?'Middle':g<=10?'Secondary':g<=12?'Senior secondary':'';};
       const prevOf=n=>{const m=n.match(/\d+/);return m?ordered.find(c=>c.name.toLowerCase()==='grade '+(+m[0]-1)):null;};
-      const sugg=(prevOf(name)||ordered.filter(c=>c.wing===NW.wing).pop()||{}).id||'';
+      const sugg=(prevOf(name)||ordered.filter(c=>+c.order<(+NW.order||1e9)).pop()||{}).id||'';
       const from=ordered.find(c=>c.id===NW.from),isCopy=NW.src==='copy',isPick=NW.src==='pick';
       const tmp={name:name||'New class',sections:NW.secs};
-      // copy subjects (and teachers who still have room) from a class
-      const copyFrom=(d,src,withT)=>{let skip=0;const ex={};d.subjects=src?src.subjects.map(su=>({sid:su.sid,periods:su.periods,t:Object.fromEntries(d.secs.map((x,i)=>{const fs=src.sections[i],t=withT&&fs?(su.t[fs.id]||''):'';
-        if(!t||t==='-')return[x.id,t];if((LB[t]||0)+(ex[t]||0)+(+su.periods||0)>CS_LIMIT){skip++;return[x.id,''];}ex[t]=(ex[t]||0)+(+su.periods||0);return[x.id,t];}))})):[];return skip;};
-      const skipMsg=n=>n?' · '+n+' teacher slot'+(n>1?'s':'')+' left empty (no free periods)':'';
+      // copy subjects (and, if ticked, their teachers section by section) from a class
+      const copyFrom=(d,src,withT)=>{d.subjects=src?src.subjects.map(su=>({sid:su.sid,periods:su.periods,t:Object.fromEntries(d.secs.map((x,i)=>{const fs=src.sections[i];return[x.id,withT&&fs?(su.t[fs.id]||''):''];}))})):[];};
       // required fields
       const sn=NW.secs.map(x=>String(x.name).trim().toLowerCase());
       const dupName=!!name&&data.some(c=>c.id!==NW.editId&&c.name.toLowerCase()===name.toLowerCase());
@@ -9389,21 +9371,20 @@ class Component extends DCLogic {
       const noHome=NW.secs.filter(x=>!x.home).map(x=>x.name||'?');if(noHome.length)miss.push('Homeroom teacher for '+noHome.join(', '));
       if(NW.secs.some(x=>!(+x.cap)))miss.push('Capacity');
       if(!NW.subjects.length)miss.push(isCopy&&!from?'A class to copy subjects from':'At least one subject');
-      const noP=NW.subjects.filter(su=>!(+su.periods)).map(su=>(MS[su.sid]||{name:su.sid}).name);if(noP.length)miss.push('Periods per week for '+noP.join(', '));
       const errs=[];if(dupName)errs.push('A class with this name already exists');if(new Set(sn.filter(Boolean)).size<sn.filter(Boolean).length)errs.push('Section names must be different');if(Object.values(hc).some(n=>n>1))errs.push('Each section needs a different homeroom teacher');const lowCap=NW.secs.filter(x=>+x.cap&&(+x.students||0)>+x.cap).map(x=>x.name);if(lowCap.length)errs.push('Capacity is below the students already in '+lowCap.join(', '));
       const can=!miss.length&&!errs.length;
-      let need=0,done=0;const ovT=new Set();NW.subjects.forEach(su=>NW.secs.forEach(x=>{const v=su.t[x.id];if(v==='-')return;need++;if(v){done++;if((L[v]||0)>CS_LIMIT)ovT.add(v);}}));
+      let need=0,done=0;NW.subjects.forEach(su=>NW.secs.forEach(x=>{const v=su.t[x.id];if(v==='-')return;need++;if(v)done++;}));
       const okDet=!!name&&!dupName&&!!String(NW.order||'').trim();
       const okSec=NW.secs.length&&!NW.secs.some(x=>!String(x.name).trim()||!x.home||!(+x.cap))&&!errs.slice(1).length;
-      const okSub=NW.subjects.length&&!noP.length;
+      const okSub=NW.subjects.length>0;
       const jump=id=>()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};
       const ST={ok:['var(--primary)','var(--sidebar)'],warn:['oklch(0.72 0.15 70)','#fff'],err:['var(--destructive)','#fff'],todo:['var(--card)','var(--muted-foreground)']};
-      const nav=[['csn-details','Class details',dupName?'Name already used':name?name+' · '+NW.wing:'Required',dupName?'err':okDet?'ok':'todo'],
+      const nav=[['csn-details','Class details',dupName?'Name already used':name?name:'Required',dupName?'err':okDet?'ok':'todo'],
         ['csn-sections','Sections & homerooms',NW.secs.length+' section'+(NW.secs.length===1?'':'s')+(noHome.length?' · '+noHome.length+' need a homeroom':''),errs.slice(1).length?'err':okSec?'ok':'todo'],
         ['csn-subjects','Subjects',NW.subjects.length?NW.subjects.length+' subject'+(NW.subjects.length===1?'':'s')+(isCopy&&from?' from '+from.name:''):'Required',okSub?'ok':'todo'],
-        ['csn-teachers','Subject teachers',need?done+' of '+need+' assigned · optional now'+(ovT.size?' · '+ovT.size+' over the limit':''):'Optional · add subjects first',!need?'todo':done===need&&!ovT.size?'ok':'warn']]
+        ['csn-teachers','Subject teachers',need?done+' of '+need+' assigned · optional now':'Optional · add subjects first',!need?'todo':done===need?'ok':'warn']]
         .map(([id,l,d,k],i)=>({id,l,d,n:String(i+1),go:jump(id),isOk:k==='ok',isNum:k!=='ok',cbg:ST[k][0],cfg:ST[k][1],cbd:k==='todo'?'var(--input)':ST[k][0],dfg:k==='err'?'var(--destructive)':'var(--muted-foreground)'}));
-      const cellSt=k=>k==='none'?{border:'1.5px dashed oklch(0.72 0.15 70)',bg:AMB[0],fg:AMB[1],fw:'600'}:k==='na'?{border:'1px dotted var(--input)',bg:'var(--muted)',fg:'var(--muted-foreground)',fw:'400'}:k==='over'?{border:'1px solid var(--destructive)',bg:'var(--card)',fg:'var(--destructive)',fw:'500'}:{border:'1px solid var(--input)',bg:'var(--card)',fg:'var(--foreground)',fw:'400'};
+      const cellSt=k=>k==='none'?{border:'1.5px dashed oklch(0.72 0.15 70)',bg:AMB[0],fg:AMB[1],fw:'600'}:k==='na'?{border:'1px dotted var(--input)',bg:'var(--muted)',fg:'var(--muted-foreground)',fw:'400'}:{border:'1px solid var(--input)',bg:'var(--card)',fg:'var(--foreground)',fw:'400'};
       const used=new Set(NW.subjects.map(x=>x.sid));
       const blankT=d=>Object.fromEntries(d.secs.map(x=>[x.id,'']));
       const dirtyN=isEdit?core(NW)!==NW.orig:(!!name||NW.subjects.length>0||NW.secs.some(x=>x.home||x.co||x.room));
@@ -9412,17 +9393,17 @@ class Component extends DCLogic {
         let id=NW.editId||name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'class';if(!isEdit)while(data.some(c=>c.id===id))id+='-x';const st=Date.now().toString(36);
         const map={};const sections=NW.secs.map((x,i)=>{const nid=x.keep?x.id:id+'-'+st+i;map[x.id]=nid;return{id:nid,name:String(x.name).trim(),home:x.home,co:x.co,room:String(x.room||''),cap:+x.cap||40,students:+x.students||0};});
         const subjects=NW.subjects.map(su=>({sid:su.sid,periods:+su.periods||0,t:Object.fromEntries(NW.secs.map(x=>[map[x.id],su.t[x.id]||'']))}));
-        const c={id,name,wing:NW.wing,order:+NW.order||data.length+1,sections,subjects};
+        const c={id,name,order:+NW.order||data.length+1,sections,subjects};
         this.setState({csData:isEdit?data.map(o=>o.id===id?c:o):[...data,c],csNew:null,csView:id,csVTab:'overview',csDlg:null});this.flash(isEdit?name+' saved':name+' created');top();};
       const takenBy=i=>new Set(NW.secs.filter((_,j)=>j!==i).map(x=>x.home).filter(Boolean));
       csN={nav,leave,create,isEdit,title:isEdit?'Edit class · '+NW.origName:'New class setup',sub:isEdit?'Session 2026–27 · change the class, its sections, subjects or teachers, then save.':'Session 2026–27 · set up the class, its sections, subjects and teachers on one page.',
         btnL:isEdit?'Save changes':'Create class',backL:isEdit?'Back to '+NW.origName:'All classes',copyBd:isCopy?'var(--primary)':'var(--border)',copyBg:isCopy?'color-mix(in oklch,var(--primary) 5%,var(--card))':'var(--card)',pickBd:isPick?'var(--primary)':'var(--border)',pickBg:isPick?'color-mix(in oklch,var(--primary) 5%,var(--card))':'var(--card)',dis:!can,btnOp:can?'1':'.45',btnCur:can?'pointer':'not-allowed',
         status:can?(isEdit&&!dirtyN?'No changes yet':need-done?(isEdit?'Ready to save · ':'Ready to create · ')+(need-done)+' subject teacher slot'+(need-done>1?'s':'')+' can be assigned later':(isEdit?'Ready to save':'Ready to create')+' · everything is filled in'):'Still required: '+[...errs,...miss].join(' · '),
         statusFg:can?'var(--success-ink)':AMB[1],
-        f:{name:NW.name,wing:NW.wing,order:NW.order,from:NW.from},wingOpts:CS_WINGS.map(w=>({v:w,l:w})),
-        setName:e=>{const v=e.target.value;upN(d=>{d.name=v;if(!d.wingSet){const g=guessW(v);if(g)d.wing=g;}if(!d.orderSet){const p=prevOf(v);d.order=String(p?p.order+1:data.length+1);}});},
-        setWing:val((d,v)=>{d.wing=v;d.wingSet=true;}),setOrder:val((d,v)=>{d.order=v.replace(/\D/g,'');d.orderSet=true;}),
-        hasNameErr:dupName,nameErr:'A class with this name already exists.',nameBd:dupName?'var(--destructive)':'var(--input)',wingHint:!NW.wingSet&&!!guessW(name),
+        f:{name:NW.name,order:NW.order,from:NW.from},
+        setName:e=>{const v=e.target.value;upN(d=>{d.name=v;if(!d.orderSet){const p=prevOf(v);d.order=String(p?p.order+1:data.length+1);}});},
+        setOrder:val((d,v)=>{d.order=v.replace(/\D/g,'');d.orderSet=true;}),
+        hasNameErr:dupName,nameErr:'A class with this name already exists.',nameBd:dupName?'var(--destructive)':'var(--input)',
         secErr:errs.slice(dupName?1:0).join(' · '),hasSecErr:errs.length>(dupName?1:0),
         secs:NW.secs.map((x,i)=>{const e=!x.home;return{name:x.name,setName:val((d,v)=>{d.secs[i].name=v;}),home:x.home,setHome:val((d,v)=>{d.secs[i].home=v;if(d.secs[i].co===v)d.secs[i].co='';}),
           hBorder:e?'1.5px dashed oklch(0.72 0.15 70)':'1px solid var(--input)',hBg:e?AMB[0]:'var(--card)',hFg:e?AMB[1]:'var(--foreground)',hFw:e?'600':'400',
@@ -9434,28 +9415,25 @@ class Component extends DCLogic {
         noSecs:!NW.secs.length,
         addSec:()=>upN(d=>{const u=new Set(d.secs.map(x=>String(x.name).trim().toUpperCase()));let n=0;while(u.has(String.fromCharCode(65+n)))n++;const x={id:'n'+Date.now().toString(36)+d.secs.length,name:String.fromCharCode(65+n),home:'',co:'',room:'',cap:d.secs.length?d.secs[d.secs.length-1].cap:'40'};d.secs.push(x);d.subjects.forEach(su=>{su.t[x.id]='';});}),
         isCopy,isPick,
-        pickCopy:()=>{if(isCopy)return;const d=clone(NW);d.src='copy';const sk=from?copyFrom(d,from,d.copyT):(d.subjects=[],0);this.setState({csNew:d});if(from)this.flash('Subjects copied from '+from.name+skipMsg(sk));},
+        pickCopy:()=>{if(isCopy)return;const d=clone(NW);d.src='copy';if(from)copyFrom(d,from,d.copyT);else d.subjects=[];this.setState({csNew:d});if(from)this.flash('Subjects copied from '+from.name);},
         pickMaster:()=>{if(isPick)return;upN(d=>{d.src='pick';});},
-        setFrom:e=>{const v=e.target.value,src=data.find(c=>c.id===v),d=clone(NW);d.from=v;const sk=copyFrom(d,src,d.copyT);this.setState({csNew:d});if(src)this.flash(src.subjects.length+' subjects copied from '+src.name+skipMsg(sk));},
+        setFrom:e=>{const v=e.target.value,src=data.find(c=>c.id===v),d=clone(NW);d.from=v;copyFrom(d,src,d.copyT);this.setState({csNew:d});if(src)this.flash(src.subjects.length+' subjects copied from '+src.name);},
         fromOpts:[{v:'',l:'Select a class'},...ordered.map(c=>({v:c.id,l:c.name+' · '+c.subjects.length+' subjects'+(c.id===sugg?' (suggested)':'')}))],
-        hasFrom:isCopy&&!!from,fromSubs:from?from.subjects.map(su=>({l:(MS[su.sid]||{name:su.sid}).name,p:PW(+su.periods||0)})):[],
-        copyT:NW.copyT,togCopyT:()=>{const d=clone(NW);d.copyT=!d.copyT;const sk=from?copyFrom(d,from,d.copyT):0;this.setState({csNew:d});if(from&&d.copyT&&sk)this.flash(skipMsg(sk).slice(3));},
+        hasFrom:isCopy&&!!from,fromSubs:from?from.subjects.map(su=>({l:(MS[su.sid]||{name:su.sid}).name})):[],
+        copyT:NW.copyT,togCopyT:()=>{const d=clone(NW);d.copyT=!d.copyT;if(from)copyFrom(d,from,d.copyT);this.setState({csNew:d});},
         pick:(()=>{const q=String(NW.subQ||'').trim().toLowerCase(),av=[...M].filter(m=>m.active!==false||used.has(m.id)).sort((a,b)=>a.name.localeCompare(b.name)),
         items=av.filter(m=>!q||m.name.toLowerCase().includes(q)||String(m.code).toLowerCase().includes(q)).map(m=>{const on=used.has(m.id);return{l:m.name,on:String(on),bd:on?'var(--primary)':'var(--border)',bg:on?'color-mix(in oklch,var(--primary) 8%,var(--card))':'var(--card)',fg:on?'var(--primary)':'var(--foreground)',fw:on?'600':'400',ic:on?'check':'plus',
           tog:()=>upN(d=>{const k=d.subjects.findIndex(x=>x.sid===m.id);if(k>=0)d.subjects.splice(k,1);else d.subjects.push({sid:m.id,periods:m.p,t:blankT(d)});})};});
         return{q:NW.subQ||'',setQ:e=>{const v=e.target.value;upN(d=>{d.subQ=v;});},items,none:!items.length,cnt:av.filter(m=>used.has(m.id)).length+' of '+av.length+' selected',
           all:()=>upN(d=>{const have=new Set(d.subjects.map(x=>x.sid));av.filter(m=>!have.has(m.id)&&(!q||m.name.toLowerCase().includes(q))).forEach(m=>d.subjects.push({sid:m.id,periods:m.p,t:blankT(d)}));}),
           clear:()=>upN(d=>{d.subjects=[];})};})(),
-        cols:NW.secs.map(x=>({l:secL(tmp,x)})),gcols:'minmax(170px,1fr) 124px repeat('+Math.max(1,NW.secs.length)+',minmax(200px,1.2fr)) 40px',gmin:(170+124+40+NW.secs.length*200+(NW.secs.length+3)*12+40)+'px',
-        subs:NW.subjects.map((su,i)=>{const m=MS[su.sid]||{name:su.sid,code:su.sid,type:'Core'},p=+su.periods||0;return{name:m.name,code:m.code,...ty(m.type),hasSame:NW.secs.length>1,
-          same:()=>{const f=NW.secs.map(x=>su.t[x.id]).find(t=>t&&t!=='-');if(!f)return this.flash('Pick a teacher in one section first');const d=clone(NW),ex={};let sk=0;
-            d.secs.forEach(x=>{const cv=d.subjects[i].t[x.id];if(cv==='-'||cv===f)return;if(!fits(f,p,ex)){sk++;return;}d.subjects[i].t[x.id]=f;ex[f]=(ex[f]||0)+p;});this.setState({csNew:d});if(sk)this.flash(CS_TN[f]+' has no free periods for '+sk+' more section'+(sk>1?'s':''));},
-          periods:String(su.periods),setP:val((d,v)=>{d.subjects[i].periods=v.replace(/\D/g,'');}),pLbl:'Periods per week for '+m.name,pBd:p?'var(--input)':'oklch(0.72 0.15 70)',
-          cells:NW.secs.map(x=>{const v=su.t[x.id]||'';const k=v==='-'?'na':!v?'none':(L[v]>CS_LIMIT?'over':'ok');return{v,...cellSt(k),...capCell(v,su.sid,p),opts:qOpts(su.sid,p,v),lbl:m.name+' teacher for section '+x.name,set:val((d,nv)=>{d.subjects[i].t[x.id]=nv;})};}),
+        cols:NW.secs.map(x=>({l:secL(tmp,x)})),gcols:'minmax(200px,1fr) repeat('+Math.max(1,NW.secs.length)+',minmax(200px,1.2fr)) 40px',gmin:(200+40+NW.secs.length*200+(NW.secs.length+2)*12+40)+'px',
+        subs:NW.subjects.map((su,i)=>{const m=MS[su.sid]||{name:su.sid,code:su.sid};return{name:m.name,code:m.code,
+          cells:NW.secs.map(x=>{const v=su.t[x.id]||'';const k=v==='-'?'na':!v?'none':'ok';return{v,...cellSt(k),opts:qOpts(su.sid,v),lbl:m.name+' teacher for section '+x.name,set:val((d,nv)=>{d.subjects[i].t[x.id]=nv;})};}),
           del:()=>upN(d=>{d.subjects.splice(i,1);}),delL:'Remove '+m.name};}),
         noSubs:!NW.subjects.length,
-        fillAll:()=>{let n=0,sk=0;const d=clone(NW),ex={};d.subjects.forEach(su=>{const f=d.secs.map(x=>su.t[x.id]).find(t=>t&&t!=='-');if(f)d.secs.forEach(x=>{if(!su.t[x.id]){if(!fits(f,su.periods,ex)){sk++;return;}su.t[x.id]=f;ex[f]=(ex[f]||0)+(+su.periods||0);n++;}});});
-          this.setState({csNew:d});this.flash((n?'Filled '+n+' empty cell'+(n>1?'s':''):'No empty cells could be filled')+(sk?' · '+sk+' skipped (no free periods)':''));}};
+        fillAll:()=>{let n=0;const d=clone(NW);d.subjects.forEach(su=>{const f=d.secs.map(x=>su.t[x.id]).find(t=>t&&t!=='-');if(f)d.secs.forEach(x=>{if(!su.t[x.id]){su.t[x.id]=f;n++;}});});
+          this.setState({csNew:d});this.flash(n?'Filled '+n+' empty cell'+(n>1?'s':''):'No empty cells could be filled');}};
     }
     return{csTabs:[['classes','Classes'],['subjects','Subject master']].map(([k,l])=>({l,sel:String(tab===k),go:()=>this.setState({csTab:k,csView:null})})),
       csIsCls:tab==='classes'&&!V&&!NW,csIsView:!!V,csIsSubs:tab==='subjects'&&!NW&&!V,csIsNew:!!NW,csShowTabs:!NW&&!V,csO,csV,csM,csSE,csD,csN};
