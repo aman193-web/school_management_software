@@ -277,9 +277,12 @@ const MODS=['Orientation and school tour','Child protection (Commit to Kids)','P
 const DAYS=['Mon','Tue','Wed','Thu','Fri'];
 const isT=v=>v.dtype==='Teacher';
 const T={per:'1. Personal Info',jd:'2. Job Description',duty:'3. Duties & Assignments',ts:'4. Timesheet',obs:'5. My Observations',cal:'6. My Calendar',trn:'7. Training Module',hr:'8. HR Portal',req:'9. My Requests',apt:'10. My Appointments',items:'11. Issued Items',tasks:'12. My Tasks'};
-const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, groups',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment',tasks:'Tasks given to them'};
-const ADD=['per','jd','duty','ts','trn','hr','items'];
-const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items','tasks'];
+const TSUB={per:'Employee, contact, documents',jd:'Duties, schedule, payroll',duty:'Changes with the role',ts:'Shift and punch rules',obs:'Appraisals and observations',cal:'Duties, leave, meetings',trn:'Orientation by role',hr:'Hiring steps · HR only',req:'Leave, items, corrections',apt:'Principal, HR, parents',items:'Keys and equipment',tasks:'Tasks given to them'};
+/* Hidden for now: Timesheet (ts) and HR Portal (hr). Their sections stay defined so they can be shown again. */
+const HIDDEN_TABS=['ts','hr'];
+const ADD=['per','jd','duty','ts','trn','hr','items'].filter(t=>!HIDDEN_TABS.includes(t));
+const REC=['per','jd','duty','ts','obs','cal','trn','hr','req','apt','items','tasks'].filter(t=>!HIDDEN_TABS.includes(t));
+const TL=(k,i)=>(i+1)+'. '+String(T[k]).replace(/^\d+\.\s*/,'');
 const LETTERS=['Interview invitation','Offer letter','Contract for signature','Welcome and first-day letter','Document expiry reminder','Training reminder','Observation follow-up','Experience letter','Exit letter'];
 const LTR0=[['Expiry alert','Sent Dec 5 · Email','good'],['Welcome and first-day letter','Sent Aug 26 · Email','good']];
 const letterRows=v=>[...(v.ltrSent||[]).map(l=>[l.t,'Sent '+l.d+' · '+l.by,'info']),...LTR0];
@@ -318,8 +321,8 @@ const SECS=[
   F('duties','Duty list','a',{full:1,ph:'One duty per line'}),F('ack','Ask the employee to acknowledge the job description on first login','cb',{when:v=>!v._rec}),
   INFO('ack',v=>v._rec?[['Acknowledged',v.ack?'Yes':'Not yet',v.ack?'good':'warn']]:[])]},
  {id:'sch',tab:'jd',title:'Schedule',desc:'Schedule files are shared with the employee. The first view is recorded.',docs:'schdocs',fields:[F('days','Working days','c',{opts:DAYS}),F('schdocs','Schedule files','docs',{list:['Work schedule','Duty roster']})]},
- {id:'grp',tab:'jd',title:'Group Assigned',desc:'Staff groups, committees and student groups',fields:[F('groups','Groups and committees','c',{full:1,opts:['Admissions committee','Safety committee','Events committee','PD committee','Grade team','Transportation team']}),F('grole','Role in groups','r',{opts:['Member','Lead']})]},
- {id:'tt',tab:'jd',rec:1,title:'Timetable',desc:'Built from duties and groups.',fields:[INFO('tt',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']])]},
+ {id:'pay',tab:'jd',title:'Payroll',desc:'Timesheets are exported to Accounts for payroll.',fields:[F('payp','Pay period','r',{opts:['Bi-weekly','Semi-monthly','Monthly']}),F('salAcct','Salary account no.','t',{help:'Visible to HR only'})]},
+ {id:'tt',tab:'jd',rec:1,title:'Timetable',desc:'Built from duties.',fields:[INFO('tt',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']])]},
  {id:'subd',tab:'jd',rec:1,title:'Substitute Duties',desc:'Assigned when a colleague’s leave is approved, and added to the timesheet.',fields:[INFO('subd',[['Dec 10 · front desk','Assigned','info'],['Dec 15 · Grade 3-A','Pending','warn']])]},
  {id:'duty',tab:'duty',title:'Duties & Assignments',desc:'One tab for all staff. The fields below change with the duty type.',fields:[
   F('dtype','Duty type','r',{req:1,opts:['Teacher','Office','Non-teaching','Driver'],full:1}),
@@ -333,7 +336,6 @@ const SECS=[
   F('punch','Punch in / out by','r',{opts:['School app','Biometric','Web']}),F('tsApp','Timesheet approver','s',{opts:['Principal','Vice Principal','HR','Office admin']})]},
  {id:'punchlog',tab:'ts',rec:1,title:'Punch In / Punch Out',desc:'Punch log with method and status. Late and missed punches are flagged.',fields:[INFO('punch',[['Today','In 8:02'],['This week','30.4 of 40 h'],['Late punches','0','good']])]},
  {id:'tsform',tab:'ts',rec:1,title:'Timesheet Form & Monthly Report',desc:'Pre-filled from punches. Approved leave fills sick hours.',fields:[INFO('tsf',[['Pay period 7','Submitted Dec 5'],['Approved by','Waiting','warn'],['November','152.0 paid hours'],['December to date','139.2 hours']])]},
- {id:'pay',tab:'ts',title:'Payroll',desc:'Timesheets are exported to Accounts for payroll.',fields:[F('payp','Pay period','r',{opts:['Bi-weekly','Semi-monthly','Monthly']}),F('salAcct','Salary account no.','t',{help:'Visible to HR only'})]},
  {id:'obs',tab:'obs',rec:1,title:'My Observations',desc:'Observations, appraisals, recognition and concerns. The employee acknowledges or comments.',fields:[INFO('obs',[['Annual appraisal','Acknowledged','good'],['Observation Nov 20','Waiting for acknowledgement','warn']]),F('obsNote','Add an observation','a',{full:1,ph:'Visible to the employee after you save'})]},
  {id:'cal',tab:'cal',rec:1,title:'My Calendar',desc:'Duties, substitute duties, leave, meetings, appointments and training due dates in one calendar.',fields:[INFO('cal',[['Dec 10','Substitute: front desk · training due'],['Dec 14','Appraisal meeting'],['Dec 17','Leave (pending)','warn']])]},
  {id:'train',tab:'trn',title:'Training Module',desc:'Orientation modules by role. Each has four steps: Read, Questions, Approve, Complete.',fields:[F('mods','Modules to assign','c',{opts:MODS,all:1,full:1}),F('tdue','Complete by','d'),F('mentor','Mentor / buddy')]},
@@ -398,8 +400,8 @@ const VT=[
  ['jd',[
   ['Duties & Responsibilities','Position, hours, probation and the duty list; acknowledged by the employee.',v=>[['Hours per week',dash(v.hours)],['Probation ends',fmtD(v.prob)],['Next review',fmtD(v.review)],['Acknowledged',v.ack?'Yes':'Not yet',v.ack?'good':'warn'],['Duty list',String(v.duties||'').split('\n').map(x=>x.trim()).filter(Boolean).join(' · ')||'—']],'HR Portal · contract','EOAH','jd'],
   ['Schedule','Uploaded schedule files and weekly work schedule; first view is recorded.',v=>[['Working days',dash(v.days)],...['Work schedule','Duty roster'].map((n,i)=>{const d=v['schdocs_'+i];return[n,d?d.name:'Not uploaded',d?'good':null];})],'My Calendar','EOAH','sch'],
-  ['Group Assigned','Staff groups, committees and student groups.',v=>(v.groups||[]).length?v.groups.map(g=>[g,v.grole||'Member']):[['Groups','None assigned']],'Communication · Duties','EOAH','grp'],
-  ['Timetable','Built from duties and groups.',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']],'Duties & Assignments · class timetable','EOAH',null],
+  ['Payroll','Timesheets are exported to Accounts for payroll.',v=>[['Pay period',dash(v.payp)],['Salary account',v.salAcct,null,'a']],'Accounts (payroll)','EOAH','pay'],
+  ['Timetable','Built from duties.',v=>isT(v)?[['8:00–8:30','Bus arrival duty'],['8:30–10:10',(v.ctof||'Homeroom')+' · '+((v.subj||[])[0]||'Class')],['12:10–12:40','Lunch duty']]:[['8:00–8:30','Bus arrival duty'],['8:30–10:10','Front desk']],'Duties & Assignments · class timetable','EOAH',null],
   ['Substitute Duties','Assigned when a colleague’s leave is approved; added to the timesheet.',[['Dec 10 · front desk','Assigned','info'],['Dec 15 · Grade 3-A','Pending','warn']],'Attendance & Leave · Timesheet','EOAH',null]]],
  ['duty',[
   ['Duties & Assignments','One tab for all staff. Fields change with the role: driver (bus duty, bus number), teacher (class, subject), non-teaching (parent pickup, bus, lunch duty), office (front desk, transportation desk).',v=>{const r=[['Duty type',dash(v.dtype)]];
@@ -431,6 +433,7 @@ const VT=[
 
 const TASKS0=[['Check Epi-pen expiry dates','Due Jan 5 · every month','warn'],['Call 5 families about consent forms','Due Dec 9','warn']];
 const taskRows=v=>[...(v.tasksAdded||[]).map(t=>[t.t,'Due '+fmtD(t.d)+(t.r&&t.r!=='Does not repeat'?' · '+t.r.toLowerCase():''),'info']),...TASKS0,['Done this month','11','good']];
+for(let i=VT.length-1;i>=0;i--)if(HIDDEN_TABS.includes(VT[i][0]))VT.splice(i,1);
 VT.push(['tasks',[['My Tasks','Tasks given to me, with due dates. Repeating tasks come back on their own.',v=>taskRows(v),'Tasks · My Calendar','EOAH','tasks']]]);
 SECS.push({id:'tasks',tab:'tasks',rec:1,title:'My Tasks',desc:'Tasks given to this employee, with due dates. Repeating tasks come back on their own.',fields:[
   INFO('tasks',v=>taskRows(v)),
@@ -510,7 +513,7 @@ class Component extends DCLogic {
     const sections=curSecs.map(x=>({domId:'stf-sec-'+x.sec.id,title:x.sec.title,desc:x.sec.desc||'',hasDesc:!!x.sec.desc,badge:x.badge,bBg:x.c[0],bFg:x.c[1],open:x.open,rot:x.open?'rotate(180deg)':'none',
       toggle:()=>this.setState(z=>({open:{...z.open,[x.sec.id]:!x.open}})),fields:x.fs.map(f=>mk(f,showErr))}));
     const rail=curSecs.map(x=>({title:x.sec.title,dot:x.miss?AMB[1]:(x.req?GRN[1]:'var(--border)'),hasN:x.miss>0,n:x.miss,go:()=>this.jump(step,x.sec.id)}));
-    const LBL=i=>i<NT?T[tabs[i]]:'Review';
+    const LBL=i=>i<NT?TL(tabs[i],i):'Review';
     const steps=Array.from({length:NS},(_,i)=>{const label=LBL(i);const n=i<NT?iss[i].length:nIss;const on=i===step;const hasReq=i<NT&&secsOf(i).some(sec=>sec.fields.some(f=>f.req&&vis(f)));const ok=i<NT&&n===0&&hasReq&&!on;
       const sub=i===NT?(nIss?nIss+' item'+(nIss===1?'':'s')+' to fix':'Ready to save'):(n?n+' required left':(isRec?TSUB[tabs[i]]:(!hasReq?'Optional':'Complete')));
       return{n:i+1,label,sub,ok,notOk:!ok,fw:on?600:500,
@@ -547,7 +550,7 @@ class Component extends DCLogic {
     let vw={tabs:[],subs:[],hasSubs:false,rows:[],roles:[],title:'',desc:'',conn:'',canEdit:false,editL:'',editSec:()=>{},aboutWho:'',stat:'',mob:'',mail:'',hasBanner:false,banner:'',banBg:'',banFg:'',facts:[],day:'',today:[],legend:[],code:'',sub:'',today0:{v:'',bg:'',fg:''}};
     if(isView){const vt=Math.min(s.vt,VT.length-1),cur=VT[vt],subs=cur[1],vs=Math.min(s.vs,subs.length-1),sb=subs[vs];
       const raw=typeof sb[2]==='function'?sb[2](v):sb[2];
-      vw={tabs:VT.map((t,i)=>{const on=i===vt;return{label:T[t[0]],sel:on?'true':'false',fg:on?'var(--foreground)':'var(--muted-foreground)',fw:on?600:500,bd:on?'var(--primary)':'transparent',go:()=>this.setState({vt:i,vs:0,about:false})};}),
+      vw={tabs:VT.map((t,i)=>{const on=i===vt;return{label:TL(t[0],i),sel:on?'true':'false',fg:on?'var(--foreground)':'var(--muted-foreground)',fw:on?600:500,bd:on?'var(--primary)':'transparent',go:()=>this.setState({vt:i,vs:0,about:false})};}),
         subs:subs.map((x,i)=>{const on=i===vs;return{label:x[0],sel:on?'true':'false',bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--foreground)',bd:on?'var(--primary)':'var(--border)',go:()=>this.setState({vs:i,about:false})};}),
         hasSubs:subs.length>1,title:sb[0],desc:sb[1],conn:sb[3],
         roles:'EOAH'.split('').map(r=>{const on=sb[4].includes(r);return{r,name:ROLEN[r]+(on?' can view':' cannot view'),bg:on?'var(--primary)':'var(--card)',fg:on?'var(--primary-foreground)':'var(--muted-foreground)',bd:on?'var(--primary)':'var(--border)'};}),
