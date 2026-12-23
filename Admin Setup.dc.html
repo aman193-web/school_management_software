@@ -276,6 +276,11 @@ textarea.cmx-in{height:auto;padding:8px 10px;resize:vertical;line-height:20px}
 .cmx-gr{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;background:var(--muted);color:var(--foreground)}
 .cmx-gr.sup{background:color-mix(in oklab,var(--primary) 10%,var(--card));color:var(--primary)}
 @media (min-width:1411px){.cmx-used{flex-wrap:nowrap}}
+.cmx-file{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px dashed var(--input);border-radius:10px;cursor:pointer;background:var(--card)}
+.cmx-file:hover{background:var(--muted)}.cmx-file:focus-within{outline:2px solid var(--ring);outline-offset:1px}
+.cmx-file>img{width:18px;height:18px;opacity:.7;flex:none}.cmx-file>span{display:flex;flex-direction:column;min-width:0}
+.cmx-file b{font-size:14px;line-height:20px;font-weight:500;overflow-wrap:anywhere}.cmx-file small{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.cmx-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 @media (max-width:700px){.cs-srcrow{grid-template-columns:1fr!important}.cs-or{flex-direction:row!important}.cs-or i{height:1px!important;width:auto!important}}
 @media (max-width:900px){.cs-newgrid{grid-template-columns:1fr!important}.cs-newnav{position:static!important;flex-direction:row!important;overflow-x:auto}.cs-newnav>span,.cs-newnav>div{display:none!important}.cs-navbtn{min-width:170px}.cs-detgrid{grid-template-columns:1fr 1fr!important}.cs-detgrid>label:first-child{grid-column:1/-1}}
 .sr-sec-t{font-size:15px;line-height:22px;font-weight:600}
@@ -8085,7 +8090,7 @@ class Component extends DCLogic {
     const rvList=allC.filter(c=>PL[c].st!=='Not assigned');
     const rc=rvList.includes(s.cmxRv)?s.cmxRv:(allC.find(c=>PL[c].st==='Submitted')||rvList[0]);
     const RP=PL[rc],RO=OC[rc],lp='LP-'+rc+'-0'+RP.ver,cm=s.cmxCm||'',pub=s.cmxPub===undefined?RP.pub!==false:s.cmxPub,ordT=s.cmxOrd===undefined?RP.ord!==false:s.cmxOrd;
-    const rvV={code:rc,title:RO.o+' · '+RO.n,sub:(RP.by?(RP.st==='Submitted'?'Submitted':'Written')+' by '+RP.by+(RP.on?' on '+RP.on:''):'From the plan bank')+'. Plan '+lp+', version '+RP.ver+'.',
+    const rvV={code:rc,title:RO.o+' · '+RO.n,sub:(RP.by?(RP.st==='Submitted'?'Submitted':'Written')+' by '+RP.by+(RP.on?' on '+RP.on:''):'From the plan bank')+'. Topic '+rc+', plan '+lp+', version '+RP.ver+'.',
       opts:rvList.map(c=>({v:c,l:OC[c].o+' '+OC[c].n+' · '+PL[c].st})),set:e=>this.setState({cmxRv:e.target.value,cmxCm:'',cmxCmErr:'',cmxPub:undefined,cmxOrd:undefined}),st:chip(RP.st,STT[RP.st]),
       parts:PARTS.map((p,i)=>{const has=i<RP.ready,lv=i===4?['Easier','Core']:i===8?['Easier','Challenge']:[p[3]];return{n:String(i+1),name:p[0].split('|')[0],sub:p[0].split('|')[1]||'',hasSub:p[0].includes('|'),what:has?(rc==='MAT-N-003'?p[2]:GEN[i]):'Not written yet',res:has?(p[1]?p[1]+'-'+rc+'-01-0'+(i%3+1):'Teacher guide'):'—',lv:has?lv.map(lvC):[],dim:has?'var(--foreground)':'var(--muted-foreground)'};}),
       checks:(RP.ready===10?['10 of 10 parts filled','Every resource has a source','Part 10 marked optional']:[RP.ready+' of 10 parts filled']).map(l=>({l})),
