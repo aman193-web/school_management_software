@@ -287,7 +287,7 @@ textarea.cmx-in{height:auto;padding:8px 10px;resize:vertical;line-height:20px}
 .csg-seg button{height:30px;padding:0 14px;border:0;border-radius:6px;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--muted-foreground);cursor:pointer;white-space:nowrap}
 .csg-seg button[aria-pressed="true"]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .csg-seg button:focus-visible,.csg-h button:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
-.csg-wrap{--csg-a:200px;--csg-b:160px;overflow:auto;max-height:calc(100vh - 140px);min-height:280px;scroll-padding:62px 0 0 var(--csg-a)}
+.csg-wrap{--csg-a:200px;--csg-b:160px;overflow:auto;max-height:max(280px,calc(100vh - 140px));scroll-padding:62px 0 0 var(--csg-a)}
 .csg-r{display:grid;align-items:stretch}
 .csg-r>span{border-right:1px solid var(--border);border-bottom:1px solid var(--border);box-sizing:border-box;min-width:0}
 .csg-top{position:sticky;top:0;z-index:3}
@@ -312,13 +312,20 @@ textarea.cmx-in{height:auto;padding:8px 10px;resize:vertical;line-height:20px}
 .csg-c[data-m="off"] b{color:var(--muted-foreground);font-weight:400}
 .csg-c[data-m="off"]:not(:disabled):is(:hover,:focus-visible,[data-k="open"]) b{font-size:0}
 .csg-c[data-m="off"]:not(:disabled):is(:hover,:focus-visible,[data-k="open"]) b::after{content:'+ Add subject';font-size:13px;font-weight:500;color:var(--primary)}
-.csg-c[data-hit="yes"] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.csg-c[data-hit="yes"]{box-shadow:inset 0 0 0 2px var(--foreground)}
+.csg-q{flex:1 1 200px;max-width:300px}
+.csg-bar{margin-left:auto}
+.csg-f{flex:0 1 132px;font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.csg-leg{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);font-size:13px;line-height:20px;color:var(--muted-foreground)}
+.csg-leg>span{display:inline-flex;align-items:center;gap:8px}
+.csg-leg i{flex:none;box-sizing:border-box;height:20px;border-radius:5px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;font-style:normal}
+.csg-leg i b{width:12px;height:100%}
 @media (max-width:700px){
-.csg-wrap{--csg-a:116px;--csg-b:136px;max-height:calc(100vh - 210px)}
+.csg-wrap{--csg-a:130px;--csg-b:134px;max-height:max(280px,calc(100vh - 210px))}
 .csg-h,.csg-top>.csg-h{padding:8px 8px 8px 12px}
 .csg-h b,.csg-h button,.csg-top>span{font-size:13px;line-height:18px;overflow-wrap:break-word}
 .csg-top>span{padding:8px 10px}.csg-c{padding:7px 10px}
-.csg-bar{width:100%}.csg-bar button{flex:1}
+.csg-q{flex:1 1 100%;max-width:none}.csg-f{flex:1 1 130px}.csg-bar{width:100%}.csg-bar button{flex:1}
 .csg-kpi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.csg-kpi>div{padding:10px 12px!important}
 #csg-pop{left:12px!important;right:12px;width:auto!important}
 .sbt{min-width:0!important}.sbt>.cs-th{display:none!important}
@@ -4033,11 +4040,14 @@ textarea.cmx-in{height:auto;padding:8px 10px;resize:vertical;line-height:20px}
   <div class="csg-kpi" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><sc-for list="{{ csO.kpi }}" as="k" hint-placeholder-count="4"><div style="background:{{ k.bg }};border:1px solid {{ k.bd }};border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:{{ k.fg }}"><span style="font-size:13px;opacity:.85">{{ k.l }}</span><span style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums">{{ k.n }}</span><sc-if value="{{ k.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;opacity:.85">{{ k.sub }}</span></sc-if></span></div></sc-for></div>
   <section style="background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;padding:12px 16px;border-bottom:1px solid var(--border)">
-      <label class="cs-lbl" style="flex:1 1 260px;max-width:340px;font-size:12px;color:var(--muted-foreground)">Search<span style="position:relative;display:block"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.5;pointer-events:none"><input class="cs-in" value="{{ csO.q }}" onChange="{{ csO.setQ }}" placeholder="Class, subject or teacher" style="padding-left:34px"></span></label>
+      <label class="cs-lbl csg-q" style="font-size:12px;color:var(--muted-foreground)">Search<span style="position:relative;display:block"><img src="https://unpkg.com/lucide-static@0.460.0/icons/search.svg" alt="" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.5;pointer-events:none"><input class="cs-in" value="{{ csO.q }}" onChange="{{ csO.setQ }}" placeholder="Class, subject or teacher" style="padding-left:34px"></span></label>
+      <label class="cs-lbl csg-f">Grade<span class="cs-sel"><select value="{{ csG.fg }}" onChange="{{ csG.setG }}"><sc-for list="{{ csG.gOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></label>
+      <label class="cs-lbl csg-f">Subject<span class="cs-sel"><select value="{{ csG.fs }}" onChange="{{ csG.setS }}"><sc-for list="{{ csG.sOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></label>
+      <label class="cs-lbl csg-f">Teacher<span class="cs-sel"><select value="{{ csG.ft }}" onChange="{{ csG.setT }}"><sc-for list="{{ csG.tOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></label>
       <button type="button" role="switch" aria-checked="{{ csO.inc }}" onClick="{{ csO.togInc }}" style="height:36px;border:0;background:none;padding:0 4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:var(--foreground)"><span style="width:36px;height:20px;border-radius:999px;background:{{ csO.incBg }};position:relative;flex:none;transition:background .15s"><span style="position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transform:{{ csO.incX }};transition:transform .15s"></span></span>Show only incomplete</button>
-      <span style="flex:1"></span>
       <div class="csg-seg csg-bar" role="group" aria-label="View"><sc-for list="{{ csG.views }}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{ v.on }}" onClick="{{ v.go }}">{{ v.l }}</button></sc-for></div>
     </div>
+    <div class="csg-leg" role="group" aria-label="What the colours mean"><span><span class="cs-chip" style="background:oklch(0.96 0.05 85);color:oklch(0.45 0.10 60);border:1px solid oklch(0.85 0.09 80);box-sizing:border-box">Not assigned</span></span><span><i aria-hidden="true" style="width:32px;background:repeating-linear-gradient(135deg,var(--muted) 0 4px,color-mix(in oklab,var(--muted) 45%,var(--card)) 4px 8px)">–</i>Not offered</span><span><i aria-hidden="true"><sc-for list="{{ csG.leg }}" as="t" hint-placeholder-count="6"><b style="background:{{ t.c }}"></b></sc-for></i>Same colour = same teacher (or pair)</span><span><i aria-hidden="true" style="width:28px;border:2px solid var(--foreground);background:var(--card)"></i>Matches search</span><sc-if value="{{ csG.any }}" hint-placeholder-val="{{ false }}"><button type="button" class="cs-link" onClick="{{ csG.clear }}" style="font-size:13px;margin-left:auto;align-self:center">Clear filters</button></sc-if></div>
     <sc-if value="{{ csG.has }}" hint-placeholder-val="{{ true }}"><div class="csg-wrap"><div role="table" aria-label="{{ csG.label }}" style="min-width:{{ csG.min }}">
       <div role="row" class="csg-r csg-top" style="grid-template-columns:{{ csG.tpl }}"><span role="columnheader" class="csg-h">{{ csG.corner }}</span><sc-for list="{{ csG.cols }}" as="h" hint-placeholder-count="6"><span role="columnheader"><sc-if value="{{ h.isL }}" hint-placeholder-val="{{ false }}"><button type="button" class="csg-l" onClick="{{ h.go }}" aria-label="{{ h.aria }}">{{ h.l }}</button></sc-if><sc-if value="{{ h.isT }}" hint-placeholder-val="{{ true }}">{{ h.l }}</sc-if><span class="csg-s" data-fix="{{ h.fix }}">{{ h.sub }}</span></span></sc-for></div>
       <sc-for list="{{ csG.rows }}" as="r" hint-placeholder-count="8"><div role="row" class="csg-r" style="grid-template-columns:{{ csG.tpl }}"><span role="rowheader" class="csg-h"><sc-if value="{{ r.isL }}" hint-placeholder-val="{{ true }}"><button type="button" class="csg-l" onClick="{{ r.go }}" aria-label="{{ r.aria }}">{{ r.l }}</button></sc-if><sc-if value="{{ r.isT }}" hint-placeholder-val="{{ false }}"><b>{{ r.l }}</b></sc-if><span class="csg-s" data-fix="{{ r.fix }}">{{ r.sub }}</span></span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6"><span role="cell"><button type="button" class="csg-c" data-m="{{ c.m }}" data-k="{{ c.k }}" data-hit="{{ c.hit }}" disabled="{{ c.dis }}" onClick="{{ c.go }}" title="{{ c.tip }}" aria-label="{{ c.aria }}" style="background:{{ c.bg }}"><b>{{ c.t }}</b><i>{{ c.co }}</i></button></span></sc-for></div></sc-for>
@@ -9892,14 +9902,19 @@ class Component extends DCLogic {
     const lab=(c,x)=>c.name+(x.name.length>2?' ':'-')+x.name;
     const SEC=[...data].sort((a,b)=>a.order-b.order).flatMap(c=>c.sections.map(x=>({c,x,id:x.id,l:lab(c,x)})));
     const SUBS=M.filter(m=>data.some(c=>c.subjects.some(su=>su.sid===m.id)));
+    // Grade and Subject choose which rows and columns are shown; Teacher works like an exact search.
+    const fG=data.some(c=>c.id===U.g)?U.g:'',fS=U.s===HK||SUBS.some(m=>m.id===U.s)?U.s:'',fT=CS_TN[U.t]?U.t:'';
+    const secB=fG?SEC.filter(S=>S.c.id===fG):SEC,subB=fS?SUBS.filter(m=>m.id===fS):SUBS;
     // Each teacher keeps one soft colour in both views. Amber hues are skipped: they mean a teacher is missing.
-    const tint=id=>{const i=+String(id).slice(1)||0;return 'oklch('+(i%2?'0.94':'0.96')+' '+(i%2?'0.037':'0.029')+' '+Math.round((110+(i*137.508%360)*(290/360))%360)+')';};
+    const tint=(id,id2)=>{const nn=z=>+String(z).slice(1)||0,p=id2?[nn(id),nn(id2)].sort((a,b)=>a-b):null,i=p?41+p[0]*40+p[1]:nn(id);return 'oklch('+(i%2?'0.94':'0.96')+' '+(i%2?'0.037':'0.029')+' '+Math.round((110+(i*137.508%360)*(290/360))%360)+')';};
     const cellOf=(S,k)=>{if(k===HK)return{t:S.x.home||'',co:S.x.co||'',has:true};const su=S.c.subjects.find(z=>z.sid===k);return su?{t:su.t[S.id]||'',co:(su.co||{})[S.id]||'',has:true}:{t:'',co:'',has:false};};
     const nmOf=k=>k===HK?'Homeroom teacher':(MS[k]||{name:k}).name;
-    const hitOf=(S,k)=>{const v=cellOf(S,k);if(!v.has)return false;if(U.inc&&v.t)return false;if(!words.length)return true;
+    const matOf=(S,k)=>{const v=cellOf(S,k);if(!v.has||(fT&&v.t!==fT&&v.co!==fT))return false;if(!words.length)return true;
       const hay=[S.l,k===HK?'homeroom':nmOf(k),k===HK?'':(MS[k]||{}).code,CS_TN[v.t],CS_TN[v.co]].join(' ').toLowerCase();return words.every(w=>hay.includes(w));};
-    const filt=U.inc||words.length>0,keys=[HK,...SUBS.map(m=>m.id)];
-    const secV=filt?SEC.filter(S=>keys.some(k=>hitOf(S,k))):SEC,subV=filt?SUBS.filter(m=>SEC.some(S=>hitOf(S,m.id))):SUBS;
+    const hitOf=(S,k)=>!(U.inc&&cellOf(S,k).t)&&matOf(S,k);
+    const filt=U.inc||words.length>0||!!fT,keys=[...(fS&&fS!==HK?[]:[HK]),...subB.map(m=>m.id)];
+    const secV=filt?secB.filter(S=>keys.some(k=>hitOf(S,k))):secB,subV=filt?subB.filter(m=>secB.some(S=>hitOf(S,m.id))):subB,ks=[...(fS&&fS!==HK?[]:[HK]),...subV.map(m=>m.id)];
+    const mark=(words.length>0||!!fT)&&secV.some(S=>ks.some(k=>cellOf(S,k).has&&!matOf(S,k)));
     const CE=s.csCell||null;
     const openCell=(S,k,e)=>{const el=e.currentTarget,wr=el.closest('.csg-wrap'),hd=wr&&wr.querySelector('.csg-h');
       if(hd){const a=el.getBoundingClientRect(),L=hd.getBoundingClientRect().right,Rt=wr.getBoundingClientRect().left+wr.clientWidth;if(a.left<L)wr.scrollLeft-=L-a.left;else if(a.right>Rt)wr.scrollLeft+=a.right-Rt;}
@@ -9909,20 +9924,22 @@ class Component extends DCLogic {
       setTimeout(()=>{const q=document.querySelector('#csg-pop select');if(q)q.focus({preventScroll:true});},60);
       const follow=()=>{const p=document.getElementById('csg-pop');if(!p||this._csgEl!==el)return window.removeEventListener('scroll',follow,true);p.style.marginTop=(el.getBoundingClientRect().top-r.top)+'px';};setTimeout(()=>window.addEventListener('scroll',follow,true),80);};
     const cell=(S,k)=>{const v=cellOf(S,k),nm=nmOf(k),na=v.t==='-',none=v.has&&!v.t,ok=v.has&&!!v.t&&!na,tn=CS_TN[v.t]||'',cn2=CS_TN[v.co]||'';
-      const hit=words.length&&(tn||cn2)&&words.some(w=>w.length>1&&(tn+' '+cn2).toLowerCase().includes(w));
+      const hit=mark&&matOf(S,k);
       const add=!v.has&&(MS[k]||{}).active!==false;return{t:!v.has?'–':na?'Not taught':none?'+ Add teacher':tn,co:ok&&cn2?'with '+cn2:'',dis:!v.has&&!add,m:!v.has?'off':na?'na':none?'none':'ok',hit:hit?'yes':'no',
-        k:CE&&CE.sec===S.id&&CE.k===k?'open':'',bg:ok?tint(v.t):none?AMB[0]:na||!v.has?'color-mix(in oklab,var(--muted) 45%,var(--card))':'var(--card)',
+        k:CE&&CE.sec===S.id&&CE.k===k?'open':'',bg:ok?tint(v.t,v.co):none?AMB[0]:na||!v.has?'repeating-linear-gradient(135deg,var(--muted) 0 7px,color-mix(in oklab,var(--muted) 45%,var(--card)) 7px 14px)':'var(--card)',
         tip:add?'Add '+nm+' to '+S.c.name:!v.has?nm+' is inactive. Activate it in Subject master to add it.':S.l+' · '+nm+(ok?': '+tn+(cn2?' with '+cn2:''):''),
         aria:!v.has?nm+' is not taught in '+S.l+(add?', add it':''):S.l+', '+nm+': '+(none?'no teacher, add one':na?'not taught in this section':tn+(cn2?' with '+cn2:'')+', change'),
         go:e=>{if(v.has||add)openCell(S,k,e);}};};
-    const fixS=S=>[HK,...S.c.subjects.map(z=>z.sid)].filter(k=>!cellOf(S,k).t).length,fixK=k=>SEC.filter(S=>{const v=cellOf(S,k);return v.has&&!v.t;}).length;
+    const fixS=S=>keys.filter(k=>{const v=cellOf(S,k);return v.has&&!v.t;}).length,fixK=k=>secB.filter(S=>{const v=cellOf(S,k);return v.has&&!v.t;}).length;
     const subL=(n,ok)=>({sub:n?n+' to fix':ok,fix:n?'yes':'no'});
     const secH=S=>({l:S.l,go:()=>view(S.c.id),aria:'Open '+S.c.name,isL:true,isT:false,...subL(fixS(S),pl(S.c.subjects.length,'subject'))});
-    const subH=k=>({l:nmOf(k),go:()=>{},aria:'',isL:false,isT:true,...subL(fixK(k),k===HK?'All sections':pl(SEC.filter(S=>cellOf(S,k).has).length,'section'))});
-    const ks=[HK,...subV.map(m=>m.id)];
+    const subH=k=>({l:nmOf(k),go:()=>{},aria:'',isL:false,isT:true,...subL(fixK(k),k===HK?(fG?pl(secB.length,'section'):'All sections'):(n=>n?pl(n,'section'):'Not offered')(secB.filter(S=>cellOf(S,k).has).length))});
     const gCols=bySub?secV.map(secH):ks.map(subH),gRows=(bySub?ks.map(k=>({...subH(k),cells:secV.map(S=>cell(S,k))})):secV.map(S=>({...secH(S),cells:ks.map(k=>cell(S,k))})));
-    const csG={corner:bySub?'Subject / Grade':'Grade / Subject',label:bySub?'Teachers by subject':'Teachers by grade',cols:gCols,rows:gRows,tpl:'var(--csg-a) repeat('+Math.max(1,gCols.length)+',minmax(var(--csg-b),1fr))',min:'calc(var(--csg-a) + '+gCols.length+' * var(--csg-b))',
-      has:secV.length>0,none:!secV.length,noneL:U.inc&&!words.length?'Every section has a homeroom teacher and every subject has a teacher.':'Nothing matches. Try another class, subject or teacher name.',
+    const csG={leg:['t0','t6','t4','t7','t5','t3'].map(t=>({c:tint(t)})),corner:bySub?'Subject / Grade':'Grade / Subject',label:bySub?'Teachers by subject':'Teachers by grade',cols:gCols,rows:gRows,tpl:'var(--csg-a) repeat('+Math.max(1,gCols.length)+',minmax(var(--csg-b),1fr))',min:'calc(var(--csg-a) + '+gCols.length+' * var(--csg-b))',
+      has:secV.length>0,none:!secV.length,noneL:U.inc&&!words.length&&!fT?(fG||fS?'Nothing to fix here. Every teacher is set for this filter.':'Every section has a homeroom teacher and every subject has a teacher.'):fT&&!words.length&&!U.inc?CS_TN[fT]+' has no classes here.':'Nothing matches. Try another search or filter.',
+      fg:fG,fs:fS,ft:fT,setG:e=>setU({g:e.target.value}),setS:e=>setU({s:e.target.value}),setT:e=>setU({t:e.target.value}),
+      gOpts:[{v:'',l:'All grades'},...[...data].sort((a,b)=>a.order-b.order).map(c=>({v:c.id,l:c.name}))],sOpts:[{v:'',l:'All subjects'},{v:HK,l:'Homeroom teacher'},...SUBS.map(m=>({v:m.id,l:m.name}))],tOpts:[{v:'',l:'All teachers'},...TS.map(t=>({v:t.id,l:t.name}))],
+      any:!!(fG||fS||fT||U.inc||U.q.trim()),clear:()=>setU({g:'',s:'',t:'',q:'',inc:false}),
       views:[['grade','Grade-wise'],['subject','Subject-wise']].map(([k,l])=>({l,on:String((bySub?'subject':'grade')===k),go:()=>{setU({by:k});setTimeout(()=>{const w=document.querySelector('.csg-wrap');if(w)w.scrollTo(0,0);},0);}}))};
     let csP={open:false,tOpts:[],coOpts:[]};
     if(CE){const S=SEC.find(z=>z.id===CE.sec),isH=CE.k===HK;
