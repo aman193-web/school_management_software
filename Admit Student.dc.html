@@ -96,7 +96,7 @@
               <img src="https://unpkg.com/lucide-static@0.460.0/icons/chevron-down.svg" alt="" style="flex:none;width:16px;height:16px;opacity:.6;transition:transform .15s;transform:{{ sec.rot }}">
             </button>
             <sc-if value="{{ sec.open }}" hint-placeholder-val="{{ true }}">
-              <div style="border-top:1px solid var(--muted);padding:16px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px">
+              <div style="border-top:1px solid var(--muted);padding:16px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ sec.colMin }}),1fr));gap:16px">
                 <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="6">
                   <div style="grid-column:{{ f.span }};display:flex;flex-direction:column;gap:6px;min-width:0">
                     <sc-if value="{{ f.isH }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground);padding-top:4px">{{ f.label }}</div></sc-if>
@@ -116,6 +116,13 @@
                       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
                         <span style="flex:none;width:80px;height:80px;border-radius:12px;border:1px dashed var(--border);background:var(--muted);display:grid;place-items:center;overflow:hidden"><sc-if value="{{ f.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ f.src }}" alt="" style="width:100%;height:100%;object-fit:cover"></sc-if><sc-if value="{{ f.noPhoto }}" hint-placeholder-val="{{ true }}"><img src="https://unpkg.com/lucide-static@0.460.0/icons/user-round.svg" alt="" style="width:28px;height:28px;opacity:.35"></sc-if></span>
                         <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;font-weight:500;cursor:pointer"><input type="file" accept="image/*" onChange="{{ f.upload }}" style="display:none"><img src="https://unpkg.com/lucide-static@0.460.0/icons/upload.svg" alt="" style="width:14px;height:14px;opacity:.7">{{ f.upL }}</label><sc-if value="{{ f.hasPhoto }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.clear }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);font:inherit;font-size:13px;cursor:pointer;color:var(--destructive)">Remove</button></sc-if></div><span style="font-size:12px;color:var(--muted-foreground)">JPG or PNG, square works best</span></div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ f.isDoc }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid {{ f.bd }};border-radius:10px;flex-wrap:wrap">
+                        <span style="flex:none;width:28px;height:28px;border-radius:7px;border:1px solid {{ f.iBd }};background:{{ f.iBg }};display:grid;place-items:center"><img src="{{ f.icon }}" alt="" style="width:14px;height:14px;opacity:.75"></span>
+                        <span style="flex:1;min-width:140px;display:flex;flex-direction:column"><span style="font-weight:500">{{ f.label }}<sc-if value="{{ f.req }}" hint-placeholder-val="{{ false }}"><span style="color:var(--destructive)"> *</span></sc-if></span><span style="font-size:12px;line-height:16px;color:var(--muted-foreground);overflow-wrap:anywhere">{{ f.statusL }}</span></span>
+                        <div style="display:flex;gap:6px"><label style="display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:12px;font-weight:500;cursor:pointer"><input type="file" id="{{ f.domId }}" onChange="{{ f.upload }}" style="display:none">{{ f.btnL }}</label><sc-if value="{{ f.has }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.clear }}" title="Remove" aria-label="Remove custody document" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;cursor:pointer"><img src="https://unpkg.com/lucide-static@0.460.0/icons/x.svg" alt="" style="width:14px;height:14px;opacity:.7"></button></sc-if></div>
                       </div>
                     </sc-if>
                     <sc-if value="{{ f.isDocs }}" hint-placeholder-val="{{ false }}">
@@ -222,7 +229,7 @@ const SECS=[
  {id:'plogin',step:0,title:'Parent Login',fields:[F('pUser','Parent Username','t',{req:1,ro:1}),F('pPw','Password','pw',{req:1}),F('pPw2','Retype password','pw',{req:1,match:'pPw'}),F('pl_disp','Default Display Name','s',{opts:['Father','Mother','Guardian']})]},
  {id:'slogin',step:0,title:'Login Credentials – Student',fields:[F('user','Student Username','t',{req:1,ro:1}),F('pw','Password','pw',{req:1}),F('pw2','Retype password','pw',{req:1,match:'pw'})]},
  {id:'emg',step:0,title:'Emergency Contact Detail',desc:'Personal Info › Emergency Info',fields:[
-  F('ecname','Emergency Contact Name','s',{opts:['Father','Mother','Guardian','Other']}),F('ecrel','Relation'),F('ecno','Emergency Contact Number','t',{req:1,ph:'2045550100'}),F('ecalt','Alternate Pick-up Person'),
+  F('ecname','Emergency Contact Name'),F('ecrel','Relation','s',{opts:['Father','Mother','Guardian','Other']}),F('ecno','Emergency Contact Number','t',{req:1,ph:'2045550100'}),F('ecalt','Alternate Pick-up Person'),
   F('doc','Doctor Name'),F('docph',"Doctor's Phone Number"),F('hc','Health Card Number'),F('mmc','Manitoba Medical Card: Family 6-digit','r',{opts:YN}),F('medic','MEDIC-ALERT bracelet')]},
  {id:'mq',step:0,title:'Medical Questionnaire',desc:'Information used to give the safest possible environment, the right response in a medical emergency and a Health Care Plan if needed.',fields:[
   F('mq1','Life Threatening Allergy','r',{opts:YN}),F('mq2','Allergy And Plan','r',{opts:YN}),F('mq3','What triggers the reaction?','t',{when:v=>v.mq1==='YES'||v.mq2==='YES'}),F('mq4','Signs and symptoms of reaction','a',{when:v=>v.mq1==='YES'||v.mq2==='YES'}),
@@ -233,11 +240,12 @@ const SECS=[
   F('mq16','Seizure Disorder','r',{opts:YN}),F('mq17','Seizure: signs, symptoms, medication','a',{when:v=>v.mq16==='YES'}),F('mq18','Other physician-diagnosed conditions','r',{opts:YN}),
   F('mq19','Prescription medication during school hours?','r',{opts:YN}),F('mq20','Medication?','t',{when:v=>v.mq19==='YES'}),F('mq21','Wears a MEDIC-ALERT bracelet?','r',{opts:YN})]},
  {id:'ea',step:0,title:'Emergency Action',fields:[F('ea1','If a medical emergency happens','c',{opts:['Call 911','Call parents','Call doctor']}),F('ea2','Preferred hospital'),F('ea3','Health Care Plan needed','r',{opts:YN})]},
- {id:'cus',step:0,title:'Custody Info',desc:'Personal Info › Custody Info · shown at top of record and in search',fields:[
+ {id:'cus',step:0,colMin:'max(200px,30%)',title:'Custody Info',desc:'Personal Info › Custody Info · shown at top of record and in search',fields:[
   F('cus','Any custody arrangements?','r',{req:1,opts:YN}),
-  F('cusn','Primary Custodian – Name','t',{req:1,when:v=>v.cus==='YES'}),F('cusc','Primary Custodian – Contact','t',{req:1,when:v=>v.cus==='YES'}),F('cuse','Primary Custodian – Email','t',{req:1,when:v=>v.cus==='YES'}),
-  F('cusr','Relation to Student','s',{opts:['Father','Mother','Guardian','Other'],when:v=>v.cus==='YES'}),F('cusd','Custody Details / Restrictions','a',{full:1,when:v=>v.cus==='YES',help:'Upload the Custody Document in Documents below.'}),
-  F('cusal','Show custody alert to','c',{opts:['Office','Class teacher','Bus staff'],when:v=>v.cus==='YES'})]},
+  F('cusn','Primary Custodian - Name','t',{req:1,when:v=>v.cus==='YES'}),F('cusc','Primary Custodian - Contact','t',{req:1,when:v=>v.cus==='YES'}),F('cuse','Primary Custodian - Email','t',{req:1,when:v=>v.cus==='YES'}),
+  F('cusr','Relation to Student','s',{req:1,opts:['Father','Mother','Guardian','Other'],when:v=>v.cus==='YES'}),F('cusd','Custody details','a',{full:1,when:v=>v.cus==='YES'}),
+  F('cusal','Show custody alert to','c',{full:1,plain:1,opts:['Office','Class teacher','Bus staff'],ol:{'Class teacher':'Class Teacher','Bus staff':'Bus Staff'},when:v=>v.cus==='YES'}),
+  F('doc'+DOCS.indexOf('Custody Document'),'Custody Document','doc',{req:1,full:1,when:v=>v.cus==='YES'})]},
  {id:'docs',step:0,title:'Documents',desc:'Birth certificate, status proof, medical documents, custody document, void cheque and CUM file. Files are attached to the student record.',docs:1,fields:[F('medup','Allow parents to upload documents from the Parent Portal / School App','cb'),F('docs','Document checklist','docs')]},
  {id:'treq',step:1,title:'Transportation Requirement',desc:'Transportation › Address Info & Updates',fields:[
   F('tneed','My child needs transportation?','r',{req:1,opts:['YES, my child will use school transportation','NO, my child will use personal transportation'],full:1}),F('carpool','Carpooling','r',{opts:YN}),
@@ -297,15 +305,16 @@ class Component extends DCLogic {
       const o={key:f.k,domId:'adm-f-'+f.k,label:f.l,req:!!f.req,help:f.help||'',hasHelp:!!f.help&&!e,err:e,hasErr:!!e,
         span:(f.full||['h','p','cb','photo','docs','chips'].includes(t))?'1 / -1':'auto',bd:e?'var(--destructive)':'var(--border)',
         isT:t==='t',isD:t==='d',isS:t==='s',isA:t==='a',isR:t==='r',isC:t==='c',isPw:t==='pw',isCb:t==='cb',isH:t==='h',isP:t==='p',isPhoto:t==='photo',isDocs:t==='docs',isChips:t==='chips',
-        hasLabel:!['cb','h','p'].includes(t),val:typeof val==='string'?val:'',ph:f.ph||'',ro:!!f.ro,inBg:f.ro?'var(--muted)':'var(--card)',
+        isDoc:t==='doc',hasLabel:!['cb','h','p','doc'].includes(t),val:typeof val==='string'?val:'',ph:f.ph||'',ro:!!f.ro,inBg:f.ro?'var(--muted)':'var(--card)',
         set:t==='d'?(ev=>{const d=ev.target.value.replace(/\D/g,'').slice(0,8);this.setV(f.k,d.length>4?d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4):d.length>2?d.slice(0,2)+'-'+d.slice(2):d);}):(ev=>this.setV(f.k,ev.target.value)),
         sopts:t==='s'?f.opts:[],ropts:[],copts:[],rBd:e?'var(--destructive)':'transparent'};
       if(t==='r')o.ropts=f.opts.map(l=>{const on=val===l;return{l,bg:on?'var(--card)':'transparent',fg:on?'var(--foreground)':'var(--muted-foreground)',sh:on?'0 1px 2px rgba(0,0,0,.1)':'none',pick:()=>this.setV(f.k,on?'':l)};});
-      if(t==='c'){const arr=Array.isArray(val)?val:[];o.copts=f.opts.map(l=>{const on=arr.includes(l);return{l,bd:on?'var(--foreground)':'var(--border)',bg:on?'var(--muted)':'var(--card)',...chk(on),tog:()=>this.setV(f.k,on?arr.filter(x=>x!==l):[...arr,l])};});
+      if(t==='c'){const arr=Array.isArray(val)?val:[];o.copts=f.opts.map(l=>{const on=arr.includes(l);return{l:(f.ol&&f.ol[l])||l,bd:on&&!f.plain?'var(--foreground)':'var(--border)',bg:on&&!f.plain?'var(--muted)':'var(--card)',...chk(on),tog:()=>this.setV(f.k,on?arr.filter(x=>x!==l):[...arr,l])};});
         o.hasAll=!!f.all;const allOn=arr.length===f.opts.length;o.allL=allOn?'Clear all':'Agree to all';o.togAll=()=>this.setV(f.k,allOn?[]:[...f.opts]);}
       if(t==='cb'){const on=!!val;Object.assign(o,chk(on),{cbBd:on?'var(--foreground)':'var(--border)',cbBg:on?'var(--muted)':'var(--card)',tog:()=>this.setV(f.k,!on)});}
       if(t==='pw'){const sh=!!s.pwShow[f.k];o.inType=sh?'text':'password';o.eye=I(sh?'eye-off':'eye');o.togPw=()=>this.setState(x=>({pwShow:{...x.pwShow,[f.k]:!sh}}));}
       if(t==='photo'){const has=!!(val&&val.src);Object.assign(o,{hasPhoto:has,noPhoto:!has,src:has?val.src:'',upL:has?'Replace photo':'Upload photo',upload:ev=>this.file(f.k,ev),clear:()=>this.setV(f.k,null)});}
+      if(t==='doc'){const has=!!val;Object.assign(o,{has,statusL:has?val.name:'Not uploaded',btnL:has?'Replace':'Upload',icon:I(has?'file-check-2':'file-text'),iBg:has?GRN[0]:'var(--card)',iBd:has?'transparent':'var(--border)',upload:ev=>this.file(f.k,ev),clear:()=>this.setV(f.k,null)});}
       if(t==='docs')o.docs=DOCS.map((name,i)=>{const d=v['doc'+i];return{name,has:!!d,statusL:d?d.name:'Not uploaded',btnL:d?'Replace':'Upload',icon:I(d?'file-check-2':'file'),iBg:d?GRN[0]:'var(--muted)',upload:ev=>this.file('doc'+i,ev),remove:()=>this.setV('doc'+i,null)};});
       if(t==='chips'){const arr=Array.isArray(val)?val:[];const dr=s.chip[f.k]||'';const add=()=>{const x=dr.trim();if(!x||arr.includes(x))return;this.setV(f.k,[...arr,x]);this.setState(z=>({chip:{...z.chip,[f.k]:''}}));};
         Object.assign(o,{draft:dr,setDraft:ev=>{const val2=ev.target.value;this.setState(z=>({chip:{...z.chip,[f.k]:val2}}));},add,key:ev=>{if(ev.key==='Enter'){ev.preventDefault();add();}},chips:arr.map(x=>({x,rm:()=>this.setV(f.k,arr.filter(y=>y!==x))}))});}
@@ -323,7 +332,7 @@ class Component extends DCLogic {
       const open=s.open[sec.id]??(sec.open??true);
       return{sec,fs,miss,req:req.length,badge,c,open};};
     const curSecs=isReview?[]:secsOf(step).map(secView).filter(x=>!s.reqOnly||x.req>0);
-    const sections=curSecs.map(x=>({domId:'adm-sec-'+x.sec.id,title:x.sec.title,desc:x.sec.desc||'',hasDesc:!!x.sec.desc,badge:x.badge,bBg:x.c[0],bFg:x.c[1],open:x.open,rot:x.open?'rotate(180deg)':'none',
+    const sections=curSecs.map(x=>({domId:'adm-sec-'+x.sec.id,title:x.sec.title,colMin:x.sec.colMin||'220px',desc:x.sec.desc||'',hasDesc:!!x.sec.desc,badge:x.badge,bBg:x.c[0],bFg:x.c[1],open:x.open,rot:x.open?'rotate(180deg)':'none',
       toggle:()=>this.setState(z=>({open:{...z.open,[x.sec.id]:!x.open}})),fields:x.fs.map(f=>mk(f,showErr))}));
     const rail=curSecs.map(x=>({title:x.sec.title,dot:x.miss?AMB[1]:(x.req?GRN[1]:'var(--border)'),hasN:x.miss>0,n:x.miss,go:()=>this.jump(step,x.sec.id)}));
     const steps=STEPS.map(([label,sub0],i)=>{const n=i<NS?iss[i].length:nIss;const on=i===step;const hasReq=i<NS&&secsOf(i).some(sec=>sec.fields.some(f=>f.req&&vis(f)));const ok=i<NS&&n===0&&hasReq&&!on;
@@ -336,7 +345,7 @@ class Component extends DCLogic {
     const kvv=x=>filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'—';
     const name=[v.first,v.middle,v.last].filter(Boolean).join(' ');
     const consN=['cOnline','cTerms','cPhoto'].filter(k=>v[k]).length,polN=(v.policies||[]).length;
-    const fv=f=>{const x=v[f.k];if(f.t==='pw')return '••••••';if(f.t==='photo')return x&&x.name?x.name:'';if(f.t==='docs'){return docN+' of '+DOCS.length+' uploaded';}if(f.t==='cb')return x?'Yes':'';return filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'';};
+    const fv=f=>{const x=v[f.k];if(f.t==='pw')return '••••••';if(f.t==='photo'||f.t==='doc')return x&&x.name?x.name:'';if(f.t==='docs'){return docN+' of '+DOCS.length+' uploaded';}if(f.t==='cb')return x?'Yes':'';return filled(x)?(Array.isArray(x)?x.join(', '):String(x)):'';};
     const revCards=Array.from({length:NS},(_,i)=>{const list=iss[i];const kv=[];secsOf(i).forEach(sec=>sec.fields.forEach(f=>{if(['h','p'].includes(f.t)||!vis(f))return;const x=fv(f);if(x&&kv.length<8)kv.push({k:f.l,v:x});}));
       return{label:STEPS[i][0],hasIssues:list.length>0,status:list.length?list.length+' to fix':'Ready',bBg:(list.length?AMB:GRN)[0],bFg:(list.length?AMB:GRN)[1],
       kv:kv.length?kv:[{k:'Details',v:'Nothing entered yet'}],edit:()=>this.goStep(i),
